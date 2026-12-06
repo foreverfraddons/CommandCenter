@@ -23,12 +23,32 @@ S.CollectDB = D
 
 local function secret(v) return issecretvalue and issecretvalue(v) end
 local function clean(v) if secret(v) then return nil end return v end
+-- ForeverDB's own collector (DBCollector, in the ForeverDB_Collector folder that ships with ForeverDB)
+-- records all of this now, and only what the database doesn't have yet. When it's there, this file
+-- hands over and records nothing itself, so nothing is counted twice. What was recorded here before
+-- stays in CommandCenterCollect (the sync still sends it; ForeverDB keeps it for good).
+local function dbc()
+  local c = rawget(_G, "DBCollector")
+  if type(c) == "table" and c.TakeOver then
+    if not c.takeover or not c.takeover.cc then c:TakeOver("cc") end
+    return c
+  end
+end
 local function on()
+  if dbc() then return false end
   local g = S.db and S.db.global
   return not g or g.collectOn ~= false
 end
-function S.CollectEnabled() return on() end
-function S.SetCollectEnabled(v) if S.db then S.db.global.collectOn = v and true or false end end
+function S.CollectEnabled()
+  local c = dbc()
+  if c then return c:Enabled() end
+  return on()
+end
+function S.SetCollectEnabled(v)
+  if S.db then S.db.global.collectOn = v and true or false end
+  local c = dbc()
+  if c then c:SetEnabled(v) end
+end
 
 -- GUID -> kind ("c" creature, "o" object, "i" item), id
 local function parseGUID(guid)
@@ -49,6 +69,7 @@ local function noteItem(link)
   link = clean(link)
   local id = idFromLink(link)
   if not id then return nil end
+  if dbc() then return id end
   local d = D()
   local name = link:match("%[(.-)%]")
   local q
@@ -294,11 +315,12 @@ S:On("MERCHANT_SHOW", function() C_Timer.After(0.3, function() pcall(onMerchant)
 S:On("MERCHANT_UPDATE", function() if MerchantFrame and MerchantFrame:IsShown() then pcall(onMerchant) end end)
 S:On("QUEST_DETAIL", function() pcall(onQuestDetail) end)
 S:On("QUEST_COMPLETE", function() pcall(onQuestComplete) end)
-S:On("QUEST_PROGRESS", function() pcall(function() local _, kind, id = questNPC(); if id then noteSpot(kind, id) end end) end)
+S:On("QUEST_PROGRESS", function() if on() then pcall(function() local _, kind, id = questNPC(); if id then noteSpot(kind, id) end end) end end)
 S:On("GOSSIP_SHOW", function() pcall(onGossip) end)
 S:On("PLAYER_TARGET_CHANGED", function() if on() then pcall(noteUnit, "target") end end)
 S:On("UPDATE_MOUSEOVER_UNIT", function() pcall(onMouseover) end)
 S:On("PLAYER_LOGIN", function()
+  dbc()
   local d = D()
   local v, b = GetBuildInfo and GetBuildInfo()
   d.build = tostring(v or "") .. "-" .. tostring(b or "")
@@ -309,5 +331,12 @@ end)
 function S.CollectStats()
   local d = D()
   local function count(t) local n = 0; for _ in pairs(t) do n = n + 1 end; return n end
-  return { loot = count(d.loot), vendors = count(d.vend), quests = count(d.qst), npcs = count(d.npc), items = count(d.item), spots = count(d.sp) }
+  local n = { loot = count(d.loot), vendors = count(d.vend), quests = count(d.qst), npcs = count(d.npc), items = count(d.item), spots = count(d.sp) }
+  local c = dbc()
+  if c and c.Stats then
+    local s = c:Stats()
+    n.loot, n.vendors, n.quests = n.loot + (s.loot or 0), n.vendors + (s.vend or 0), n.quests + (s.qst or 0)
+    n.npcs, n.items, n.spots = n.npcs + (s.npc or 0), n.items + (s.item or 0), n.spots + (s.sp or 0)
+  end
+  return n
 end

@@ -4,7 +4,7 @@
 ## Author: Fatedfr
 ## Version: 3.0.8
 ## SavedVariables: CommandCenterDB, CommandCenterCollect
-## OptionalDeps: STINKY, Questie
+## OptionalDeps: STINKY, Questie, ForeverDB_Collector
 ## IconTexture: Interface\AddOns\CommandCenter\icon.tga
 
 Core.lua
