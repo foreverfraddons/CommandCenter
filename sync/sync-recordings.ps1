@@ -88,21 +88,23 @@ Get-ChildItem -Path (Join-Path $WowPath "WTF\Account") -Directory -ErrorAction S
   $found++
 }
 function Write-Receipts {
-  # tell the collector which batches arrived (only with "clear after sending")
-  if (-not $clear -or $receipts.Count -eq 0) { return }
+  # Tell the collector (a) that this PC uploads - so in game it takes other players' findings to send on
+  # and doesn't hand its own to others - and (b), with "clear after sending", which batches arrived.
   $dir = Join-Path $WowPath "Interface\AddOns\ForeverDB_Collector"
   if (-not (Test-Path $dir)) { return }
-  $lines = @("-- written by sync-recordings.ps1: batches of DBCollectorData that reached ForeverDB", "DBCollectorSent = {")
-  foreach ($id in $receipts.Keys) {
-    $r = $receipts[$id]
-    $lines += ('  ["' + $id + '"] = { e = ' + $r.e + ', s = ' + $r.s + ', clear = true },')
+  $lines = @("-- written by sync-recordings.ps1", "DBCollectorSync = " + [DateTimeOffset]::UtcNow.ToUnixTimeSeconds(), "DBCollectorSent = {")
+  if ($clear) {
+    foreach ($id in $receipts.Keys) {
+      $r = $receipts[$id]
+      $lines += ('  ["' + $id + '"] = { e = ' + $r.e + ', s = ' + $r.s + ', clear = true },')
+    }
   }
   $lines += "}"
   [IO.File]::WriteAllText((Join-Path $dir "Sent.lua"), ($lines -join "`r`n") + "`r`n", (New-Object Text.ASCIIEncoding))
-  Log "Receipt written for $($receipts.Count) collector batch(es): cleared at the next login."
+  if ($clear -and $receipts.Count -gt 0) { Log "Receipt written for $($receipts.Count) collector batch(es): cleared at the next login." }
 }
 
-if ($found -eq 0) { Log "No recordings found under $WowPath (play with Command Center or Questicus first, then log out or /reload)."; exit 0 }
+if ($found -eq 0) { Write-Receipts; Log "No recordings found under $WowPath (play with Command Center or Questicus first, then log out or /reload)."; exit 0 }
 
 git add collected | Out-Null
 git diff --cached --quiet
