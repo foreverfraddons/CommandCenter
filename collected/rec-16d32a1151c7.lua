@@ -165,6 +165,13 @@
 0,
 6,
 },
+[3197] = {
+"Burning Blade Fanatic",
+9,
+10,
+0,
+2,
+},
 [14843] = {
 "Kruban Darkblade",
 30,
@@ -196,7 +203,7 @@
 [3241] = {
 "Savannah Patriarch",
 15,
-15,
+16,
 0,
 2,
 },
@@ -459,6 +466,13 @@
 0,
 5,
 },
+[11869] = {
+"Ansekhwa",
+50,
+50,
+1,
+4,
+},
 [1743] = {
 "Deathguard Lawrence",
 22,
@@ -529,6 +543,13 @@
 0,
 2,
 },
+[1773] = {
+"Rot Hide Mystic",
+12,
+12,
+0,
+2,
+},
 [3549] = {
 "Shelene Rhobart",
 25,
@@ -540,6 +561,13 @@
 "Jaedenar Cultist",
 51,
 52,
+0,
+2,
+},
+[1781] = {
+"Mist Creeper",
+13,
+14,
 0,
 2,
 },
@@ -568,6 +596,13 @@
 "Searing Ghoul",
 56,
 56,
+0,
+2,
+},
+[1797] = {
+"Giant Grizzled Bear",
+12,
+13,
 0,
 2,
 },
@@ -640,6 +675,13 @@
 48,
 1,
 2,
+},
+[7416] = {
+"Mana Spring Totem IV",
+60,
+60,
+0,
+5,
 },
 [7424] = {
 "Fire Resistance Totem II",
@@ -725,6 +767,13 @@
 0,
 5,
 },
+[9087] = {
+"Bashana Runetotem",
+35,
+35,
+0,
+4,
+},
 [1907] = {
 "Naga Explorer",
 43,
@@ -786,7 +835,7 @@
 14,
 14,
 0,
-5,
+6,
 },
 [276331] = {
 "Spawn of Grubthor",
@@ -808,6 +857,20 @@
 25,
 0,
 2,
+},
+[1951] = {
+"Quinn Yorick",
+14,
+14,
+0,
+6,
+},
+[5769] = {
+"Arch Druid Hamuul Runetotem",
+62,
+62,
+0,
+4,
 },
 [7824] = {
 "Bulkrek Ragefist",
@@ -851,6 +914,13 @@
 0,
 2,
 },
+[1983] = {
+"Nightlash",
+14,
+14,
+0,
+2,
+},
 [5913] = {
 "Tremor Totem",
 52,
@@ -878,6 +948,13 @@
 32,
 0,
 6,
+},
+[8016] = {
+"Barrens Guard",
+40,
+40,
+0,
+4,
 },
 [5993] = {
 "Helboar",
@@ -944,7 +1021,7 @@
 },
 [277882] = {
 "Foothills Duskbat",
-13,
+12,
 13,
 0,
 2,
@@ -1122,7 +1199,7 @@
 30,
 30,
 0,
-5,
+6,
 },
 [9136] = {
 "Sha'ni Proudtusk",
@@ -1264,6 +1341,13 @@
 0,
 5,
 },
+[16093] = {
+"Spectral Stalker",
+60,
+60,
+0,
+2,
+},
 [7033] = {
 "Firegut Ogre",
 50,
@@ -1290,6 +1374,13 @@
 60,
 60,
 1,
+4,
+},
+[7089] = {
+"Mooranta",
+35,
+35,
+0,
 4,
 },
 [7097] = {
@@ -1361,6 +1452,13 @@
 36,
 1,
 1,
+},
+[8385] = {
+"Mura Runetotem",
+22,
+22,
+0,
+4,
 },
 [274845] = {
 "Pallwick Boneset",
@@ -1950,12 +2048,19 @@
 0,
 2,
 },
+[3198] = {
+"Burning Blade Apprentice",
+10,
+11,
+0,
+2,
+},
 [8722] = {
 "Auctioneer Gullem",
 50,
 50,
 0,
-6,
+4,
 },
 [4387] = {
 "Withervine Mire Beast",
@@ -2039,7 +2144,7 @@
 15,
 15,
 0,
-5,
+6,
 },
 [818] = {
 "Mai'Zoth",
@@ -2102,7 +2207,7 @@
 55,
 55,
 1,
-6,
+4,
 },
 [272330] = {
 "Panda Cub",
@@ -2361,7 +2466,7 @@
 60,
 60,
 1,
-6,
+4,
 },
 [10306] = {
 "Trull Failbane",
@@ -2557,7 +2662,7 @@
 15,
 15,
 0,
-5,
+6,
 },
 [5667] = {
 "Venya Marthand",
@@ -2725,7 +2830,7 @@
 62,
 62,
 0,
-6,
+4,
 },
 [260863] = {
 "Sentry Rivers",
@@ -2988,7 +3093,7 @@
 },
 [8996] = {
 "Voidwalker Minion",
-35,
+10,
 48,
 0,
 2,
@@ -3462,6 +3567,13 @@
 0,
 2,
 },
+[11044] = {
+"Doctor Martin Felben",
+25,
+25,
+0,
+6,
+},
 [254490] = {
 "Desolace Bone Worm",
 38,
@@ -3656,7 +3768,7 @@
 15,
 15,
 0,
-6,
+4,
 },
 [5924] = {
 "Disease Cleansing Totem",
@@ -3705,7 +3817,7 @@
 55,
 55,
 1,
-6,
+4,
 },
 [1500] = {
 "Coleman Farthing",
@@ -3804,6 +3916,13 @@
 55,
 0,
 6,
+},
+[1528] = {
+"Shambling Horror",
+9,
+9,
+0,
+2,
 },
 [6116] = {
 "Highborne Apparition",
@@ -3957,7 +4076,7 @@
 62,
 62,
 0,
-6,
+4,
 },
 [4317] = {
 "Nyse",
@@ -4153,7 +4272,7 @@
 30,
 30,
 0,
-6,
+4,
 },
 [4701] = {
 "Dying Kodo",
@@ -4187,6 +4306,13 @@
 "Velma Warnam",
 30,
 30,
+0,
+5,
+},
+[3419] = {
+"Apothecary Zamah",
+22,
+22,
 0,
 5,
 },
@@ -4286,7 +4412,7 @@
 -1,
 -1,
 3,
-6,
+4,
 },
 [7036] = {
 "Thaurissan Spy",
@@ -4321,7 +4447,14 @@
 30,
 30,
 0,
-5,
+4,
+},
+[1772] = {
+"Rot Hide Gladerunner",
+11,
+12,
+0,
+2,
 },
 [3547] = {
 "Hamlin Atkins",
@@ -4343,6 +4476,13 @@
 3,
 0,
 4,
+},
+[1780] = {
+"Moss Stalker",
+12,
+13,
+0,
+2,
 },
 [10182] = {
 "Rexxar",
@@ -4391,7 +4531,7 @@
 25,
 25,
 0,
-6,
+4,
 },
 [1822] = {
 "Venom Mist Lurker",
@@ -4450,7 +4590,7 @@
 2,
 },
 [1860] = {
-"Bizjub",
+"Sartaz",
 11,
 11,
 0,
@@ -4657,7 +4797,7 @@
 15,
 15,
 0,
-5,
+6,
 },
 [7804] = {
 "Trenton Lighthammer",
@@ -4694,12 +4834,26 @@
 0,
 5,
 },
+[3556] = {
+"Andrew Hilbert",
+18,
+18,
+0,
+6,
+},
 [275055] = {
 "Everlook Enforcer",
 57,
 57,
 0,
 5,
+},
+[5886] = {
+"Gwyn Farrow",
+16,
+16,
+0,
+6,
 },
 [7876] = {
 "Tran'rek",
@@ -4736,6 +4890,20 @@
 0,
 5,
 },
+[1779] = {
+"Moonrage Glutton",
+12,
+12,
+0,
+2,
+},
+[11750] = {
+"Ganoosh",
+8,
+8,
+0,
+6,
+},
 [5885] = {
 "Deino",
 40,
@@ -4757,6 +4925,20 @@
 0,
 4,
 },
+[7382] = {
+"Orange Tabby",
+60,
+60,
+0,
+5,
+},
+[250686] = {
+"Tabitha Heartweaver",
+25,
+25,
+0,
+6,
+},
 [256831] = {
 "Apprentice Claire",
 35,
@@ -4771,11 +4953,25 @@
 0,
 6,
 },
+[10181] = {
+"Lady Sylvanas Windrunner",
+-1,
+-1,
+3,
+5,
+},
 [7996] = {
 "Qiaga the Keeper",
 50,
 50,
 1,
+2,
+},
+[1529] = {
+"Bleeding Horror",
+9,
+10,
+0,
 2,
 },
 [9879] = {
@@ -4799,12 +4995,61 @@
 0,
 2,
 },
+[1527] = {
+"Hungering Dead",
+7,
+8,
+0,
+2,
+},
+[8143] = {
+"Loorana",
+49,
+49,
+0,
+6,
+},
+[1523] = {
+"Cracked Skull Soldier",
+8,
+9,
+0,
+2,
+},
+[274974] = {
+"Enraged Orgrimmar Grunt",
+55,
+55,
+0,
+4,
+},
+[7683] = {
+"Alessandro Luca",
+35,
+35,
+0,
+6,
+},
+[1084] = {
+"Young Sawtooth Crocolisk",
+35,
+35,
+0,
+2,
+},
+[1515] = {
+"Executor Zygand",
+14,
+14,
+0,
+5,
+},
 [4047] = {
 "Zor Lonetree",
 62,
 62,
 0,
-6,
+4,
 },
 [10055] = {
 "Morganus",
@@ -4813,6 +5058,20 @@
 0,
 5,
 },
+[1513] = {
+"Mangy Duskbat",
+3,
+4,
+0,
+4,
+},
+[3007] = {
+"Una",
+46,
+46,
+0,
+4,
+},
 [12150] = {
 "Riding Kodo (Purple)",
 1,
@@ -4820,12 +5079,33 @@
 0,
 5,
 },
+[1509] = {
+"Ragged Scavenger",
+2,
+3,
+0,
+4,
+},
+[1507] = {
+"Scarlet Initiate",
+3,
+4,
+0,
+2,
+},
 [4075] = {
 "Rat",
 1,
 1,
 0,
 4,
+},
+[2226] = {
+"Karos Razok",
+55,
+55,
+1,
+5,
 },
 [6117] = {
 "Highborne Lichling",
@@ -4841,6 +5121,34 @@
 0,
 2,
 },
+[15760] = {
+"Winter Reveler",
+30,
+37,
+0,
+5,
+},
+[15682] = {
+"Auctioneer Cain",
+50,
+50,
+0,
+5,
+},
+[2997] = {
+"Jyn Stonehoof",
+30,
+30,
+0,
+4,
+},
+[258466] = {
+"Boramu",
+30,
+30,
+0,
+4,
+},
 [14373] = {
 "Sage Korolusk",
 59,
@@ -4852,6 +5160,13 @@
 "Mog'thar",
 43,
 43,
+1,
+2,
+},
+[7040] = {
+"Black Dragonspawn",
+53,
+53,
 1,
 2,
 },
@@ -4869,12 +5184,47 @@
 0,
 2,
 },
+[3018] = {
+"Hogor Thunderhoof",
+30,
+30,
+0,
+4,
+},
+[1866] = {
+"Ravenclaw Slave",
+11,
+12,
+0,
+2,
+},
+[1489] = {
+"Zanzil Hunter",
+44,
+44,
+0,
+2,
+},
 [8360] = {
 "Elki",
 30,
 30,
 0,
 6,
+},
+[4467] = {
+"Vilebranch Soothsayer",
+46,
+47,
+0,
+2,
+},
+[10053] = {
+"Anya Maulray",
+30,
+30,
+0,
+5,
 },
 [8408] = {
 "Warlord Krellian",
@@ -4883,12 +5233,33 @@
 0,
 2,
 },
+[2999] = {
+"Taur Stonehoof",
+30,
+30,
+0,
+4,
+},
+[1952] = {
+"High Executor Hadrec",
+30,
+30,
+0,
+6,
+},
 [2116] = {
 "Blacksmith Rand",
 5,
 5,
 0,
 5,
+},
+[7441] = {
+"Winterfall Totemic",
+54,
+55,
+0,
+2,
 },
 [2124] = {
 "Isabella",
@@ -4918,6 +5289,27 @@
 1,
 5,
 },
+[4561] = {
+"Daniel Bartlett",
+30,
+30,
+0,
+5,
+},
+[2998] = {
+"Karn Stonehoof",
+35,
+35,
+0,
+4,
+},
+[1498] = {
+"Bethor Iceshard",
+60,
+60,
+0,
+6,
+},
 [14741] = {
 "Huntsman Markhor",
 45,
@@ -4930,12 +5322,26 @@
 62,
 62,
 0,
-6,
+4,
 },
-[3425] = {
-"Savannah Prowler",
-14,
-15,
+[5204] = {
+"Apothecary Zinge",
+29,
+29,
+0,
+5,
+},
+[1778] = {
+"Ferocious Grizzled Bear",
+11,
+12,
+0,
+2,
+},
+[1665] = {
+"Captain Melrache",
+12,
+12,
 0,
 2,
 },
@@ -4944,28 +5350,28 @@
 25,
 25,
 0,
-5,
+6,
 },
-[1529] = {
-"Bleeding Horror",
-9,
-10,
+[2929] = {
+"Savage Owlbeast",
+46,
+47,
 0,
 2,
 },
-[1527] = {
-"Hungering Dead",
-7,
+[7489] = {
+"Silverpine Deathguard",
+40,
+40,
+0,
+5,
+},
+[1660] = {
+"Scarlet Bodyguard",
+8,
 8,
 0,
 2,
-},
-[8143] = {
-"Loorana",
-49,
-49,
-0,
-6,
 },
 [4374] = {
 "Strashaz Hydra",
@@ -4995,26 +5401,26 @@
 0,
 4,
 },
-[1523] = {
-"Cracked Skull Soldier",
-8,
-9,
-0,
-2,
-},
-[1665] = {
-"Captain Melrache",
-12,
-12,
-0,
-2,
-},
-[2211] = {
-"Captured Mountaineer",
-9,
-9,
+[5820] = {
+"Gillian Moore",
+30,
+30,
 0,
 5,
+},
+[5677] = {
+"Summoned Succubus",
+20,
+20,
+0,
+2,
+},
+[1664] = {
+"Captain Vachon",
+11,
+11,
+0,
+2,
 },
 [4430] = {
 "Gnome Pit Crewman",
@@ -5023,12 +5429,12 @@
 0,
 5,
 },
-[2226] = {
-"Karos Razok",
-55,
-55,
-1,
-5,
+[6929] = {
+"Innkeeper Gryshka",
+30,
+30,
+0,
+6,
 },
 [246349] = {
 "Breton Samuels",
@@ -5037,12 +5443,12 @@
 0,
 5,
 },
-[1515] = {
-"Executor Zygand",
-14,
-14,
+[275437] = {
+"Dark Enforcer",
+10,
+12,
 0,
-5,
+2,
 },
 [6509] = {
 "Bloodpetal Lasher",
@@ -5072,12 +5478,12 @@
 0,
 6,
 },
-[1952] = {
-"High Executor Hadrec",
-30,
-30,
+[1506] = {
+"Scarlet Convert",
+3,
+3,
 0,
-5,
+2,
 },
 [4502] = {
 "Tharg",
@@ -5093,10 +5499,10 @@
 0,
 2,
 },
-[1866] = {
-"Ravenclaw Slave",
+[1530] = {
+"Rotting Ancestor",
+10,
 11,
-12,
 0,
 2,
 },
@@ -5107,19 +5513,19 @@
 0,
 5,
 },
-[1509] = {
-"Ragged Scavenger",
-2,
-3,
+[11548] = {
+"Loh'atu",
+45,
+45,
 0,
-4,
+5,
 },
-[1507] = {
-"Scarlet Initiate",
-3,
-4,
+[255901] = {
+"Sand Crawler",
+36,
+37,
 0,
-2,
+4,
 },
 [4550] = {
 "Ophelia Montague",
@@ -5156,26 +5562,26 @@
 0,
 5,
 },
-[1498] = {
-"Bethor Iceshard",
-60,
-60,
+[7807] = {
+"Homing Robot OOX-22/FE",
+42,
+42,
 0,
 5,
 },
-[15106] = {
-"Frostwolf Emissary",
-60,
-60,
+[1938] = {
+"Dalar Dawnweaver",
+21,
+21,
 0,
-4,
+6,
 },
-[1778] = {
-"Ferocious Grizzled Bear",
-11,
-12,
+[267323] = {
+"Clarence Gillian",
+6,
+6,
 0,
-2,
+5,
 },
 [4614] = {
 "Martha Alliestar",
@@ -5184,19 +5590,19 @@
 0,
 5,
 },
-[2997] = {
-"Jyn Stonehoof",
-30,
-30,
+[10719] = {
+"Herald of Thrall",
+50,
+50,
 0,
-6,
+4,
 },
-[4467] = {
-"Vilebranch Soothsayer",
-46,
-47,
+[5707] = {
+"Reginald Grimsford",
+20,
+20,
 0,
-2,
+5,
 },
 [9272] = {
 "Spark Nilminer",
@@ -5219,33 +5625,33 @@
 0,
 2,
 },
-[7489] = {
-"Silverpine Deathguard",
-40,
-40,
-0,
-5,
-},
-[14356] = {
-"Sawfin Frenzy",
-38,
-40,
-0,
-2,
-},
-[4572] = {
-"Silas Zimmer",
+[4731] = {
+"Zachariah Post",
 30,
 30,
 0,
 5,
 },
-[1489] = {
-"Zanzil Hunter",
-44,
-44,
+[271929] = {
+"Shen'dorei Windwell",
+1,
+2,
+0,
+5,
+},
+[1538] = {
+"Scarlet Friar",
+9,
+10,
 0,
 2,
+},
+[6112] = {
+"Windfury Totem",
+39,
+39,
+0,
+5,
 },
 [6741] = {
 "Innkeeper Norman",
@@ -5254,12 +5660,12 @@
 0,
 5,
 },
-[276020] = {
-"Riptear",
-13,
-13,
-1,
-2,
+[267842] = {
+"Bitter Baitling",
+60,
+60,
+0,
+5,
 },
 [2356] = {
 "Elder Gray Bear",
@@ -5289,26 +5695,26 @@
 1,
 2,
 },
-[5724] = {
-"Ageron Kargal",
-15,
-15,
+[6289] = {
+"Rand Rhobart",
+13,
+13,
 0,
 5,
 },
-[275437] = {
-"Dark Enforcer",
-10,
-12,
+[9270] = {
+"Williden Marshal",
+48,
+48,
 0,
-2,
+5,
 },
-[1660] = {
-"Scarlet Bodyguard",
-8,
-8,
+[8674] = {
+"Auctioneer Stampi",
+50,
+50,
 0,
-2,
+5,
 },
 [263316] = {
 "Picked Carcass",
@@ -5331,24 +5737,24 @@
 0,
 6,
 },
-[1530] = {
-"Rotting Ancestor",
-10,
-11,
+[259358] = {
+"Treant",
+57,
+59,
+0,
+4,
+},
+[1727] = {
+"Defias Worker",
+16,
+16,
 0,
 2,
 },
-[5668] = {
-"Mattie Alred",
-20,
-20,
-0,
-5,
-},
-[271368] = {
-"Shadowgale Squirrel",
-36,
-36,
+[4589] = {
+"Joseph Moore",
+30,
+30,
 0,
 5,
 },
@@ -5366,19 +5772,19 @@
 0,
 2,
 },
-[263113] = {
-"Myriaal Mistwake",
-10,
-10,
+[4573] = {
+"Armand Cromwell",
+35,
+35,
 0,
 5,
 },
-[1938] = {
-"Dalar Dawnweaver",
-21,
-21,
+[5624] = {
+"Undercity Guardian",
+55,
+55,
 0,
-5,
+6,
 },
 [9688] = {
 "Windwall Totem II",
@@ -5387,131 +5793,33 @@
 0,
 5,
 },
-[5820] = {
-"Gillian Moore",
-30,
-30,
+[276595] = {
+"Dominik Eno",
+53,
+53,
 0,
-5,
-},
-[5677] = {
-"Summoned Succubus",
-20,
-20,
-0,
-2,
-},
-[2929] = {
-"Savage Owlbeast",
-46,
-47,
-0,
-2,
-},
-[7553] = {
-"Great Horned Owl",
-38,
-38,
-0,
-5,
-},
-[271929] = {
-"Shen'dorei Windwell",
-1,
-2,
-0,
-5,
-},
-[1506] = {
-"Scarlet Convert",
-3,
-3,
-0,
-2,
-},
-[1488] = {
-"Zanzil Zombie",
-43,
-44,
-0,
-2,
-},
-[10719] = {
-"Herald of Thrall",
-50,
-50,
-0,
-4,
-},
-[5707] = {
-"Reginald Grimsford",
-20,
-20,
-0,
-5,
-},
-[2464] = {
-"Commander Aggro'gosh",
-60,
-60,
-1,
 6,
 },
-[6289] = {
-"Rand Rhobart",
-13,
-13,
-0,
+[11870] = {
+"Archibald",
+50,
+50,
+1,
 5,
 },
-[4475] = {
-"Blighted Zombie",
-52,
-52,
+[7156] = {
+"Deadwood Den Watcher",
+53,
+54,
 0,
 2,
 },
-[260430] = {
-"Shadowvale Mystic",
-10,
-12,
-0,
-2,
-},
-[259358] = {
-"Treant",
-57,
-59,
-0,
-4,
-},
-[11548] = {
-"Loh'atu",
-45,
-45,
+[273193] = {
+"Rakkamar",
+35,
+35,
 0,
 5,
-},
-[255901] = {
-"Sand Crawler",
-36,
-37,
-0,
-4,
-},
-[7807] = {
-"Homing Robot OOX-22/FE",
-42,
-42,
-0,
-5,
-},
-[261710] = {
-"Twilight Brute",
-39,
-40,
-0,
-2,
 },
 [4474] = {
 "Rotting Cadaver",
@@ -5520,12 +5828,110 @@
 0,
 2,
 },
-[1545] = {
-"Vile Fin Muckdweller",
-9,
-9,
+[7623] = {
+"Dispatch Commander Ruag",
+60,
+60,
+0,
+6,
+},
+[276795] = {
+"Anya Rince",
+52,
+52,
+0,
+5,
+},
+[1688] = {
+"Night Web Matriarch",
+5,
+5,
 0,
 2,
+},
+[14528] = {
+"Precious",
+60,
+60,
+1,
+4,
+},
+[2464] = {
+"Commander Aggro'gosh",
+60,
+60,
+1,
+6,
+},
+[1387] = {
+"Thysta",
+55,
+55,
+1,
+6,
+},
+[4609] = {
+"Doctor Marsh",
+35,
+35,
+0,
+5,
+},
+[260430] = {
+"Shadowvale Mystic",
+10,
+12,
+0,
+2,
+},
+[5054] = {
+"Krumn",
+50,
+50,
+0,
+4,
+},
+[2761] = {
+"Cresting Exile",
+39,
+39,
+0,
+2,
+},
+[12257] = {
+"Mechanical Yeti",
+58,
+58,
+0,
+2,
+},
+[1785] = {
+"Skeletal Terror",
+54,
+54,
+0,
+2,
+},
+[261710] = {
+"Twilight Brute",
+39,
+40,
+0,
+2,
+},
+[7449] = {
+"Chillwind Ravager",
+57,
+58,
+0,
+2,
+},
+[11187] = {
+"Himmik",
+60,
+60,
+0,
+5,
 },
 [260431] = {
 "Shadowvale Lurcher",
@@ -5534,33 +5940,33 @@
 0,
 2,
 },
-[248041] = {
-"Hyjal Stag",
-56,
-57,
-0,
-4,
-},
-[1727] = {
-"Defias Worker",
-16,
-16,
-0,
-2,
-},
-[248366] = {
-"Fraxinus",
+[273391] = {
+"Baby Crocolisk",
 60,
 60,
-1,
-4,
-},
-[9270] = {
-"Williden Marshal",
-48,
-48,
 0,
 5,
+},
+[3483] = {
+"Jahan Hawkwing",
+21,
+21,
+0,
+6,
+},
+[5523] = {
+"War Party Kodo",
+30,
+30,
+0,
+5,
+},
+[7153] = {
+"Deadwood Warrior",
+48,
+49,
+0,
+2,
 },
 [261711] = {
 "Empowered Brute",
@@ -5590,19 +5996,19 @@
 0,
 2,
 },
-[4609] = {
-"Doctor Marsh",
-35,
-35,
+[248395] = {
+"Tainted Shrubbery",
+55,
+56,
 0,
-5,
+2,
 },
-[7098] = {
-"Ironbeak Screecher",
-52,
-52,
+[7154] = {
+"Deadwood Gardener",
+48,
+49,
 0,
-4,
+2,
 },
 [7149] = {
 "Withered Protector",
@@ -5625,40 +6031,40 @@
 0,
 2,
 },
-[248395] = {
-"Tainted Shrubbery",
-55,
-56,
-0,
-2,
-},
-[273391] = {
-"Baby Crocolisk",
-60,
-60,
+[2126] = {
+"Maximillion",
+5,
+5,
 0,
 5,
 },
-[4573] = {
-"Armand Cromwell",
-35,
-35,
+[242498] = {
+"Reagent Bot",
+25,
+25,
 0,
 5,
 },
-[1785] = {
-"Skeletal Terror",
-54,
-54,
+[9298] = {
+"Donova Snowden",
+50,
+50,
 0,
-2,
+5,
 },
-[276595] = {
-"Dominik Eno",
-53,
-53,
+[6930] = {
+"Innkeeper Karakul",
+30,
+30,
 0,
 6,
+},
+[262306] = {
+"Mukomonji",
+62,
+62,
+1,
+4,
 },
 [2584] = {
 "Stromgarde Defender",
@@ -5674,19 +6080,19 @@
 1,
 1,
 },
-[12257] = {
-"Mechanical Yeti",
-58,
-58,
-0,
-2,
+[15178] = {
+"Runk Windtamer",
+55,
+55,
+1,
+6,
 },
-[7449] = {
-"Chillwind Ravager",
-57,
-58,
+[5190] = {
+"Merill Pleasance",
+25,
+25,
 0,
-2,
+5,
 },
 [5198] = {
 "Arctic Riding Wolf",
@@ -5700,35 +6106,35 @@
 30,
 30,
 0,
-6,
-},
-[14528] = {
-"Precious",
-60,
-60,
-1,
 4,
+},
+[11183] = {
+"Blixxrak",
+55,
+55,
+0,
+5,
 },
 [8393] = {
 "Thersa Windsong",
 45,
 45,
 0,
-6,
+4,
 },
-[5624] = {
-"Undercity Guardian",
+[10183] = {
+"Moonflare Totem",
 55,
 55,
 0,
-5,
-},
-[10806] = {
-"Ursius",
-56,
-56,
-1,
 2,
+},
+[9998] = {
+"Shizzle",
+40,
+40,
+0,
+5,
 },
 [253526] = {
 "Bristleback Skullcrusher",
@@ -5744,19 +6150,19 @@
 1,
 5,
 },
-[9376] = {
-"Blazerunner",
-56,
-56,
-1,
-2,
-},
-[7101] = {
-"Warpwood Shredder",
-53,
-54,
+[7407] = {
+"Chief Engineer Bilgewhizzle",
+50,
+50,
 0,
-2,
+5,
+},
+[15165] = {
+"Haughty Modiste",
+51,
+51,
+0,
+5,
 },
 [5278] = {
 "Sprite Darter",
@@ -5793,26 +6199,26 @@
 0,
 2,
 },
-[273193] = {
-"Rakkamar",
-35,
-35,
-0,
-5,
-},
-[9464] = {
-"Overlord Ror",
-51,
+[7125] = {
+"Jaedenar Hound",
+50,
 51,
 0,
 2,
 },
-[7623] = {
-"Dispatch Commander Ruag",
-60,
-60,
+[7440] = {
+"Winterfall Den Watcher",
+55,
+56,
 0,
-6,
+2,
+},
+[2974] = {
+"Kodo Matriarch",
+12,
+12,
+0,
+4,
 },
 [7389] = {
 "Senegal",
@@ -5842,10 +6248,10 @@
 0,
 1,
 },
-[242498] = {
-"Reagent Bot",
-25,
-25,
+[7367] = {
+"Stoneskin Totem V",
+46,
+53,
 0,
 5,
 },
@@ -5856,12 +6262,12 @@
 0,
 2,
 },
-[9298] = {
-"Donova Snowden",
-50,
-50,
+[10816] = {
+"Wandering Skeleton",
+55,
+55,
 0,
-5,
+2,
 },
 [7445] = {
 "Elder Shardtooth",
@@ -5905,11 +6311,11 @@
 0,
 6,
 },
-[7048] = {
-"Scalding Broodling",
-53,
-54,
-0,
+[271460] = {
+"Modr",
+32,
+32,
+1,
 2,
 },
 [2728] = {
@@ -5926,26 +6332,26 @@
 0,
 2,
 },
-[1387] = {
-"Thysta",
+[274734] = {
+"Yiyo Nightwalker",
 55,
 55,
-1,
+0,
+4,
+},
+[15116] = {
+"Grinkle",
+50,
+50,
+0,
 6,
 },
-[11183] = {
-"Blixxrak",
-55,
-55,
-0,
-5,
-},
-[11187] = {
-"Himmik",
-60,
-60,
-0,
-5,
+[2641] = {
+"Vilebranch Headhunter",
+46,
+47,
+1,
+2,
 },
 [253274] = {
 "Magram Necrokhan",
@@ -5954,12 +6360,12 @@
 1,
 1,
 },
-[2761] = {
-"Cresting Exile",
-39,
-39,
-0,
-2,
+[10540] = {
+"Vol'jin",
+-1,
+-1,
+3,
+6,
 },
 [11016] = {
 "Arko'narin",
@@ -5975,17 +6381,17 @@
 0,
 5,
 },
-[2974] = {
-"Kodo Matriarch",
-12,
-12,
-0,
+[15184] = {
+"Cenarion Hold Infantry",
+60,
+60,
+1,
 4,
 },
-[15116] = {
-"Grinkle",
-50,
-50,
+[2706] = {
+"Tor'gan",
+40,
+40,
 0,
 6,
 },
@@ -6010,33 +6416,33 @@
 1,
 1,
 },
-[2806] = {
-"Bale",
-55,
-55,
+[861] = {
+"Stonard Scout",
+37,
+37,
 0,
 6,
 },
-[7441] = {
-"Winterfall Totemic",
-54,
-55,
+[4557] = {
+"Louis Warren",
+30,
+30,
 0,
-2,
+5,
 },
-[7440] = {
-"Winterfall Den Watcher",
-55,
-56,
+[9985] = {
+"Laziphus",
+30,
+30,
 0,
-2,
+5,
 },
-[7154] = {
-"Deadwood Gardener",
-48,
-49,
+[4721] = {
+"Zangen Stonehoof",
+25,
+25,
 0,
-2,
+4,
 },
 [5598] = {
 "Atal'ai Exile",
@@ -6059,11 +6465,11 @@
 0,
 2,
 },
-[10816] = {
-"Wandering Skeleton",
-55,
-55,
-0,
+[5225] = {
+"Murk Spitter",
+46,
+47,
+1,
 2,
 },
 [263343] = {
@@ -6073,12 +6479,12 @@
 0,
 2,
 },
-[271460] = {
-"Modr",
-32,
-32,
+[16227] = {
+"Bragok",
+55,
+55,
 1,
-2,
+5,
 },
 [5646] = {
 "Sandfury Axe Thrower",
@@ -6087,12 +6493,12 @@
 1,
 2,
 },
-[10183] = {
-"Moonflare Totem",
-55,
-55,
+[983] = {
+"Thultazor",
+45,
+45,
 0,
-2,
+6,
 },
 [9273] = {
 "Petra Grossen",
@@ -6101,10 +6507,10 @@
 0,
 5,
 },
-[9998] = {
-"Shizzle",
-40,
-40,
+[5670] = {
+"Edrick Killian",
+20,
+20,
 0,
 5,
 },
@@ -6122,54 +6528,54 @@
 0,
 5,
 },
-[4557] = {
-"Louis Warren",
-30,
-30,
+[7363] = {
+"Kum'isha the Collector",
+60,
+60,
 0,
 5,
 },
-[7092] = {
-"Tainted Ooze",
-51,
+[8581] = {
+"Blood Elf Defender",
+52,
+53,
+0,
+2,
+},
+[271914] = {
+"Undercity Cockroach",
+18,
+18,
+0,
+5,
+},
+[9086] = {
+"Grunt Gargal",
+52,
 52,
 0,
-2,
+5,
 },
-[3325] = {
-"Mirket",
-50,
-50,
+[10881] = {
+"Bluff Runner Windstrider",
+3,
+3,
 0,
-6,
+5,
 },
-[5547] = {
-"Grunt Tharlak",
+[7450] = {
+"Ragged Owlbeast",
+53,
 55,
-55,
-0,
-6,
-},
-[1084] = {
-"Young Sawtooth Crocolisk",
-35,
-35,
 0,
 2,
 },
-[6746] = {
-"Innkeeper Pala",
-30,
-30,
+[3589] = {
+"Keina",
+10,
+10,
 0,
-6,
-},
-[259052] = {
-"Rog'mar Poacher",
-38,
-39,
-0,
-6,
+5,
 },
 [5750] = {
 "Gina Lang",
@@ -6185,12 +6591,12 @@
 0,
 5,
 },
-[7456] = {
-"Winterspring Screecher",
-57,
-59,
+[9529] = {
+"Maybess Riverbreeze",
+60,
+60,
 0,
-4,
+5,
 },
 [5774] = {
 "Riding Wolf",
@@ -6199,10 +6605,10 @@
 0,
 5,
 },
-[9529] = {
-"Maybess Riverbreeze",
-60,
-60,
+[3003] = {
+"Fyr Mistrunner",
+30,
+30,
 0,
 5,
 },
@@ -6220,12 +6626,12 @@
 0,
 6,
 },
-[7407] = {
-"Chief Engineer Bilgewhizzle",
-50,
-50,
+[6746] = {
+"Innkeeper Pala",
+30,
+30,
 0,
-5,
+6,
 },
 [11624] = {
 "Taiga Wisemane",
@@ -6234,26 +6640,26 @@
 0,
 6,
 },
-[861] = {
-"Stonard Scout",
-37,
-37,
-0,
-6,
-},
-[3258] = {
-"Bristleback Hunter",
-17,
-17,
+[7448] = {
+"Chillwind Chimaera",
+55,
+57,
 0,
 2,
 },
-[15184] = {
-"Cenarion Hold Infantry",
-60,
-60,
-1,
+[6512] = {
+"Bloodpetal Trapper",
+52,
+53,
+0,
 4,
+},
+[4129] = {
+"Hecklefang Snarler",
+19,
+19,
+0,
+2,
 },
 [262838] = {
 "Magram Marauder",
@@ -6269,19 +6675,19 @@
 0,
 2,
 },
-[9086] = {
-"Grunt Gargal",
-52,
-52,
-0,
-5,
+[7135] = {
+"Infernal Bodyguard",
+54,
+54,
+1,
+2,
 },
-[7367] = {
-"Stoneskin Totem V",
-46,
-53,
+[1775] = {
+"Zun'dartha",
+60,
+60,
 0,
-5,
+6,
 },
 [11752] = {
 "Blaise Montgomery",
@@ -6304,19 +6710,19 @@
 0,
 5,
 },
-[3003] = {
-"Fyr Mistrunner",
-30,
-30,
-0,
-5,
+[2647] = {
+"Vilebranch Soul Eater",
+49,
+50,
+1,
+2,
 },
-[11185] = {
-"Xizzer Fizzbolt",
-57,
-57,
-0,
+[251371] = {
+"Falorne Fallwind",
 5,
+5,
+0,
+1,
 },
 [11832] = {
 "Keeper Remulos",
@@ -6332,12 +6738,12 @@
 0,
 2,
 },
-[7450] = {
-"Ragged Owlbeast",
-53,
-55,
+[14757] = {
+"Elder Torntusk",
+48,
+48,
 0,
-2,
+5,
 },
 [5942] = {
 "Zansoa",
@@ -6346,26 +6752,26 @@
 0,
 6,
 },
-[3589] = {
-"Keina",
-10,
-10,
+[1244] = {
+"Rethiel the Greenwarden",
+30,
+30,
 0,
-5,
+1,
 },
-[2641] = {
-"Vilebranch Headhunter",
-46,
-47,
+[5958] = {
+"Thuul",
+45,
+45,
+0,
+4,
+},
+[7041] = {
+"Black Wyrmkin",
+53,
+53,
 1,
 2,
-},
-[10540] = {
-"Vol'jin",
--1,
--1,
-3,
-6,
 },
 [8021] = {
 "Orwin Gizzmick",
@@ -6395,19 +6801,19 @@
 0,
 5,
 },
-[11141] = {
-"Spirit of Trey Lightforge",
-53,
-53,
-1,
-2,
-},
-[9985] = {
-"Laziphus",
-30,
-30,
+[3004] = {
+"Tepa",
+35,
+35,
 0,
-5,
+4,
+},
+[7113] = {
+"Jaedenar Guardian",
+50,
+51,
+0,
+2,
 },
 [3012] = {
 "Nata Dawnstrider",
@@ -6416,26 +6822,26 @@
 0,
 6,
 },
-[2055] = {
-"Master Apothecary Faranell",
-50,
-50,
+[8124] = {
+"Qizzik",
+45,
+45,
 0,
-6,
+5,
 },
-[7448] = {
-"Chillwind Chimaera",
-55,
-57,
+[249702] = {
+"Wilted Lashling",
+59,
+59,
 0,
 2,
 },
-[5225] = {
-"Murk Spitter",
-46,
-47,
-1,
-2,
+[3024] = {
+"Tah Winterhoof",
+30,
+30,
+0,
+4,
 },
 [10057] = {
 "Theodore Mont Claire",
@@ -6444,40 +6850,40 @@
 0,
 6,
 },
-[16227] = {
-"Bragok",
-55,
-55,
+[2642] = {
+"Vilebranch Shadowcaster",
+47,
+48,
 1,
-5,
+2,
 },
-[12136] = {
-"Snurk Bucksquick",
-45,
-45,
+[3036] = {
+"Kym Wildmane",
+40,
+40,
 0,
-6,
+4,
 },
-[983] = {
-"Thultazor",
-45,
-45,
-0,
-6,
-},
-[8581] = {
-"Blood Elf Defender",
+[7047] = {
+"Black Broodling",
+51,
 52,
-53,
 0,
 2,
 },
-[12045] = {
-"Hae'Wilani",
-30,
-30,
+[7039] = {
+"War Reaver",
+53,
+55,
 0,
-6,
+2,
+},
+[9695] = {
+"Deathlash Scorpid",
+54,
+55,
+0,
+2,
 },
 [271034] = {
 "Gragtharr",
@@ -6486,19 +6892,19 @@
 0,
 6,
 },
-[3239] = {
-"Thunderhead",
-20,
-21,
+[3261] = {
+"Bristleback Thornweaver",
+19,
+19,
 0,
 2,
 },
-[10881] = {
-"Bluff Runner Windstrider",
-3,
-3,
+[6194] = {
+"Spitelash Serpent Guard",
+48,
+49,
 0,
-5,
+2,
 },
 [6126] = {
 "Haldarr Trickster",
@@ -6514,19 +6920,19 @@
 0,
 5,
 },
-[2642] = {
-"Vilebranch Shadowcaster",
-47,
-48,
-1,
-2,
-},
-[249702] = {
-"Wilted Lashling",
-59,
-59,
+[3239] = {
+"Thunderhead",
+20,
+21,
 0,
 2,
+},
+[12296] = {
+"Sickly Gazelle",
+3,
+3,
+0,
+4,
 },
 [8218] = {
 "Witherheart the Stalker",
@@ -6544,17 +6950,17 @@
 },
 [4127] = {
 "Hecklefang Hyena",
-16,
+15,
 16,
 0,
 2,
 },
-[2583] = {
-"Stromgarde Troll Hunter",
-37,
-38,
-1,
-1,
+[236028] = {
+"Honey Wasp",
+47,
+49,
+0,
+2,
 },
 [6190] = {
 "Spitelash Warrior",
@@ -6577,40 +6983,40 @@
 0,
 6,
 },
-[766] = {
-"Tangled Horror",
-40,
-40,
+[768] = {
+"Shadow Panther",
+39,
+39,
 0,
 2,
 },
-[1244] = {
-"Rethiel the Greenwarden",
+[258574] = {
+"Mudfin Warrior",
+38,
+38,
+0,
+2,
+},
+[8362] = {
+"Kuruk",
 30,
 30,
 0,
-1,
+4,
 },
-[255772] = {
-"Redridge Trapper",
-36,
-37,
+[2465] = {
+"Far Seer Mok'thardin",
+45,
+45,
 0,
-2,
+6,
 },
-[3261] = {
-"Bristleback Thornweaver",
-19,
-19,
+[249235] = {
+"Kaylaena Springwhisper",
+60,
+60,
 0,
-2,
-},
-[6194] = {
-"Spitelash Serpent Guard",
-48,
-49,
-0,
-2,
+5,
 },
 [3128] = {
 "Kul Tiras Sailor",
@@ -6619,26 +7025,26 @@
 0,
 1,
 },
-[4466] = {
-"Vilebranch Scalper",
-46,
-46,
-0,
-2,
+[260102] = {
+"Bandarion Keep Paladin",
+55,
+55,
+1,
+5,
 },
-[4129] = {
-"Hecklefang Snarler",
-19,
-19,
-0,
-2,
+[9459] = {
+"Cyrus Therepentous",
+55,
+55,
+1,
+5,
 },
-[7113] = {
-"Jaedenar Guardian",
-50,
-51,
+[256655] = {
+"Gorg",
+38,
+38,
 0,
-2,
+6,
 },
 [3144] = {
 "Eitrigg",
@@ -6647,10 +7053,10 @@
 0,
 6,
 },
-[1775] = {
-"Zun'dartha",
-60,
-60,
+[3309] = {
+"Karus",
+45,
+45,
 0,
 6,
 },
@@ -6661,26 +7067,19 @@
 1,
 5,
 },
-[7135] = {
-"Infernal Bodyguard",
-54,
-54,
-1,
-2,
-},
-[14727] = {
-"Vehena",
-35,
-35,
-0,
-6,
-},
-[14757] = {
-"Elder Torntusk",
-48,
-48,
+[8888] = {
+"Franclorn Forgewright",
+60,
+60,
 0,
 5,
+},
+[2437] = {
+"Keeper Bel'varil",
+34,
+34,
+0,
+6,
 },
 [2408] = {
 "Snapjaw",
@@ -6689,19 +7088,26 @@
 0,
 4,
 },
-[8586] = {
-"Haggrum Bloodfist",
-45,
-45,
+[2429] = {
+"Novice Thaivand",
+30,
+30,
 0,
-5,
+6,
 },
-[2132] = {
-"Carolai Anise",
-25,
-25,
+[14727] = {
+"Vehena",
+35,
+35,
 0,
-5,
+6,
+},
+[6379] = {
+"Thunderhead Patriarch",
+52,
+52,
+0,
+2,
 },
 [10665] = {
 "Junior Apothecary Holland",
@@ -6710,12 +7116,12 @@
 0,
 5,
 },
-[8977] = {
-"Krom'Grul",
-54,
-54,
+[6510] = {
+"Bloodpetal Flayer",
+51,
+52,
 0,
-2,
+4,
 },
 [3188] = {
 "Master Gadrin",
@@ -6724,12 +7130,12 @@
 0,
 6,
 },
-[4452] = {
-"Kravel Koalbeard",
-29,
-29,
+[5308] = {
+"Rogue Vale Screecher",
+44,
+46,
 0,
-5,
+2,
 },
 [4343] = {
 "Drywallow Snapper",
@@ -6745,10 +7151,10 @@
 0,
 5,
 },
-[4359] = {
-"Mirefin Murloc",
-35,
-35,
+[3204] = {
+"Gazz'uz",
+14,
+14,
 0,
 2,
 },
@@ -6759,6 +7165,13 @@
 1,
 1,
 },
+[11835] = {
+"Theodore Griffs",
+50,
+50,
+0,
+5,
+},
 [8762] = {
 "Timberweb Recluse",
 48,
@@ -6766,33 +7179,26 @@
 0,
 2,
 },
-[3216] = {
-"Neeru Fireblade",
-37,
-37,
+[9623] = {
+"A-Me 01",
+48,
+48,
 0,
-6,
+5,
 },
-[3252] = {
-"Silithid Swarmer",
-22,
-22,
+[228216] = {
+"Nami",
+60,
+60,
 0,
-2,
+5,
 },
-[7040] = {
-"Black Dragonspawn",
-53,
-53,
+[3300] = {
+"Adder",
 1,
-2,
-},
-[7047] = {
-"Black Broodling",
-51,
-52,
+1,
 0,
-2,
+4,
 },
 [263369] = {
 "G45-B4G",
@@ -6801,12 +7207,12 @@
 0,
 2,
 },
-[7039] = {
-"War Reaver",
-53,
-55,
+[9564] = {
+"Frezza",
+45,
+45,
 0,
-2,
+6,
 },
 [3240] = {
 "Stormsnout",
@@ -6836,12 +7242,12 @@
 1,
 2,
 },
-[6510] = {
-"Bloodpetal Flayer",
-51,
-52,
+[3256] = {
+"Sunscale Scytheclaw",
+17,
+18,
 0,
-4,
+2,
 },
 [259431] = {
 "Rudolph Gelhardt",
@@ -6850,10 +7256,10 @@
 0,
 2,
 },
-[8496] = {
-"Liv Rizzlefix",
-17,
-17,
+[4646] = {
+"Gelkis Outrunner",
+32,
+33,
 0,
 5,
 },
@@ -6871,19 +7277,19 @@
 0,
 5,
 },
-[236028] = {
-"Honey Wasp",
-47,
-49,
-0,
-2,
-},
 [260968] = {
 "Twilight Mauler",
 41,
 42,
 0,
 2,
+},
+[3348] = {
+"Kor'geld",
+30,
+30,
+0,
+6,
 },
 [15175] = {
 "Khur Hornstriker",
@@ -6892,17 +7298,17 @@
 0,
 4,
 },
-[768] = {
-"Shadow Panther",
-39,
-39,
+[1114] = {
+"Jungle Thunderer",
+37,
+38,
 0,
 2,
 },
-[9162] = {
-"Young Diemetradon",
-49,
-50,
+[3245] = {
+"Ornery Plainstrider",
+16,
+17,
 0,
 2,
 },
@@ -6911,21 +7317,14 @@
 55,
 55,
 0,
-6,
+4,
 },
-[4551] = {
-"Michael Garrett",
-55,
-55,
-1,
-5,
-},
-[4559] = {
-"Timothy Weldon",
-30,
-30,
+[255850] = {
+"Bolder'ok Brute",
+42,
+44,
 0,
-5,
+4,
 },
 [3304] = {
 "Master Vornal",
@@ -6934,19 +7333,26 @@
 0,
 6,
 },
-[258574] = {
-"Mudfin Warrior",
-38,
-38,
-0,
-2,
-},
-[228216] = {
-"Nami",
-60,
-60,
+[2498] = {
+"Crank Fizzlebub",
+34,
+34,
 0,
 5,
+},
+[8496] = {
+"Liv Rizzlefix",
+17,
+17,
+0,
+5,
+},
+[9162] = {
+"Young Diemetradon",
+49,
+50,
+0,
+2,
 },
 [3320] = {
 "Soran",
@@ -6962,12 +7368,12 @@
 0,
 2,
 },
-[2465] = {
-"Far Seer Mok'thardin",
-45,
-45,
+[259179] = {
+"Redridge Thug",
+38,
+39,
 0,
-6,
+2,
 },
 [255851] = {
 "Mature Paletusk",
@@ -6976,26 +7382,26 @@
 0,
 4,
 },
-[249235] = {
-"Kaylaena Springwhisper",
-60,
-60,
-0,
-5,
-},
-[260969] = {
-"Twilight Instigator",
-39,
-40,
+[3284] = {
+"Venture Co. Drudger",
+14,
+15,
 0,
 2,
+},
+[6466] = {
+"Gamon",
+12,
+12,
+0,
+4,
 },
 [3344] = {
 "Kardris Dreamseeker",
 60,
 60,
 0,
-6,
+4,
 },
 [4647] = {
 "Gelkis Scout",
@@ -7018,52 +7424,52 @@
 0,
 2,
 },
-[9459] = {
-"Cyrus Therepentous",
-55,
-55,
-1,
-5,
-},
-[4679] = {
-"Nether Maiden",
-37,
-37,
-0,
-2,
-},
-[256655] = {
-"Gorg",
-38,
-38,
-0,
-6,
-},
-[4143] = {
-"Sparkleshell Snapper",
-35,
-35,
+[3466] = {
+"Zhevra Courser",
+20,
+21,
 0,
 4,
 },
-[260102] = {
-"Bandarion Keep Paladin",
+[6726] = {
+"Thalon",
 55,
 55,
 1,
-5,
+6,
 },
-[2437] = {
-"Keeper Bel'varil",
-34,
-34,
+[257056] = {
+"Buzzbeak",
+41,
+41,
+1,
+2,
+},
+[2351] = {
+"Gray Bear",
+21,
+21,
+0,
+2,
+},
+[261313] = {
+"Naluk",
+36,
+36,
 0,
 6,
 },
-[259179] = {
-"Redridge Thug",
-38,
-39,
+[2671] = {
+"Mechanical Squirrel",
+21,
+41,
+0,
+5,
+},
+[3384] = {
+"Southsea Privateer",
+14,
+14,
 0,
 2,
 },
@@ -7074,26 +7480,26 @@
 0,
 2,
 },
-[2498] = {
-"Crank Fizzlebub",
-34,
-34,
-0,
-5,
-},
-[2429] = {
-"Novice Thaivand",
-30,
-30,
-0,
-6,
-},
-[3466] = {
-"Zhevra Courser",
-20,
-21,
+[1984] = {
+"Young Thistle Boar",
+1,
+1,
 0,
 4,
+},
+[6518] = {
+"Tar Lurker",
+52,
+54,
+0,
+2,
+},
+[259158] = {
+"Fuzzle",
+38,
+38,
+0,
+2,
 },
 [11561] = {
 "Undead Ravager",
@@ -7114,7 +7520,7 @@
 30,
 30,
 0,
-5,
+6,
 },
 [13656] = {
 "Willow",
@@ -7144,33 +7550,33 @@
 0,
 2,
 },
-[3384] = {
-"Southsea Privateer",
-14,
-14,
+[262477] = {
+"Cinderscale Warrior",
+41,
+42,
 0,
 2,
 },
-[8888] = {
-"Franclorn Forgewright",
-60,
-60,
+[4624] = {
+"Booty Bay Bruiser",
+57,
+57,
 0,
 5,
 },
-[6379] = {
-"Thunderhead Patriarch",
-52,
-52,
+[1693] = {
+"Loch Crocolisk",
+14,
+14,
 0,
 2,
 },
-[6726] = {
-"Thalon",
-55,
-55,
-1,
-6,
+[6546] = {
+"Tabetha",
+62,
+62,
+0,
+5,
 },
 [3448] = {
 "Tonga Runetotem",
@@ -7200,26 +7606,26 @@
 1,
 2,
 },
-[261313] = {
-"Naluk",
-36,
-36,
+[3098] = {
+"Mottled Boar",
+1,
+1,
 0,
-6,
+4,
 },
-[11835] = {
-"Theodore Griffs",
+[193] = {
+"Blue Dragonspawn",
 50,
-50,
-0,
-5,
-},
-[1114] = {
-"Jungle Thunderer",
-37,
-38,
-0,
+51,
+1,
 2,
+},
+[11833] = {
+"Rahauro",
+20,
+20,
+0,
+4,
 },
 [260973] = {
 "Klunk",
@@ -7235,19 +7641,19 @@
 0,
 6,
 },
-[9564] = {
-"Frezza",
-45,
-45,
+[9164] = {
+"Elder Diemetradon",
+54,
+55,
 0,
-6,
+2,
 },
-[271913] = {
-"Plagued Cockroach",
-16,
-52,
+[263120] = {
+"Gray Dawnbright",
+40,
+40,
 0,
-5,
+1,
 },
 [265944] = {
 "William Pickman",
@@ -7256,12 +7662,12 @@
 0,
 5,
 },
-[1562] = {
-"Bloodsail Mage",
-41,
-41,
+[3230] = {
+"Nazgrel",
+62,
+62,
 0,
-1,
+4,
 },
 [11945] = {
 "Claire Willower",
@@ -7277,33 +7683,33 @@
 0,
 5,
 },
-[3245] = {
-"Ornery Plainstrider",
-16,
-17,
+[5412] = {
+"Gurda Wildmane",
+35,
+35,
+0,
+5,
+},
+[6196] = {
+"Spitelash Myrmidon",
+50,
+51,
 0,
 2,
 },
-[3123] = {
-"Bloodtalon Scythemaw",
-8,
+[4544] = {
+"Krueg Skullsplitter",
+37,
+37,
+0,
+6,
+},
+[2960] = {
+"Prairie Wolf Alpha",
+9,
 9,
 0,
 2,
-},
-[264850] = {
-"Hawk",
-38,
-60,
-0,
-5,
-},
-[16417] = {
-"Rumsen Fizzlebrack",
-44,
-44,
-0,
-5,
 },
 [261998] = {
 "Cenarion Hold Berserker",
@@ -7312,19 +7718,19 @@
 0,
 4,
 },
-[2558] = {
-"Witherbark Berserker",
-36,
-37,
-1,
-2,
-},
-[13699] = {
-"Selendra",
-40,
-40,
+[3084] = {
+"Bluffwatcher",
+55,
+55,
 0,
 4,
+},
+[11686] = {
+"Ghostly Raider",
+40,
+41,
+0,
+2,
 },
 [254578] = {
 "Mithera",
@@ -7354,12 +7760,12 @@
 0,
 5,
 },
-[7408] = {
-"Spigot Operator Luglunket",
+[2703] = {
+"Zengu",
 40,
 40,
 0,
-5,
+6,
 },
 [7110] = {
 "Jadefire Shadowstalker",
@@ -7368,40 +7774,40 @@
 0,
 2,
 },
-[259158] = {
-"Fuzzle",
-38,
-38,
-0,
-2,
-},
-[3230] = {
-"Nazgrel",
-62,
-62,
-0,
-6,
-},
-[2671] = {
-"Mechanical Squirrel",
-21,
-41,
+[4453] = {
+"Wizzle Brassbolts",
+31,
+31,
 0,
 5,
 },
-[268831] = {
-"Plains Prowler",
-39,
-40,
+[268744] = {
+"Frog Familiar",
+42,
+42,
+0,
+5,
+},
+[11019] = {
+"Jessir Moonbow",
+50,
+50,
+0,
+5,
+},
+[6527] = {
+"Tar Creeper",
+51,
+52,
 0,
 2,
 },
-[256675] = {
-"Innkeeper Toka",
-38,
-38,
-0,
-6,
+[258595] = {
+"Snufflesnout",
+44,
+44,
+1,
+2,
 },
 [7158] = {
 "Deadwood Shaman",
@@ -7410,26 +7816,26 @@
 0,
 2,
 },
-[3098] = {
-"Mottled Boar",
-1,
-1,
+[250539] = {
+"Paladin Trainee",
+10,
+10,
+0,
+5,
+},
+[256904] = {
+"Farholde Scout",
+38,
+39,
 0,
 4,
 },
-[262477] = {
-"Cinderscale Warrior",
-41,
-42,
+[258588] = {
+"Jumbo Crawfish",
+38,
+40,
 0,
-2,
-},
-[1526] = {
-"Ravaged Corpse",
-6,
-7,
-0,
-2,
+4,
 },
 [14376] = {
 "Scout Manslayer",
@@ -7445,17 +7851,17 @@
 1,
 6,
 },
-[268744] = {
-"Frog Familiar",
-42,
-42,
-0,
-5,
+[2558] = {
+"Witherbark Berserker",
+36,
+37,
+1,
+2,
 },
-[6546] = {
-"Tabetha",
-62,
-62,
+[2494] = {
+"Privateer Bloads",
+40,
+40,
 0,
 5,
 },
@@ -7464,35 +7870,35 @@
 60,
 60,
 1,
-5,
+4,
 },
-[4624] = {
-"Booty Bay Bruiser",
-57,
-57,
-0,
-5,
-},
-[4453] = {
-"Wizzle Brassbolts",
-31,
-31,
-0,
-5,
-},
-[5412] = {
-"Gurda Wildmane",
-35,
-35,
-0,
-5,
-},
-[8659] = {
-"Jes'rimon",
-50,
-50,
+[3318] = {
+"Koma",
+45,
+45,
 0,
 6,
+},
+[3369] = {
+"Gotri",
+30,
+30,
+0,
+6,
+},
+[2640] = {
+"Vilebranch Witch Doctor",
+46,
+47,
+0,
+2,
+},
+[8363] = {
+"Shadi Mistrunner",
+30,
+30,
+0,
+4,
 },
 [246393] = {
 "Jorin Croge",
@@ -7508,33 +7914,33 @@
 0,
 5,
 },
+[10682] = {
+"Raider Kerr",
+35,
+35,
+0,
+6,
+},
+[251001] = {
+"Deathguard Kristof",
+55,
+55,
+0,
+5,
+},
+[1534] = {
+"Wailing Ancestor",
+9,
+10,
+0,
+2,
+},
 [8882] = {
 "Riding Tiger",
 2,
 2,
 0,
 5,
-},
-[9164] = {
-"Elder Diemetradon",
-54,
-55,
-0,
-2,
-},
-[2703] = {
-"Zengu",
-40,
-40,
-0,
-6,
-},
-[11686] = {
-"Ghostly Raider",
-40,
-41,
-0,
-2,
 },
 [5263] = {
 "Mummified Atal'ai",
@@ -7543,10 +7949,10 @@
 1,
 2,
 },
-[7382] = {
-"Orange Tabby",
-60,
-60,
+[277729] = {
+"Arcane Elemental",
+42,
+42,
 0,
 5,
 },
@@ -7564,40 +7970,40 @@
 0,
 2,
 },
-[277727] = {
-"Deyrek Duke",
-31,
-31,
+[7414] = {
+"Mana Spring Totem II",
+39,
+47,
 0,
 5,
 },
-[4544] = {
-"Krueg Skullsplitter",
-37,
-37,
+[9082] = {
+"Thal'trak Proudtusk",
+55,
+55,
 0,
 6,
 },
-[251001] = {
-"Deathguard Kristof",
-55,
-55,
+[4507] = {
+"Daisy",
+15,
+15,
 0,
 5,
 },
-[7366] = {
-"Stoneskin Totem IV",
-39,
-45,
+[14728] = {
+"Rumstag Proudstrider",
+35,
+35,
+0,
+4,
+},
+[1499] = {
+"Magistrate Sevren",
+14,
+14,
 0,
 5,
-},
-[5423] = {
-"Scorpid Tail Lasher",
-44,
-44,
-0,
-2,
 },
 [10666] = {
 "Gordo",
@@ -7606,12 +8012,12 @@
 0,
 5,
 },
-[10682] = {
-"Raider Kerr",
-35,
-35,
+[277727] = {
+"Deyrek Duke",
+31,
+31,
 0,
-6,
+5,
 },
 [7398] = {
 "Stoneclaw Totem V",
@@ -7634,10 +8040,10 @@
 0,
 6,
 },
-[2960] = {
-"Prairie Wolf Alpha",
-9,
-9,
+[6375] = {
+"Thunderhead Hippogryph",
+46,
+48,
 0,
 2,
 },
@@ -7648,26 +8054,26 @@
 0,
 2,
 },
-[7438] = {
-"Winterfall Ursa",
-57,
-58,
+[5391] = {
+"Galen Goodward",
+37,
+37,
+0,
+5,
+},
+[222856] = {
+"Odd Totem",
+1,
+1,
+0,
+5,
+},
+[8763] = {
+"Mistwing Rogue",
+49,
+49,
 0,
 2,
-},
-[257655] = {
-"Deathguard Billmuth",
-10,
-10,
-0,
-5,
-},
-[277729] = {
-"Arcane Elemental",
-42,
-42,
-0,
-5,
 },
 [7462] = {
 "Hederine Manastalker",
@@ -7683,19 +8089,19 @@
 0,
 5,
 },
-[258595] = {
-"Snufflesnout",
-44,
-44,
-1,
-2,
-},
-[277730] = {
-"Rabid Forest Wolf",
-8,
-9,
+[251965] = {
+"Fevrath Skyhammer",
+5,
+5,
 0,
-2,
+5,
+},
+[257655] = {
+"Deathguard Billmuth",
+10,
+10,
+0,
+5,
 },
 [272101] = {
 "Deathguard Lizabetha",
@@ -7704,12 +8110,12 @@
 0,
 5,
 },
-[10922] = {
-"Greta Mosshoof",
-59,
-59,
-0,
-5,
+[257001] = {
+"Old Rot-Chum",
+42,
+42,
+1,
+2,
 },
 [235906] = {
 "Elder Bramblesnap",
@@ -7718,33 +8124,33 @@
 0,
 2,
 },
-[11019] = {
-"Jessir Moonbow",
-50,
-50,
+[14730] = {
+"Revantusk Watcher",
+55,
+55,
 0,
 5,
 },
-[6527] = {
-"Tar Creeper",
-51,
-52,
+[12030] = {
+"Malux",
+30,
+30,
+0,
+6,
+},
+[11025] = {
+"Mukdrak",
+26,
+26,
+0,
+6,
+},
+[6505] = {
+"Ravasaur",
+48,
+49,
 0,
 2,
-},
-[4507] = {
-"Daisy",
-15,
-15,
-0,
-5,
-},
-[222856] = {
-"Odd Totem",
-1,
-1,
-0,
-5,
 },
 [7550] = {
 "Wood Frog",
@@ -7760,12 +8166,12 @@
 0,
 2,
 },
-[256904] = {
-"Farholde Scout",
-38,
-39,
-0,
-4,
+[257059] = {
+"Chub'chob",
+45,
+45,
+1,
+5,
 },
 [271080] = {
 "Blightsculler",
@@ -7774,33 +8180,33 @@
 4,
 2,
 },
-[2486] = {
-"Fin Fizracket",
-42,
-42,
+[244808] = {
+"Aramis Hammerhand",
+5,
+5,
 0,
 5,
 },
-[222857] = {
-"Odd Totem",
+[5543] = {
+"Clarice Foster",
+17,
+17,
+0,
+5,
+},
+[5639] = {
+"Craven Drok",
+35,
+35,
+0,
+5,
+},
+[2658] = {
+"Razorbeak Gryphon",
+43,
+45,
+0,
 1,
-1,
-0,
-5,
-},
-[14731] = {
-"Lard",
-48,
-48,
-0,
-5,
-},
-[258588] = {
-"Jumbo Crawfish",
-38,
-40,
-0,
-4,
 },
 [13177] = {
 "Vahgruk",
@@ -7809,19 +8215,19 @@
 1,
 6,
 },
-[257059] = {
-"Chub'chob",
-45,
-45,
-1,
-5,
-},
-[8763] = {
-"Mistwing Rogue",
-49,
-49,
+[2924] = {
+"Silvermane Wolf",
+43,
+44,
 0,
 2,
+},
+[3501] = {
+"Horde Guard",
+40,
+40,
+0,
+6,
 },
 [246143] = {
 "Frightened Paladin",
@@ -7844,31 +8250,31 @@
 0,
 2,
 },
-[2644] = {
-"Vilebranch Hideskinner",
-48,
-49,
+[260471] = {
+"Thrash",
+39,
+39,
+0,
+5,
+},
+[3632] = {
+"Deviate Creeper",
+16,
+16,
 1,
 2,
 },
-[261497] = {
-"Twilight Firecaller",
-40,
-41,
+[7486] = {
+"Grace of Air Totem",
+50,
+52,
 0,
-2,
+5,
 },
 [259961] = {
 "Wharfmaster Whizzbuzz",
 45,
 45,
-0,
-5,
-},
-[5639] = {
-"Craven Drok",
-35,
-35,
 0,
 5,
 },
@@ -7886,12 +8292,12 @@
 0,
 2,
 },
-[2640] = {
-"Vilebranch Witch Doctor",
-46,
-47,
+[250448] = {
+"Evin Schmidtt",
+20,
+20,
 0,
-2,
+5,
 },
 [256891] = {
 "Executioner Morg",
@@ -7912,175 +8318,7 @@
 50,
 50,
 0,
-6,
-},
-[9082] = {
-"Thal'trak Proudtusk",
-55,
-55,
-0,
-6,
-},
-[259962] = {
-"Fimbo Greasemitz",
-40,
-40,
-0,
-5,
-},
-[3100] = {
-"Elder Mottled Boar",
-8,
-9,
-0,
 4,
-},
-[257915] = {
-"Eastsea Raider",
-44,
-45,
-0,
-2,
-},
-[1499] = {
-"Magistrate Sevren",
-14,
-14,
-0,
-5,
-},
-[257001] = {
-"Old Rot-Chum",
-42,
-42,
-1,
-2,
-},
-[6375] = {
-"Thunderhead Hippogryph",
-46,
-48,
-0,
-2,
-},
-[5614] = {
-"Sarok",
-25,
-25,
-0,
-6,
-},
-[3904] = {
-"Searing Totem IV",
-44,
-53,
-0,
-5,
-},
-[257916] = {
-"Eastsea Bombardier",
-43,
-44,
-0,
-2,
-},
-[11546] = {
-"Jack Sterling",
-50,
-50,
-0,
-5,
-},
-[251965] = {
-"Fevrath Skyhammer",
-5,
-5,
-0,
-5,
-},
-[11578] = {
-"Whirlwind Shredder",
-33,
-33,
-0,
-2,
-},
-[14730] = {
-"Revantusk Watcher",
-55,
-55,
-0,
-5,
-},
-[7854] = {
-"Jangdor Swiftstrider",
-49,
-49,
-0,
-6,
-},
-[12030] = {
-"Malux",
-30,
-30,
-0,
-6,
-},
-[11025] = {
-"Mukdrak",
-26,
-26,
-0,
-6,
-},
-[2924] = {
-"Silvermane Wolf",
-43,
-44,
-0,
-2,
-},
-[2839] = {
-"Haren Kanmae",
-41,
-41,
-0,
-5,
-},
-[13737] = {
-"Marandis' Sister",
-36,
-36,
-0,
-4,
-},
-[667] = {
-"Skullsplitter Warrior",
-39,
-40,
-0,
-2,
-},
-[244808] = {
-"Aramis Hammerhand",
-5,
-5,
-0,
-5,
-},
-[9691] = {
-"Venomtip Scorpid",
-52,
-53,
-0,
-2,
-},
-[11754] = {
-"Meggi Peppinrocker",
-60,
-60,
-0,
-5,
 },
 [258491] = {
 "Kronk",
@@ -8089,75 +8327,12 @@
 1,
 2,
 },
-[11786] = {
-"Ambereye Reaver",
-41,
-42,
-1,
-2,
-},
-[10920] = {
-"Kelek Skykeeper",
-57,
-57,
-0,
-5,
-},
-[256383] = {
-"Meadowsbrook Farmhand",
-35,
-36,
-0,
-1,
-},
-[258686] = {
-"Farholde Lookout",
-46,
-46,
-0,
-1,
-},
-[2501] = {
-"\"Sea Wolf\" MacKinley",
-44,
-44,
-0,
-5,
-},
-[255894] = {
-"Innkeeper Zizplink",
+[259962] = {
+"Fimbo Greasemitz",
 40,
 40,
 0,
 5,
-},
-[256799] = {
-"Twilight Champion",
-43,
-44,
-0,
-2,
-},
-[5951] = {
-"Hare",
-1,
-1,
-0,
-4,
-},
-[6380] = {
-"Thunderhead Consort",
-54,
-54,
-0,
-2,
-},
-[270582] = {
-"Mon'ye",
-55,
-55,
-0,
-6,
 },
 [8587] = {
 "Jediga",
@@ -8166,47 +8341,19 @@
 0,
 6,
 },
-[8737] = {
-"Linken",
-40,
-40,
+[5614] = {
+"Sarok",
+25,
+25,
 0,
-5,
+6,
 },
-[259118] = {
-"Muln Earthfury",
--1,
--1,
-0,
-4,
-},
-[11687] = {
-"Ghostly Marauder",
-41,
-42,
-0,
-2,
-},
-[6508] = {
-"Venomhide Ravasaur",
+[8890] = {
+"Anvilrage Warden",
+49,
 50,
-51,
-0,
-2,
-},
-[9979] = {
-"Sarah Goode",
-30,
-30,
-0,
-5,
-},
-[270667] = {
-"Farholde Priest",
-38,
-39,
-0,
 1,
+2,
 },
 [2077] = {
 "Melithar Staghelm",
@@ -8229,10 +8376,38 @@
 1,
 2,
 },
-[4351] = {
-"Bloodfen Raptor",
-36,
-36,
+[5759] = {
+"Nurse Neela",
+10,
+10,
+0,
+5,
+},
+[257916] = {
+"Eastsea Bombardier",
+43,
+44,
+0,
+2,
+},
+[11546] = {
+"Jack Sterling",
+50,
+50,
+0,
+5,
+},
+[9598] = {
+"Arei",
+56,
+56,
+0,
+4,
+},
+[11578] = {
+"Whirlwind Shredder",
+33,
+33,
 0,
 2,
 },
@@ -8243,6 +8418,13 @@
 0,
 5,
 },
+[7854] = {
+"Jangdor Swiftstrider",
+49,
+49,
+0,
+6,
+},
 [10267] = {
 "Tinkee Steamboil",
 53,
@@ -8250,33 +8432,40 @@
 0,
 5,
 },
-[3903] = {
-"Searing Totem III",
-39,
-39,
+[10920] = {
+"Kelek Skykeeper",
+57,
+57,
 0,
-2,
+5,
 },
-[2497] = {
-"Nimboya",
-41,
-41,
+[10921] = {
+"Taronn Redfeather",
+50,
+50,
 0,
-6,
+5,
 },
-[272633] = {
-"Nuara Tremorhoof",
-60,
-60,
-1,
+[266484] = {
+"Morbin Lightbane",
+30,
+30,
+0,
+5,
+},
+[13737] = {
+"Marandis' Sister",
+36,
+36,
+0,
 4,
 },
-[4120] = {
-"Thundering Boulderkin",
-28,
-28,
+[270667] = {
+"Farholde Priest",
+38,
+39,
 0,
-2,
+1,
 },
 [262399] = {
 "Gelinda Coppergleam",
@@ -8285,19 +8474,82 @@
 0,
 5,
 },
-[267006] = {
-"Dark Neophyte",
-11,
-12,
+[9691] = {
+"Venomtip Scorpid",
+52,
+53,
 0,
 2,
 },
-[6127] = {
-"Haldarr Felsworn",
-46,
-47,
+[11754] = {
+"Meggi Peppinrocker",
+60,
+60,
+0,
+5,
+},
+[2497] = {
+"Nimboya",
+41,
+41,
+0,
+6,
+},
+[11786] = {
+"Ambereye Reaver",
+41,
+42,
+1,
+2,
+},
+[4120] = {
+"Thundering Boulderkin",
+28,
+28,
 0,
 2,
+},
+[256383] = {
+"Meadowsbrook Farmhand",
+35,
+36,
+0,
+1,
+},
+[258686] = {
+"Farholde Lookout",
+46,
+46,
+0,
+1,
+},
+[3903] = {
+"Searing Totem III",
+39,
+39,
+0,
+2,
+},
+[2536] = {
+"Jon-Jon the Crow",
+43,
+43,
+0,
+2,
+},
+[9274] = {
+"Dadanga",
+45,
+45,
+0,
+5,
+},
+[5951] = {
+"Hare",
+1,
+1,
+0,
+4,
 },
 [4649] = {
 "Gelkis Windchaser",
@@ -8305,6 +8557,20 @@
 34,
 0,
 5,
+},
+[270582] = {
+"Mon'ye",
+55,
+55,
+0,
+6,
+},
+[4341] = {
+"Drywallow Crocolisk",
+36,
+36,
+0,
+2,
 },
 [8579] = {
 "Yeh'kinya",
@@ -8319,6 +8585,146 @@
 60,
 1,
 5,
+},
+[255894] = {
+"Innkeeper Zizplink",
+40,
+40,
+0,
+5,
+},
+[2501] = {
+"\"Sea Wolf\" MacKinley",
+44,
+44,
+0,
+5,
+},
+[9979] = {
+"Sarah Goode",
+30,
+30,
+0,
+5,
+},
+[4351] = {
+"Bloodfen Raptor",
+36,
+36,
+0,
+2,
+},
+[3273] = {
+"Kolkar Stormer",
+13,
+13,
+0,
+2,
+},
+[2535] = {
+"Maury \"Club Foot\" Wilkins",
+44,
+44,
+0,
+2,
+},
+[667] = {
+"Skullsplitter Warrior",
+39,
+40,
+0,
+2,
+},
+[267006] = {
+"Dark Neophyte",
+11,
+12,
+0,
+2,
+},
+[6508] = {
+"Venomhide Ravasaur",
+50,
+51,
+0,
+2,
+},
+[247473] = {
+"Izvi Gildfizz",
+50,
+50,
+0,
+6,
+},
+[259118] = {
+"Muln Earthfury",
+-1,
+-1,
+0,
+4,
+},
+[8737] = {
+"Linken",
+40,
+40,
+0,
+5,
+},
+[272633] = {
+"Nuara Tremorhoof",
+60,
+60,
+1,
+4,
+},
+[250541] = {
+"Paladin Trainee",
+10,
+10,
+0,
+5,
+},
+[256799] = {
+"Twilight Champion",
+43,
+44,
+0,
+2,
+},
+[2839] = {
+"Haren Kanmae",
+41,
+41,
+0,
+5,
+},
+[6127] = {
+"Haldarr Felsworn",
+46,
+47,
+0,
+2,
+},
+[11687] = {
+"Ghostly Marauder",
+41,
+42,
+0,
+2,
+},
+[3904] = {
+"Searing Totem IV",
+44,
+53,
+0,
+5,
+},
+[6380] = {
+"Thunderhead Consort",
+54,
+54,
+0,
+2,
 },
 [260225] = {
 "Bloodsnout",
@@ -8362,12 +8768,12 @@
 0,
 2,
 },
-[4341] = {
-"Drywallow Crocolisk",
-36,
-36,
+[260101] = {
+"Paladin Trainee",
+10,
+10,
 0,
-2,
+5,
 },
 [10379] = {
 "Altsoba Ragetotem",
@@ -8376,12 +8782,12 @@
 0,
 6,
 },
-[247473] = {
-"Izvi Gildfizz",
+[2681] = {
+"Vilebranch Raiding Wolf",
 50,
-50,
-0,
-6,
+51,
+1,
+2,
 },
 [267008] = {
 "Leonid Barthalomew the Revered",
@@ -8390,26 +8796,26 @@
 0,
 5,
 },
-[9274] = {
-"Dadanga",
+[257915] = {
+"Eastsea Raider",
+44,
 45,
-45,
-0,
-5,
-},
-[2536] = {
-"Jon-Jon the Crow",
-43,
-43,
 0,
 2,
 },
-[250541] = {
-"Paladin Trainee",
-10,
-10,
+[261497] = {
+"Twilight Firecaller",
+40,
+41,
 0,
-5,
+2,
+},
+[3100] = {
+"Elder Mottled Boar",
+8,
+9,
+0,
+4,
 },
 [267009] = {
 "Hadric Harlson",
@@ -8437,21 +8843,21 @@
 20,
 20,
 0,
+6,
+},
+[257450] = {
+"Rog'mar Scout",
+41,
+41,
+0,
 5,
 },
-[3273] = {
-"Kolkar Stormer",
-13,
-13,
+[8379] = {
+"Archmage Xylem",
+60,
+60,
 0,
-2,
-},
-[2535] = {
-"Maury \"Club Foot\" Wilkins",
-44,
-44,
-0,
-2,
+5,
 },
 [260995] = {
 "Ogre Miner",
@@ -8467,38 +8873,38 @@
 0,
 5,
 },
-[10921] = {
-"Taronn Redfeather",
-50,
-50,
+[222857] = {
+"Odd Totem",
+1,
+1,
 0,
 5,
 },
-[9598] = {
-"Arei",
-56,
-56,
-0,
+[11688] = {
+"Cursed Centaur",
+43,
+43,
 4,
-},
-[8890] = {
-"Anvilrage Warden",
-49,
-50,
-1,
 2,
 },
-[5759] = {
-"Nurse Neela",
-10,
-10,
+[277730] = {
+"Rabid Forest Wolf",
+8,
+9,
 0,
-5,
+2,
 },
-[260101] = {
-"Paladin Trainee",
-10,
-10,
+[254560] = {
+"Twilight Shadowmancer",
+39,
+40,
+0,
+2,
+},
+[10922] = {
+"Greta Mosshoof",
+59,
+59,
 0,
 5,
 },
@@ -8516,25 +8922,25 @@
 0,
 2,
 },
-[7486] = {
-"Grace of Air Totem",
-50,
-52,
+[5423] = {
+"Scorpid Tail Lasher",
+44,
+44,
+0,
+2,
+},
+[11190] = {
+"Everlook Bruiser",
+57,
+57,
 0,
 5,
 },
-[3632] = {
-"Deviate Creeper",
-16,
-16,
-1,
-2,
-},
-[2681] = {
-"Vilebranch Raiding Wolf",
-50,
-51,
-1,
+[7438] = {
+"Winterfall Ursa",
+57,
+58,
+0,
 2,
 },
 [257926] = {
@@ -8544,19 +8950,19 @@
 0,
 1,
 },
-[260471] = {
-"Thrash",
+[10779] = {
+"Infected Squirrel",
+1,
+1,
+0,
+4,
+},
+[7366] = {
+"Stoneskin Totem IV",
 39,
-39,
+45,
 0,
 5,
-},
-[3501] = {
-"Horde Guard",
-40,
-40,
-0,
-6,
 },
 [8764] = {
 "Mistwing Ravager",
@@ -8565,26 +8971,26 @@
 0,
 2,
 },
-[2658] = {
-"Razorbeak Gryphon",
-43,
-45,
-0,
+[2644] = {
+"Vilebranch Hideskinner",
+48,
+49,
+1,
+2,
+},
+[260211] = {
+"Scoutmaster Vargas",
+42,
+42,
+1,
 1,
 },
-[257450] = {
-"Rog'mar Scout",
-41,
-41,
+[1526] = {
+"Ravaged Corpse",
+6,
+7,
 0,
-5,
-},
-[8379] = {
-"Archmage Xylem",
-60,
-60,
-0,
-5,
+2,
 },
 [12922] = {
 "Imp Minion",
@@ -8593,19 +8999,19 @@
 0,
 5,
 },
-[6505] = {
-"Ravasaur",
+[14731] = {
+"Lard",
 48,
-49,
+48,
 0,
-2,
+5,
 },
-[11688] = {
-"Cursed Centaur",
-43,
-43,
-4,
-2,
+[2486] = {
+"Fin Fizracket",
+42,
+42,
+0,
+5,
 },
 [10923] = {
 "Tenell Leafrunner",
@@ -8614,10 +9020,10 @@
 0,
 5,
 },
-[250448] = {
-"Evin Schmidtt",
-20,
-20,
+[7387] = {
+"Green Wing Macaw",
+19,
+46,
 0,
 5,
 },
@@ -8663,11 +9069,11 @@
 0,
 5,
 },
-[1534] = {
-"Wailing Ancestor",
-9,
-10,
-0,
+[256800] = {
+"Twilight Enforcer",
+45,
+45,
+1,
 2,
 },
 [6559] = {
@@ -8677,26 +9083,26 @@
 0,
 2,
 },
-[3318] = {
-"Koma",
+[11877] = {
+"Roon Wildmane",
 45,
 45,
 0,
 6,
 },
-[5391] = {
-"Galen Goodward",
-37,
-37,
+[1518] = {
+"Apothecary Johaan",
+20,
+20,
 0,
 5,
 },
-[7414] = {
-"Mana Spring Totem II",
+[268831] = {
+"Plains Prowler",
 39,
-47,
+40,
 0,
-5,
+2,
 },
 [9084] = {
 "Thunderheart",
@@ -8712,26 +9118,26 @@
 0,
 5,
 },
-[254560] = {
-"Twilight Shadowmancer",
-39,
-40,
+[3123] = {
+"Bloodtalon Scythemaw",
+8,
+9,
 0,
 2,
 },
-[260211] = {
-"Scoutmaster Vargas",
-42,
-42,
-1,
-1,
-},
-[2494] = {
-"Privateer Bloads",
+[7408] = {
+"Spigot Operator Luglunket",
 40,
 40,
 0,
 5,
+},
+[252695] = {
+"Pylon Protector",
+61,
+61,
+1,
+4,
 },
 [4584] = {
 "Gregory Charles",
@@ -8747,19 +9153,19 @@
 0,
 5,
 },
-[3369] = {
-"Gotri",
-30,
-30,
+[269068] = {
+"Eylah Sunhorn",
+55,
+55,
+0,
+4,
+},
+[256675] = {
+"Innkeeper Toka",
+38,
+38,
 0,
 6,
-},
-[250539] = {
-"Paladin Trainee",
-10,
-10,
-0,
-5,
 },
 [2309] = {
 "Thomas Arlento",
@@ -8775,10 +9181,10 @@
 0,
 6,
 },
-[7387] = {
-"Green Wing Macaw",
-19,
-46,
+[271913] = {
+"Plagued Cockroach",
+16,
+52,
 0,
 5,
 },
@@ -8796,24 +9202,24 @@
 0,
 5,
 },
-[3084] = {
-"Bluffwatcher",
-55,
-55,
+[13699] = {
+"Selendra",
+40,
+40,
 0,
-5,
+4,
 },
-[11877] = {
-"Roon Wildmane",
-45,
-45,
-0,
-6,
+[203138] = {
+"Anvilrage Overseer",
+48,
+49,
+1,
+2,
 },
-[1518] = {
-"Apothecary Johaan",
-20,
-20,
+[16417] = {
+"Rumsen Fizzlebrack",
+44,
+44,
 0,
 5,
 },
@@ -8824,10 +9230,10 @@
 0,
 2,
 },
-[11190] = {
-"Everlook Bruiser",
-57,
-57,
+[264850] = {
+"Hawk",
+38,
+60,
 0,
 5,
 },
@@ -8838,12 +9244,12 @@
 0,
 2,
 },
-[263120] = {
-"Gray Dawnbright",
-40,
-40,
+[4679] = {
+"Nether Maiden",
+37,
+37,
 0,
-1,
+2,
 },
 [268048] = {
 "Darkspear Emissary",
@@ -8852,10 +9258,10 @@
 0,
 4,
 },
-[6196] = {
-"Spitelash Myrmidon",
-50,
-51,
+[260969] = {
+"Twilight Instigator",
+39,
+40,
 0,
 2,
 },
@@ -8866,19 +9272,19 @@
 0,
 2,
 },
-[193] = {
-"Blue Dragonspawn",
-50,
-51,
-1,
+[258573] = {
+"Mudfin Oracle",
+36,
+36,
+0,
 2,
 },
-[252695] = {
-"Pylon Protector",
-61,
-61,
+[1562] = {
+"Bloodsail Mage",
+41,
+41,
+0,
 1,
-4,
 },
 [260235] = {
 "Trapclaw",
@@ -8887,19 +9293,19 @@
 0,
 2,
 },
-[1693] = {
-"Loch Crocolisk",
-14,
-14,
+[4559] = {
+"Timothy Weldon",
+30,
+30,
 0,
-2,
+5,
 },
-[256800] = {
-"Twilight Enforcer",
-45,
-45,
+[4551] = {
+"Michael Garrett",
+55,
+55,
 1,
-2,
+6,
 },
 [2389] = {
 "Zarise",
@@ -8915,17 +9321,17 @@
 0,
 6,
 },
-[262306] = {
-"Mukomonji",
-62,
-62,
-1,
-4,
+[4359] = {
+"Mirefin Murloc",
+35,
+35,
+0,
+2,
 },
-[6518] = {
-"Tar Lurker",
-52,
-54,
+[3252] = {
+"Silithid Swarmer",
+22,
+22,
 0,
 2,
 },
@@ -8936,33 +9342,33 @@
 0,
 6,
 },
-[203138] = {
-"Anvilrage Overseer",
-48,
-49,
-1,
-2,
-},
-[257056] = {
-"Buzzbeak",
-41,
-41,
-1,
-2,
-},
-[2351] = {
-"Gray Bear",
-21,
-21,
+[2216] = {
+"Apothecary Lydon",
+35,
+35,
 0,
-2,
+6,
 },
-[6466] = {
-"Gamon",
-12,
-12,
+[3216] = {
+"Neeru Fireblade",
+37,
+37,
 0,
 4,
+},
+[4143] = {
+"Sparkleshell Snapper",
+35,
+35,
+0,
+4,
+},
+[8586] = {
+"Haggrum Bloodfist",
+45,
+45,
+0,
+5,
 },
 [2425] = {
 "Varimathras",
@@ -8992,19 +9398,19 @@
 1,
 2,
 },
-[258573] = {
-"Mudfin Oracle",
-36,
-36,
+[6198] = {
+"Blood Elf Surveyor",
+51,
+52,
 0,
 2,
 },
-[3300] = {
-"Adder",
-1,
-1,
+[7465] = {
+"Magma Totem III",
+48,
+56,
 0,
-4,
+5,
 },
 [271636] = {
 "Weevil K. Neevil",
@@ -9013,19 +9419,19 @@
 0,
 5,
 },
-[4646] = {
-"Gelkis Outrunner",
-32,
-33,
+[4452] = {
+"Kravel Koalbeard",
+29,
+29,
 0,
 5,
 },
-[3348] = {
-"Kor'geld",
-30,
-30,
+[8977] = {
+"Krom'Grul",
+54,
+54,
 0,
-6,
+2,
 },
 [9836] = {
 "Mathredis Firestar",
@@ -9041,45 +9447,45 @@
 1,
 6,
 },
-[9623] = {
-"A-Me 01",
-48,
-48,
+[2136] = {
+"Oliver Dwor",
+13,
+13,
 0,
 5,
 },
-[5308] = {
-"Rogue Vale Screecher",
+[760] = {
+"Lost One Muckdweller",
+37,
+37,
+0,
+2,
+},
+[2132] = {
+"Carolai Anise",
+25,
+25,
+0,
+5,
+},
+[2583] = {
+"Stromgarde Troll Hunter",
+37,
+38,
+1,
+1,
+},
+[679] = {
+"Mosh'Ogg Shaman",
+43,
 44,
+1,
+2,
+},
+[4466] = {
+"Vilebranch Scalper",
 46,
-0,
-2,
-},
-[255850] = {
-"Bolder'ok Brute",
-42,
-44,
-0,
-4,
-},
-[3309] = {
-"Karus",
-45,
-45,
-0,
-6,
-},
-[3284] = {
-"Venture Co. Drudger",
-14,
-15,
-0,
-2,
-},
-[3256] = {
-"Sunscale Scytheclaw",
-18,
-18,
+46,
 0,
 2,
 },
@@ -9111,12 +9517,12 @@
 0,
 4,
 },
-[6198] = {
-"Blood Elf Surveyor",
-51,
-52,
+[12136] = {
+"Snurk Bucksquick",
+45,
+45,
 0,
-2,
+6,
 },
 [256657] = {
 "Kreza Darkthorn",
@@ -9146,12 +9552,12 @@
 0,
 5,
 },
-[7465] = {
-"Magma Totem III",
-48,
-56,
+[3330] = {
+"Muragus",
+30,
+30,
 0,
-5,
+6,
 },
 [255890] = {
 "Powderfuse Bruiser",
@@ -9167,12 +9573,12 @@
 0,
 2,
 },
-[2136] = {
-"Oliver Dwor",
-13,
-13,
+[255772] = {
+"Redridge Trapper",
+36,
+37,
 0,
-5,
+2,
 },
 [256658] = {
 "Gur'dok",
@@ -9181,26 +9587,26 @@
 0,
 6,
 },
-[2216] = {
-"Apothecary Lydon",
-35,
-35,
+[766] = {
+"Tangled Horror",
+40,
+40,
+0,
+2,
+},
+[2055] = {
+"Master Apothecary Faranell",
+50,
+50,
 0,
 6,
 },
-[1984] = {
-"Young Thistle Boar",
-1,
-1,
+[257554] = {
+"Halaan Hawk-Eye",
+10,
+10,
 0,
-4,
-},
-[760] = {
-"Lost One Muckdweller",
-37,
-37,
-0,
-2,
+5,
 },
 [2561] = {
 "Highland Fleshstalker",
@@ -9223,26 +9629,26 @@
 1,
 2,
 },
-[679] = {
-"Mosh'Ogg Shaman",
-43,
-44,
-1,
-2,
-},
-[9695] = {
-"Deathlash Scorpid",
-54,
-55,
+[12045] = {
+"Hae'Wilani",
+30,
+30,
 0,
-2,
+6,
 },
-[8124] = {
-"Qizzik",
-45,
-45,
+[11185] = {
+"Xizzer Fizzbolt",
+57,
+57,
 0,
 5,
+},
+[9454] = {
+"Xavathras",
+54,
+54,
+0,
+2,
 },
 [2585] = {
 "Stromgarde Vindicator",
@@ -9258,11 +9664,11 @@
 1,
 6,
 },
-[7041] = {
-"Black Wyrmkin",
+[7457] = {
+"Rogue Ice Thistle",
 53,
-53,
-1,
+55,
+0,
 2,
 },
 [255892] = {
@@ -9272,38 +9678,38 @@
 1,
 2,
 },
-[3330] = {
-"Muragus",
-30,
-30,
+[259052] = {
+"Rog'mar Poacher",
+38,
+39,
 0,
 6,
 },
-[251371] = {
-"Falorne Fallwind",
-5,
-5,
-0,
-1,
-},
-[2647] = {
-"Vilebranch Soul Eater",
-49,
+[3325] = {
+"Mirket",
 50,
-1,
-2,
+50,
+0,
+6,
 },
-[6512] = {
-"Bloodpetal Trapper",
-52,
-53,
+[7456] = {
+"Winterspring Screecher",
+57,
+59,
 0,
 4,
 },
-[3267] = {
-"Razormane Water Seeker",
-11,
-11,
+[5547] = {
+"Grunt Tharlak",
+55,
+55,
+0,
+6,
+},
+[3258] = {
+"Bristleback Hunter",
+17,
+17,
 0,
 2,
 },
@@ -9321,12 +9727,12 @@
 0,
 5,
 },
-[257554] = {
-"Halaan Hawk-Eye",
-10,
-10,
-0,
-5,
+[7429] = {
+"Frostmaul Preserver",
+59,
+60,
+1,
+2,
 },
 [7311] = {
 "Uthel'nay",
@@ -9391,26 +9797,26 @@
 0,
 2,
 },
-[271914] = {
-"Undercity Cockroach",
-18,
-18,
+[4451] = {
+"Auld Stonespire",
+28,
+28,
 0,
-5,
+6,
 },
-[7457] = {
-"Rogue Ice Thistle",
-53,
-55,
+[620] = {
+"Chicken",
+1,
+1,
+0,
+4,
+},
+[7092] = {
+"Tainted Ooze",
+51,
+52,
 0,
 2,
-},
-[7363] = {
-"Kum'isha the Collector",
-60,
-60,
-0,
-5,
 },
 [5360] = {
 "Zapped Deep Strider",
@@ -9468,33 +9874,33 @@
 1,
 2,
 },
-[2706] = {
-"Tor'gan",
-40,
-40,
+[2806] = {
+"Bale",
+55,
+55,
 0,
 6,
 },
-[9454] = {
-"Xavathras",
-54,
-54,
-0,
-2,
-},
-[7429] = {
-"Frostmaul Preserver",
-59,
-60,
+[9376] = {
+"Blazerunner",
+56,
+56,
 1,
 2,
 },
-[274734] = {
-"Yiyo Nightwalker",
-55,
-55,
+[9464] = {
+"Overlord Ror",
+51,
+51,
 0,
-4,
+2,
+},
+[7101] = {
+"Warpwood Shredder",
+53,
+54,
+0,
+2,
 },
 [2729] = {
 "Elder Crag Coyote",
@@ -9510,12 +9916,12 @@
 0,
 5,
 },
-[4721] = {
-"Zangen Stonehoof",
-25,
-25,
+[7048] = {
+"Scalding Broodling",
+53,
+54,
 0,
-6,
+2,
 },
 [266025] = {
 "Rat Familiar",
@@ -9524,19 +9930,19 @@
 0,
 5,
 },
-[7125] = {
-"Jaedenar Hound",
-50,
-51,
-0,
-2,
-},
-[15165] = {
-"Haughty Modiste",
+[11189] = {
+"Qia",
 51,
 51,
 0,
 5,
+},
+[10806] = {
+"Ursius",
+56,
+56,
+1,
+2,
 },
 [8957] = {
 "Angerclaw Grizzly",
@@ -9559,10 +9965,10 @@
 0,
 5,
 },
-[620] = {
-"Chicken",
-1,
-1,
+[7098] = {
+"Ironbeak Screecher",
+52,
+52,
 0,
 4,
 },
@@ -9573,19 +9979,19 @@
 0,
 6,
 },
-[15178] = {
-"Runk Windtamer",
-55,
-55,
-1,
-6,
-},
-[6930] = {
-"Innkeeper Karakul",
-30,
-30,
+[11084] = {
+"Tarn",
+36,
+36,
 0,
-6,
+4,
+},
+[248366] = {
+"Fraxinus",
+60,
+60,
+1,
+4,
 },
 [2781] = {
 "Caretaker Weston",
@@ -9622,10 +10028,10 @@
 0,
 6,
 },
-[7153] = {
-"Deadwood Warrior",
-48,
-49,
+[1770] = {
+"Moonrage Darkrunner",
+11,
+12,
 0,
 2,
 },
@@ -9636,12 +10042,12 @@
 0,
 2,
 },
-[3483] = {
-"Jahan Hawkwing",
-21,
-21,
+[244525] = {
+"Hyjal Bear",
+55,
+56,
 0,
-6,
+4,
 },
 [1407] = {
 "Sranda",
@@ -9650,12 +10056,12 @@
 0,
 6,
 },
-[4451] = {
-"Auld Stonespire",
-28,
-28,
+[7553] = {
+"Great Horned Owl",
+38,
+38,
 0,
-6,
+5,
 },
 [255899] = {
 "Murloc Tideskimmer",
@@ -9671,26 +10077,26 @@
 0,
 2,
 },
-[5523] = {
-"War Party Kodo",
-30,
-30,
+[248041] = {
+"Hyjal Stag",
+56,
+57,
 0,
-5,
+4,
 },
-[1688] = {
-"Night Web Matriarch",
-5,
-5,
+[1545] = {
+"Vile Fin Muckdweller",
+9,
+9,
 0,
 2,
 },
-[2126] = {
-"Maximillion",
-5,
-5,
-0,
-5,
+[619] = {
+"Defias Conjurer",
+16,
+16,
+1,
+2,
 },
 [7727] = {
 "Grimtotem Shaman",
@@ -9720,12 +10126,12 @@
 0,
 5,
 },
-[11189] = {
-"Qia",
-51,
-51,
+[4475] = {
+"Blighted Zombie",
+52,
+52,
 0,
-5,
+2,
 },
 [2861] = {
 "Gorrik",
@@ -9734,26 +10140,26 @@
 1,
 6,
 },
-[7156] = {
-"Deadwood Den Watcher",
-53,
-54,
-0,
-2,
-},
-[276795] = {
-"Anya Rince",
-52,
-52,
+[271368] = {
+"Shadowgale Squirrel",
+36,
+36,
 0,
 5,
 },
-[244525] = {
-"Hyjal Bear",
-55,
-56,
+[5668] = {
+"Mattie Alred",
+20,
+20,
 0,
-4,
+5,
+},
+[1488] = {
+"Zanzil Zombie",
+43,
+44,
+0,
+2,
 },
 [7799] = {
 "Gimblethorn",
@@ -9790,47 +10196,47 @@
 0,
 5,
 },
-[8674] = {
-"Auctioneer Stampi",
-50,
-50,
-0,
-5,
-},
-[619] = {
-"Defias Conjurer",
-16,
-16,
-1,
-2,
-},
-[4589] = {
-"Joseph Moore",
-30,
-30,
-0,
-5,
-},
-[267842] = {
-"Bitter Baitling",
-60,
-60,
-0,
-5,
-},
-[6112] = {
-"Windfury Totem",
-39,
-39,
-0,
-5,
-},
-[1538] = {
-"Scarlet Friar",
-9,
+[274334] = {
+"Tallstrider Hatchling",
+10,
 10,
 0,
+5,
+},
+[14356] = {
+"Sawfin Frenzy",
+38,
+40,
+0,
 2,
+},
+[263113] = {
+"Myriaal Mistwake",
+10,
+10,
+0,
+5,
+},
+[5724] = {
+"Ageron Kargal",
+15,
+15,
+0,
+5,
+},
+[1532] = {
+"Wandering Spirit",
+10,
+11,
+0,
+2,
+},
+[4572] = {
+"Silas Zimmer",
+30,
+30,
+0,
+5,
 },
 [237735] = {
 "Blackmaw Pathfinder",
@@ -9853,19 +10259,19 @@
 0,
 2,
 },
-[11870] = {
-"Archibald",
-50,
-50,
+[276020] = {
+"Riptear",
+13,
+13,
 1,
-5,
+2,
 },
-[267323] = {
-"Clarence Gillian",
-6,
-6,
-0,
-5,
+[11141] = {
+"Spirit of Trey Lightforge",
+53,
+53,
+1,
+2,
 },
 [11756] = {
 "Quinn",
@@ -9874,12 +10280,12 @@
 0,
 5,
 },
-[4731] = {
-"Zachariah Post",
-30,
-30,
+[15106] = {
+"Frostwolf Emissary",
+60,
+60,
 0,
-5,
+4,
 },
 [11788] = {
 "Rock Worm",
@@ -9902,12 +10308,12 @@
 0,
 4,
 },
-[274334] = {
-"Tallstrider Hatchling",
-10,
-10,
+[3267] = {
+"Razormane Water Seeker",
+11,
+11,
 0,
-5,
+2,
 },
 [2965] = {
 "Windfury Matriarch",
@@ -9916,19 +10322,19 @@
 0,
 2,
 },
-[6929] = {
-"Innkeeper Gryshka",
-30,
-30,
+[8659] = {
+"Jes'rimon",
+50,
+50,
 0,
 6,
 },
-[1770] = {
-"Moonrage Darkrunner",
-12,
-12,
+[2211] = {
+"Captured Mountaineer",
+9,
+9,
 0,
-2,
+5,
 },
 [11900] = {
 "Brakkar",
@@ -9958,19 +10364,19 @@
 0,
 5,
 },
-[1664] = {
-"Captain Vachon",
-11,
-11,
+[1497] = {
+"Gunther Arcanus",
+53,
+53,
 0,
-2,
+6,
 },
 [230317] = {
 "Mokvar",
 60,
 60,
 0,
-6,
+4,
 },
 [1501] = {
 "Mindless Zombie",
@@ -9979,12 +10385,12 @@
 0,
 4,
 },
-[5204] = {
-"Apothecary Zinge",
-29,
-29,
+[3005] = {
+"Mahu",
+30,
+30,
 0,
-5,
+4,
 },
 [1505] = {
 "Night Web Spider",
@@ -10007,17 +10413,17 @@
 0,
 2,
 },
-[1532] = {
-"Wandering Spirit",
-10,
-11,
+[3425] = {
+"Savannah Prowler",
+14,
+15,
 0,
 2,
 },
-[1513] = {
-"Mangy Duskbat",
-3,
-4,
+[3025] = {
+"Kaga Mistrunner",
+30,
+30,
 0,
 4,
 },
@@ -10026,14 +10432,14 @@
 40,
 40,
 0,
-6,
+4,
 },
-[10053] = {
-"Anya Maulray",
-30,
-30,
+[1946] = {
+"Lillith Nefara",
+12,
+12,
 0,
-5,
+2,
 },
 [1519] = {
 "Deathguard Simmer",
@@ -10077,12 +10483,12 @@
 3,
 6,
 },
-[4561] = {
-"Daniel Bartlett",
-30,
-30,
+[5733] = {
+"Apothecary Lycanus",
+20,
+20,
 0,
-5,
+6,
 },
 },
 ["v"] = 1,
@@ -10147,8 +10553,8 @@
 500,
 1,
 },
-[6260] = {
-50,
+[14341] = {
+5000,
 1,
 },
 ["t"] = 1797046318,
@@ -10160,12 +10566,12 @@
 10,
 1,
 },
-[2605] = {
-100,
+[6260] = {
+50,
 1,
 },
-[14341] = {
-5000,
+[2605] = {
+100,
 1,
 },
 [252783] = {
@@ -10192,6 +10598,17 @@
 500,
 1,
 },
+},
+[258466] = {
+[253668] = {
+250,
+1,
+},
+[253665] = {
+150,
+1,
+},
+["t"] = 1797292921,
 },
 [265577] = {
 [274758] = {
@@ -10268,21 +10685,21 @@
 24811,
 1,
 },
-[3030] = {
-300,
-200,
+[4599] = {
+2000,
+5,
 },
 [4498] = {
 2500,
 1,
 },
-[1205] = {
-500,
-5,
+[4471] = {
+135,
+1,
 },
-[4599] = {
-2000,
-5,
+[3030] = {
+300,
+200,
 },
 [159] = {
 25,
@@ -10304,9 +10721,9 @@
 2000,
 5,
 },
-[3135] = {
-1830,
-1,
+[1708] = {
+1000,
+5,
 },
 [3137] = {
 7593,
@@ -10373,13 +10790,13 @@
 24811,
 1,
 },
-[1708] = {
-1000,
-5,
-},
-[4471] = {
-135,
+[3135] = {
+1830,
 1,
+},
+[1205] = {
+500,
+5,
 },
 },
 [257057] = {
@@ -10400,14 +10817,161 @@
 5,
 },
 ["t"] = 1794948663,
-[3770] = {
-500,
-5,
-},
 [4599] = {
 2000,
 5,
 },
+[3770] = {
+500,
+5,
+},
+},
+[3367] = {
+[4400] = {
+2000,
+1,
+},
+[3713] = {
+160,
+1,
+},
+[4291] = {
+500,
+1,
+},
+[6260] = {
+50,
+1,
+},
+[2320] = {
+10,
+1,
+},
+[4340] = {
+350,
+1,
+},
+[6530] = {
+100,
+1,
+},
+[4341] = {
+500,
+1,
+},
+[2880] = {
+100,
+1,
+},
+[2321] = {
+100,
+1,
+},
+[4342] = {
+2500,
+1,
+},
+[3857] = {
+500,
+1,
+},
+[6217] = {
+124,
+1,
+},
+[2928] = {
+20,
+1,
+},
+[7005] = {
+10,
+1,
+},
+[2692] = {
+40,
+1,
+},
+[277113] = {
+25,
+1,
+},
+[8343] = {
+2000,
+1,
+},
+[277115] = {
+25,
+1,
+},
+[3371] = {
+20,
+5,
+},
+[2324] = {
+25,
+1,
+},
+[3466] = {
+2000,
+1,
+},
+[3372] = {
+200,
+5,
+},
+[4536] = {
+25,
+5,
+},
+[5956] = {
+18,
+1,
+},
+[2325] = {
+1000,
+1,
+},
+[2678] = {
+10,
+5,
+},
+[6256] = {
+23,
+1,
+},
+[2901] = {
+10,
+1,
+},
+[6532] = {
+250,
+1,
+},
+[2605] = {
+100,
+1,
+},
+[277114] = {
+25,
+1,
+},
+[6529] = {
+50,
+1,
+},
+[4399] = {
+200,
+1,
+},
+[4289] = {
+50,
+1,
+},
+[2604] = {
+50,
+1,
+},
+["t"] = 1797295218,
 },
 [2997] = {
 [2492] = {
@@ -10458,7 +11022,7 @@
 102,
 1,
 },
-["t"] = 1794838745,
+["t"] = 1797299794,
 [2479] = {
 107,
 1,
@@ -10557,6 +11121,117 @@
 },
 [2026] = {
 6286,
+1,
+},
+},
+[3005] = {
+[252811] = {
+2000,
+1,
+},
+[7005] = {
+10,
+1,
+},
+[10290] = {
+2500,
+1,
+},
+[4289] = {
+50,
+1,
+},
+[253668] = {
+250,
+1,
+},
+[2321] = {
+100,
+1,
+},
+[252812] = {
+2000,
+1,
+},
+[4340] = {
+350,
+1,
+},
+[6261] = {
+1000,
+1,
+},
+[14341] = {
+5000,
+1,
+},
+[253665] = {
+150,
+1,
+},
+[2605] = {
+100,
+1,
+},
+[8343] = {
+2000,
+1,
+},
+[10325] = {
+10000,
+1,
+},
+[252783] = {
+500,
+1,
+},
+[4341] = {
+500,
+1,
+},
+[5771] = {
+200,
+1,
+},
+["t"] = 1797292918,
+[4291] = {
+500,
+1,
+},
+[2320] = {
+10,
+1,
+},
+[2604] = {
+50,
+1,
+},
+[2324] = {
+25,
+1,
+},
+[10311] = {
+3000,
+1,
+},
+[4342] = {
+2500,
+1,
+},
+[5772] = {
+500,
+1,
+},
+[6260] = {
+50,
+1,
+},
+[2325] = {
+1000,
+1,
+},
+[252784] = {
+500,
 1,
 },
 },
@@ -11088,17 +11763,17 @@
 45,
 1,
 },
-[2692] = {
-36,
+[2320] = {
+9,
 1,
 },
-[6530] = {
-90,
-1,
-},
-[3372] = {
-180,
+[2678] = {
+9,
 5,
+},
+[3713] = {
+144,
+1,
 },
 [4399] = {
 180,
@@ -11108,17 +11783,20 @@
 9,
 1,
 },
+[2692] = {
+36,
+1,
+},
+[6054] = {
+810,
+1,
+},
+[3372] = {
+180,
+5,
+},
 [6217] = {
 112,
-1,
-},
-["t"] = 1795013716,
-[3713] = {
-144,
-1,
-},
-[2320] = {
-9,
 1,
 },
 [2880] = {
@@ -11137,17 +11815,14 @@
 450,
 1,
 },
-[6054] = {
-810,
-1,
-},
+["t"] = 1795013716,
 [6532] = {
 225,
 1,
 },
-[2678] = {
-9,
-5,
+[6530] = {
+90,
+1,
 },
 [5788] = {
 585,
@@ -11257,16 +11932,20 @@
 ["t"] = 1796689251,
 },
 [14737] = {
+[18567] = {
+150000,
+1,
+},
+[5956] = {
+18,
+1,
+},
 [3466] = {
 2000,
 1,
 },
-[3857] = {
-500,
-1,
-},
-[18567] = {
-150000,
+[2901] = {
+10,
 1,
 },
 ["t"] = 1795392233,
@@ -11274,12 +11953,8 @@
 100,
 1,
 },
-[2901] = {
-10,
-1,
-},
-[5956] = {
-18,
+[3857] = {
+500,
 1,
 },
 },
@@ -11297,32 +11972,32 @@
 200,
 },
 ["t"] = 1797043980,
-[159] = {
-25,
-5,
-},
-[4496] = {
-500,
-1,
-},
 [2947] = {
 42,
 1,
 },
-[3111] = {
-42,
-1,
-},
-[4498] = {
-2500,
+[2946] = {
+299,
 1,
 },
 [2512] = {
 10,
 200,
 },
-[2946] = {
-299,
+[4496] = {
+500,
+1,
+},
+[4498] = {
+2500,
+1,
+},
+[159] = {
+25,
+5,
+},
+[3111] = {
+42,
 1,
 },
 [4470] = {
@@ -11339,14 +12014,17 @@
 135,
 1,
 },
-[3713] = {
-160,
-1,
-},
-["t"] = 1795014040,
 [2678] = {
 10,
 5,
+},
+[4536] = {
+25,
+5,
+},
+[3713] = {
+160,
+1,
 },
 [21219] = {
 5000,
@@ -11380,9 +12058,97 @@
 38,
 1,
 },
-[4536] = {
-25,
+["t"] = 1795014040,
+},
+[3556] = {
+[7005] = {
+9,
+1,
+},
+[3371] = {
+18,
 5,
+},
+[2321] = {
+90,
+1,
+},
+[5956] = {
+17,
+1,
+},
+[2320] = {
+9,
+1,
+},
+[6272] = {
+270,
+1,
+},
+[5786] = {
+495,
+1,
+},
+[2678] = {
+9,
+5,
+},
+[2928] = {
+18,
+1,
+},
+[5787] = {
+540,
+1,
+},
+[2901] = {
+9,
+1,
+},
+[5771] = {
+180,
+1,
+},
+["t"] = 1797373562,
+[3372] = {
+180,
+5,
+},
+[2692] = {
+36,
+1,
+},
+[2880] = {
+90,
+1,
+},
+[6256] = {
+21,
+1,
+},
+[2324] = {
+23,
+1,
+},
+[6530] = {
+90,
+1,
+},
+[6529] = {
+45,
+1,
+},
+[6892] = {
+225,
+1,
+},
+[6217] = {
+112,
+1,
+},
+[4289] = {
+45,
+1,
 },
 },
 [10361] = {
@@ -11514,41 +12280,6 @@
 5,
 },
 },
-[2135] = {
-[2401] = {
-330,
-1,
-},
-[2402] = {
-219,
-1,
-},
-[2403] = {
-220,
-1,
-},
-["t"] = 1794818706,
-[2398] = {
-434,
-1,
-},
-[2376] = {
-447,
-1,
-},
-[17185] = {
-243,
-1,
-},
-[2400] = {
-437,
-1,
-},
-[2399] = {
-217,
-1,
-},
-},
 [11182] = {
 [8090] = {
 13439,
@@ -11616,6 +12347,41 @@
 1,
 },
 },
+[2135] = {
+[2401] = {
+330,
+1,
+},
+[2402] = {
+219,
+1,
+},
+[2403] = {
+220,
+1,
+},
+["t"] = 1794818706,
+[2398] = {
+434,
+1,
+},
+[2376] = {
+447,
+1,
+},
+[17185] = {
+243,
+1,
+},
+[2400] = {
+437,
+1,
+},
+[2399] = {
+217,
+1,
+},
+},
 [260566] = {
 [3024] = {
 7098,
@@ -11656,7 +12422,10 @@
 135,
 1,
 },
-["t"] = 1797047728,
+[4536] = {
+25,
+5,
+},
 [6330] = {
 1200,
 1,
@@ -11665,10 +12434,7 @@
 400,
 1,
 },
-[4536] = {
-25,
-5,
-},
+["t"] = 1797047728,
 [10284] = {
 200,
 1,
@@ -11701,31 +12467,31 @@
 4500,
 1,
 },
-[2678] = {
-10,
-5,
-},
 [3713] = {
 160,
 1,
 },
+[2678] = {
+10,
+5,
+},
 },
 [12045] = {
-["t"] = 1795086361,
+[2530] = {
+46998,
+1,
+},
 [2522] = {
 20294,
 1,
 },
-[2523] = {
-25457,
-1,
-},
+["t"] = 1795086361,
 [2531] = {
 50553,
 1,
 },
-[2530] = {
-46998,
+[2523] = {
+25457,
 1,
 },
 },
@@ -11769,23 +12535,23 @@
 },
 },
 [11183] = {
-[2471] = {
-17040,
-1,
-},
+["t"] = 1796604746,
 [3587] = {
 14314,
 1,
 },
-[2440] = {
-14099,
+[2470] = {
+33952,
 1,
 },
 [3588] = {
 14365,
 1,
 },
-["t"] = 1796604746,
+[2471] = {
+17040,
+1,
+},
 [3893] = {
 27523,
 1,
@@ -11822,8 +12588,8 @@
 20996,
 1,
 },
-[2470] = {
-33952,
+[2440] = {
+14099,
 1,
 },
 },
@@ -11865,20 +12631,20 @@
 1,
 },
 ["t"] = 1797127427,
-[6256] = {
-23,
+[2324] = {
+25,
 1,
 },
-[2320] = {
-10,
+[6217] = {
+124,
 1,
 },
 [2880] = {
 100,
 1,
 },
-[2324] = {
-25,
+[6256] = {
+23,
 1,
 },
 [6260] = {
@@ -11897,8 +12663,8 @@
 25,
 5,
 },
-[6217] = {
-124,
+[2320] = {
+10,
 1,
 },
 [3371] = {
@@ -11995,16 +12761,16 @@
 1000,
 1,
 },
-[4289] = {
-50,
+[2901] = {
+10,
 1,
 },
 [6256] = {
 23,
 1,
 },
-[2901] = {
-10,
+[4289] = {
+50,
 1,
 },
 [14526] = {
@@ -12037,48 +12803,196 @@
 },
 ["t"] = 1796609118,
 },
-[2136] = {
-[2491] = {
-484,
+[255897] = {
+[5140] = {
+25,
 1,
 },
-[2492] = {
-284,
+[8924] = {
+100,
 1,
 },
-[2493] = {
-701,
+[8925] = {
+2500,
+5,
+},
+[2524] = {
+19192,
 1,
 },
-["t"] = 1797050379,
-[2494] = {
-401,
+[3107] = {
+1830,
 1,
 },
-[2495] = {
-504,
+[11291] = {
+4500,
 1,
 },
-[2488] = {
-536,
+[4497] = {
+20000,
 1,
 },
-[2489] = {
-342,
+[2525] = {
+26489,
 1,
 },
-[2490] = {
-540,
+[4498] = {
+2500,
+1,
+},
+[3108] = {
+7593,
+1,
+},
+[15327] = {
+24811,
+1,
+},
+[1708] = {
+1000,
+5,
+},
+["t"] = 1794812840,
+[3030] = {
+300,
+200,
+},
+[159] = {
+25,
+5,
+},
+[2928] = {
+20,
+1,
+},
+[4470] = {
+38,
+1,
+},
+[276199] = {
+100000,
+1,
+},
+[4471] = {
+135,
+1,
+},
+[276200] = {
+27547,
+1,
+},
+[1205] = {
+500,
+5,
+},
+[2520] = {
+24628,
+1,
+},
+[276201] = {
+47136,
+1,
+},
+[3371] = {
+20,
+5,
+},
+[276202] = {
+31544,
+1,
+},
+[3135] = {
+1830,
+1,
+},
+[276203] = {
+118729,
+1,
+},
+[2521] = {
+30896,
+1,
+},
+[3033] = {
+300,
+200,
+},
+[15326] = {
+24811,
+1,
+},
+[11285] = {
+1000,
+200,
+},
+[3372] = {
+200,
+5,
+},
+[276204] = {
+61019,
+1,
+},
+[2519] = {
+50,
+200,
+},
+[11284] = {
+1000,
+200,
+},
+[2522] = {
+22548,
+1,
+},
+[2526] = {
+19336,
+1,
+},
+[2527] = {
+29356,
+1,
+},
+[1645] = {
+2000,
+5,
+},
+[2930] = {
+50,
+1,
+},
+[5060] = {
+1500,
+1,
+},
+[3137] = {
+7593,
+1,
+},
+[2515] = {
+50,
+200,
+},
+[2523] = {
+28285,
+1,
+},
+[8923] = {
+200,
+1,
+},
+[5173] = {
+100,
 1,
 },
 },
 [4775] = {
-[6532] = {
-225,
-1,
-},
 [3857] = {
 450,
+1,
+},
+[6532] = {
+225,
 1,
 },
 [277113] = {
@@ -12089,47 +13003,31 @@
 9,
 1,
 },
-[6529] = {
-45,
+[2321] = {
+90,
 1,
 },
 [2604] = {
 45,
 1,
 },
-[3371] = {
-18,
-5,
+[277114] = {
+23,
+1,
 },
 [3466] = {
 1800,
 1,
 },
-[2321] = {
-90,
-1,
-},
-[2605] = {
-90,
-1,
-},
-[277115] = {
-23,
-1,
-},
-[3372] = {
-180,
-5,
-},
-[5956] = {
-17,
+[6529] = {
+45,
 1,
 },
 [4400] = {
 1800,
 1,
 },
-[2324] = {
+[277115] = {
 23,
 1,
 },
@@ -12137,9 +13035,25 @@
 144,
 1,
 },
-[2678] = {
-9,
+[5956] = {
+17,
+1,
+},
+[2605] = {
+90,
+1,
+},
+[2324] = {
+23,
+1,
+},
+[3372] = {
+180,
 5,
+},
+[6530] = {
+90,
+1,
 },
 [2928] = {
 18,
@@ -12162,8 +13076,8 @@
 450,
 1,
 },
-[2320] = {
-9,
+[6217] = {
+112,
 1,
 },
 [2880] = {
@@ -12178,25 +13092,25 @@
 45,
 1,
 },
-[6217] = {
-112,
+[2320] = {
+9,
 1,
 },
-[6530] = {
-90,
-1,
+[2678] = {
+9,
+5,
 },
 [4536] = {
 23,
 5,
 },
-[277114] = {
-23,
-1,
-},
 [4289] = {
 45,
 1,
+},
+[3371] = {
+18,
+5,
 },
 },
 [11187] = {
@@ -12504,186 +13418,38 @@
 1,
 },
 },
-[255897] = {
-[5140] = {
-25,
+[2136] = {
+[2491] = {
+484,
 1,
 },
-[8924] = {
-100,
+[2492] = {
+284,
 1,
 },
-[8925] = {
-2500,
-5,
-},
-[2524] = {
-19192,
+[2493] = {
+701,
 1,
 },
-[3107] = {
-1830,
+["t"] = 1797050379,
+[2494] = {
+401,
 1,
 },
-[11291] = {
-4500,
+[2495] = {
+504,
 1,
 },
-[4497] = {
-20000,
+[2488] = {
+536,
 1,
 },
-[2525] = {
-26489,
+[2489] = {
+342,
 1,
 },
-[4498] = {
-2500,
-1,
-},
-[3108] = {
-7593,
-1,
-},
-[15327] = {
-24811,
-1,
-},
-[1708] = {
-1000,
-5,
-},
-["t"] = 1794812840,
-[3030] = {
-300,
-200,
-},
-[159] = {
-25,
-5,
-},
-[2928] = {
-20,
-1,
-},
-[4470] = {
-38,
-1,
-},
-[276199] = {
-100000,
-1,
-},
-[4471] = {
-135,
-1,
-},
-[276200] = {
-27547,
-1,
-},
-[1205] = {
-500,
-5,
-},
-[2520] = {
-24628,
-1,
-},
-[276201] = {
-47136,
-1,
-},
-[3371] = {
-20,
-5,
-},
-[276202] = {
-31544,
-1,
-},
-[3135] = {
-1830,
-1,
-},
-[3033] = {
-300,
-200,
-},
-[2521] = {
-30896,
-1,
-},
-[276203] = {
-118729,
-1,
-},
-[15326] = {
-24811,
-1,
-},
-[11285] = {
-1000,
-200,
-},
-[3372] = {
-200,
-5,
-},
-[276204] = {
-61019,
-1,
-},
-[2519] = {
-50,
-200,
-},
-[11284] = {
-1000,
-200,
-},
-[2522] = {
-22548,
-1,
-},
-[2526] = {
-19336,
-1,
-},
-[2527] = {
-29356,
-1,
-},
-[1645] = {
-2000,
-5,
-},
-[2930] = {
-50,
-1,
-},
-[5060] = {
-1500,
-1,
-},
-[3137] = {
-7593,
-1,
-},
-[2515] = {
-50,
-200,
-},
-[2523] = {
-28285,
-1,
-},
-[8923] = {
-200,
-1,
-},
-[5173] = {
-100,
+[2490] = {
+540,
 1,
 },
 },
@@ -12708,7 +13474,7 @@
 173,
 1,
 },
-["t"] = 1797281885,
+["t"] = 1797371082,
 [2370] = {
 377,
 1,
@@ -12869,12 +13635,12 @@
 20294,
 1,
 },
-[2525] = {
-23841,
-1,
-},
 [2432] = {
 6921,
+1,
+},
+[2525] = {
+23841,
 1,
 },
 [3594] = {
@@ -12909,12 +13675,12 @@
 25457,
 1,
 },
-[3889] = {
-7130,
+[2463] = {
+12326,
 1,
 },
-[2434] = {
-4649,
+[2465] = {
+11230,
 1,
 },
 [2467] = {
@@ -12950,12 +13716,12 @@
 7157,
 1,
 },
-[2465] = {
-11230,
+[2434] = {
+4649,
 1,
 },
-[2463] = {
-12326,
+[3889] = {
+7130,
 1,
 },
 [2520] = {
@@ -12972,6 +13738,12 @@
 ["c:8956"] = {
 ["i"] = {
 [248713] = 1,
+},
+["n"] = 1,
+},
+["c:11319"] = {
+["i"] = {
+[10316] = 1,
 },
 ["n"] = 1,
 },
@@ -13024,6 +13796,12 @@
 },
 ["n"] = 1,
 },
+["c:3198"] = {
+["i"] = {
+[14544] = 1,
+},
+["n"] = 1,
+},
 ["c:7440"] = {
 ["i"] = {
 [15747] = 1,
@@ -13068,6 +13846,12 @@
 [3917] = 1,
 },
 ["n"] = 5,
+},
+["c:11519"] = {
+["i"] = {
+[273007] = 1,
+},
+["n"] = 1,
 },
 ["c:7797"] = {
 ["i"] = {
@@ -13135,10 +13919,10 @@
 },
 ["c:1513"] = {
 ["i"] = {
-[3264] = 1,
 [2649] = 1,
-[7074] = 1,
+[3264] = 1,
 [3365] = 1,
+[7074] = 1,
 },
 ["n"] = 3,
 },
@@ -13182,9 +13966,12 @@
 },
 ["c:11318"] = {
 ["i"] = {
+[15308] = 1,
+[1210] = 1,
+[4566] = 1,
 [2589] = 1,
 },
-["n"] = 1,
+["n"] = 4,
 },
 ["c:7272"] = {
 ["i"] = {
@@ -13247,12 +14034,18 @@
 },
 ["i:4636"] = {
 ["i"] = {
-[15233] = 1,
-[3864] = 1,
-[7440] = 1,
 [6419] = 1,
+[15233] = 1,
+[7440] = 1,
+[3864] = 1,
 },
 ["n"] = 4,
+},
+["c:11323"] = {
+["i"] = {
+[2073] = 1,
+},
+["n"] = 1,
 },
 ["c:7455"] = {
 ["i"] = {
@@ -13372,6 +14165,14 @@
 },
 ["n"] = 1,
 },
+["c:1781"] = {
+["i"] = {
+[2881] = 1,
+[3174] = 1,
+[5465] = 2,
+},
+["n"] = 3,
+},
 ["c:258687"] = {
 ["i"] = {
 [7556] = 1,
@@ -13394,6 +14195,12 @@
 ["o:164658"] = {
 ["i"] = {
 [11184] = 1,
+},
+["n"] = 1,
+},
+["o:1617"] = {
+["i"] = {
+[765] = 1,
 },
 ["n"] = 1,
 },
@@ -13449,6 +14256,12 @@
 },
 ["n"] = 2,
 },
+["c:11324"] = {
+["i"] = {
+[14364] = 1,
+},
+["n"] = 1,
+},
 ["c:256801"] = {
 ["i"] = {
 [268344] = 1,
@@ -13470,9 +14283,9 @@
 ["c:2646"] = {
 ["i"] = {
 [3939] = 1,
-[9259] = 1,
-[4338] = 1,
 [4599] = 1,
+[4338] = 1,
+[9259] = 1,
 [1520] = 1,
 },
 ["n"] = 2,
@@ -13504,15 +14317,21 @@
 },
 ["c:2640"] = {
 ["i"] = {
+[4338] = 1,
 [1520] = 1,
 [9259] = 1,
-[4338] = 1,
 },
 ["n"] = 1,
 },
 ["c:1890"] = {
 ["i"] = {
 [2589] = 1,
+},
+["n"] = 1,
+},
+["c:11518"] = {
+["i"] = {
+[14151] = 1,
 },
 ["n"] = 1,
 },
@@ -13527,6 +14346,21 @@
 [6181] = 1,
 [16216] = 1,
 [8152] = 1,
+},
+["n"] = 3,
+},
+["c:11520"] = {
+["i"] = {
+[14145] = 1,
+[253906] = 1,
+},
+["n"] = 1,
+},
+["c:11322"] = {
+["i"] = {
+[15210] = 1,
+[248703] = 1,
+[14114] = 1,
 },
 ["n"] = 3,
 },
@@ -13584,28 +14418,18 @@
 },
 ["n"] = 1,
 },
-["c:1506"] = {
+["c:1555"] = {
 ["i"] = {
-[3365] = 1,
+[1476] = 1,
+[5465] = 1,
+[2872] = 1,
 },
-["n"] = 1,
+["n"] = 3,
 },
 ["c:7101"] = {
 ["i"] = {
 [10286] = 1,
 [11503] = 1,
-},
-["n"] = 1,
-},
-["c:1778"] = {
-["i"] = {
-[783] = 1,
-},
-["n"] = 1,
-},
-["c:9165"] = {
-["i"] = {
-[280459] = 1,
 },
 ["n"] = 1,
 },
@@ -13615,20 +14439,33 @@
 },
 ["n"] = 1,
 },
-["c:1555"] = {
+["c:9165"] = {
 ["i"] = {
-[1476] = 1,
-[5465] = 1,
-[2872] = 1,
+[280459] = 1,
 },
-["n"] = 3,
+["n"] = 1,
+},
+["c:1778"] = {
+["i"] = {
+[11406] = 1,
+[3253] = 1,
+[783] = 1,
+[3170] = 1,
+},
+["n"] = 2,
+},
+["c:1506"] = {
+["i"] = {
+[3365] = 1,
+},
+["n"] = 1,
 },
 ["o:153451"] = {
 ["i"] = {
-[4608] = 1,
-[1645] = 2,
 [3986] = 1,
 [6149] = 1,
+[4608] = 1,
+[1645] = 2,
 },
 ["n"] = 2,
 },
@@ -13646,11 +14483,12 @@
 },
 ["n"] = 2,
 },
-["c:255774"] = {
+["c:11320"] = {
 ["i"] = {
-[265358] = 1,
+[3676] = 1,
+[818] = 1,
 },
-["n"] = 1,
+["n"] = 2,
 },
 ["o:164659"] = {
 ["i"] = {
@@ -13696,11 +14534,12 @@
 },
 ["n"] = 1,
 },
-["c:11320"] = {
+["c:1553"] = {
 ["i"] = {
-[3676] = 1,
+[7073] = 1,
+[7074] = 1,
 },
-["n"] = 1,
+["n"] = 2,
 },
 ["i:10695"] = {
 ["i"] = {
@@ -13715,12 +14554,11 @@
 },
 ["n"] = 1,
 },
-["c:1553"] = {
+["c:255774"] = {
 ["i"] = {
-[7073] = 1,
-[7074] = 1,
+[265358] = 1,
 },
-["n"] = 2,
+["n"] = 1,
 },
 ["c:5228"] = {
 ["i"] = {
@@ -13737,9 +14575,9 @@
 },
 ["n"] = 3,
 },
-["c:2928"] = {
+["c:9695"] = {
 ["i"] = {
-[8704] = 1,
+[19934] = 1,
 },
 ["n"] = 1,
 },
@@ -13782,9 +14620,9 @@
 },
 ["n"] = 1,
 },
-["c:9695"] = {
+["c:2928"] = {
 ["i"] = {
-[19934] = 1,
+[8704] = 1,
 },
 ["n"] = 1,
 },
@@ -13849,8 +14687,8 @@
 ["c:780"] = {
 ["i"] = {
 [1524] = 1,
-[8151] = 1,
 [1520] = 2,
+[8151] = 1,
 [4306] = 1,
 },
 ["n"] = 3,
@@ -13876,9 +14714,9 @@
 ["c:2643"] = {
 ["i"] = {
 [8152] = 1,
+[262890] = 1,
 [4338] = 1,
 [9259] = 1,
-[262890] = 1,
 },
 ["n"] = 2,
 },
@@ -14263,6 +15101,12 @@
 },
 ["n"] = "Cleansing Felwood",
 },
+[516] = {
+["g"] = {
+"c2121",
+},
+["n"] = "Beren's Peril",
+},
 [96898] = {
 ["e"] = {
 "c267009",
@@ -14459,12 +15303,31 @@
 },
 ["n"] = "Testing the Vessel",
 },
+[5729] = {
+["e"] = {
+"c3216",
+},
+["g"] = {
+"c4949",
+},
+["n"] = "Hidden Enemies",
+},
 [456] = {
 ["lv"] = 2,
 ["g"] = {
 "c2079",
 },
 ["n"] = "The Balance of Nature",
+},
+[97891] = {
+["e"] = {
+"c11044",
+},
+["lv"] = 16,
+["g"] = {
+"c7683",
+},
+["n"] = "Prompt Potion Runner",
 },
 [3128] = {
 ["lv"] = 50,
@@ -14511,6 +15374,13 @@
 },
 ["n"] = "Long Walks on the Beach",
 },
+[1061] = {
+["lv"] = 17,
+["g"] = {
+"c4047",
+},
+["n"] = "The Spirits of Stonetalon",
+},
 [458] = {
 ["g"] = {
 "c2077",
@@ -14542,6 +15412,12 @@
 "c260993",
 },
 ["n"] = "Death to the Executioner",
+},
+[91920] = {
+["g"] = {
+"c1951",
+},
+["n"] = "Wild Eyes",
 },
 [92463] = {
 ["g"] = {
@@ -14658,6 +15534,9 @@
 ["n"] = "Elemental Unrest",
 },
 [6324] = {
+["e"] = {
+"c6389",
+},
 ["g"] = {
 "c4551",
 },
@@ -14747,6 +15626,13 @@
 },
 ["n"] = "WANTED: Scoutmaster Vargas",
 },
+[92401] = {
+["lv"] = 22,
+["g"] = {
+"c250686",
+},
+["n"] = "A Frightened Request",
+},
 [96010] = {
 ["lv"] = 41,
 ["g"] = {
@@ -14772,6 +15658,12 @@
 },
 ["n"] = "Our Ogre Friend",
 },
+[438] = {
+["g"] = {
+"c1952",
+},
+["n"] = "The Decrepit Ferry",
+},
 [91316] = {
 ["c"] = {
 246265,
@@ -14795,6 +15687,27 @@
 },
 ["n"] = "The Anchors of Zephras",
 },
+[422] = {
+["g"] = {
+"c1938",
+},
+["n"] = "Arugal's Folly",
+},
+[450] = {
+["g"] = {
+"c2055",
+},
+["n"] = "A Recipe For Death",
+},
+[6323] = {
+["e"] = {
+"c4556",
+},
+["g"] = {
+"c2226",
+},
+["n"] = "Ride to the Undercity",
+},
 [99141] = {
 ["e"] = {
 "c1515",
@@ -14815,6 +15728,13 @@
 },
 ["n"] = "Feathers for Fletching",
 },
+[1998] = {
+["lv"] = 16,
+["g"] = {
+"c6467",
+},
+["n"] = "Fenwick Thatros",
+},
 [92594] = {
 ["lv"] = 56,
 ["g"] = {
@@ -14831,6 +15751,21 @@
 },
 ["n"] = "Bloodmaster's Ring",
 },
+[5725] = {
+["c"] = {
+15449,
+15450,
+15451,
+},
+["e"] = {
+"c2425",
+},
+["lv"] = 16,
+["g"] = {
+"c2425",
+},
+["n"] = "The Power to Destroy...",
+},
 [94734] = {
 ["e"] = {
 "c257058",
@@ -14839,6 +15774,33 @@
 "c257058",
 },
 ["n"] = "A Boar's Delight",
+},
+[5727] = {
+["e"] = {
+"c4949",
+},
+["lv"] = 12,
+["g"] = {
+"c4949",
+},
+["n"] = "Hidden Enemies",
+},
+[5761] = {
+["e"] = {
+"c3216",
+},
+["lv"] = 16,
+["g"] = {
+"c3216",
+},
+["n"] = "Slaying the Beast",
+},
+[6030] = {
+["lv"] = 52,
+["g"] = {
+"c10431",
+},
+["n"] = "Duke Nicholas Zverenhoff",
 },
 [91285] = {
 ["c"] = {
@@ -14864,6 +15826,13 @@
 },
 ["n"] = "The Tarnished",
 },
+[886] = {
+["lv"] = 10,
+["g"] = {
+"c5769",
+},
+["n"] = "The Barrens Oases",
+},
 [92914] = {
 ["e"] = {
 "c253471",
@@ -14880,6 +15849,13 @@
 "c244808",
 },
 ["n"] = "Rediscovering the Light",
+},
+[264] = {
+["lv"] = 15,
+["g"] = {
+"c5543",
+},
+["n"] = "Until Death Do Us Part",
 },
 [99142] = {
 ["e"] = {
@@ -14910,6 +15886,38 @@
 },
 ["n"] = "Saltwater Savages",
 },
+[4491] = {
+["c"] = {
+11910,
+11911,
+11913,
+270122,
+},
+["e"] = {
+"c9997",
+},
+["lv"] = 55,
+["g"] = {
+"c9999",
+},
+["n"] = "A Little Help From My Friends",
+},
+[5060] = {
+["n"] = "Locked Away",
+["r"] = {
+13474,
+13475,
+},
+},
+[1359] = {
+["e"] = {
+"c5204",
+},
+["g"] = {
+"c1937",
+},
+["n"] = "Zinge's Delivery",
+},
 [404] = {
 ["e"] = {
 "c1496",
@@ -14930,6 +15938,13 @@
 },
 ["n"] = "It Is Time, Brother...",
 },
+[8460] = {
+["lv"] = 48,
+["g"] = {
+"c11554",
+},
+["n"] = "Timbermaw Ally",
+},
 [1358] = {
 ["g"] = {
 "c5204",
@@ -14949,6 +15964,16 @@
 },
 ["n"] = "Lost Shipping Crate",
 },
+[97960] = {
+["e"] = {
+"c6289",
+},
+["lv"] = 6,
+["g"] = {
+"c265812",
+},
+["n"] = "Camping 101: Skinning",
+},
 [8277] = {
 ["g"] = {
 "c15189",
@@ -14964,6 +15989,37 @@
 "c256418",
 },
 ["n"] = "A Gift From Our Enemies",
+},
+[447] = {
+["r"] = {
+3448,
+},
+["e"] = {
+"c2055",
+},
+["lv"] = 12,
+["g"] = {
+"c1937",
+},
+["n"] = "A Recipe For Death",
+},
+[381] = {
+["c"] = {
+3268,
+3269,
+3267,
+5779,
+},
+["r"] = {
+159,
+},
+["e"] = {
+"c1570",
+},
+["g"] = {
+"c1570",
+},
+["n"] = "The Scarlet Crusade",
 },
 [96109] = {
 ["r"] = {
@@ -14988,6 +16044,13 @@
 },
 ["n"] = "Unfriendly Competition",
 },
+[98203] = {
+["lv"] = 49,
+["g"] = {
+"c270780",
+},
+["n"] = "Witch Doctor Ti'ik",
+},
 [95183] = {
 ["e"] = {
 "c263440",
@@ -14997,6 +16060,23 @@
 "c263440",
 },
 ["n"] = "Step One: Rock",
+},
+[92020] = {
+["lv"] = 55,
+["g"] = {
+"c9271",
+},
+["n"] = "Hol'anyee's Big Book of Big Lizards",
+},
+[3518] = {
+["e"] = {
+"c4046",
+},
+["lv"] = 52,
+["g"] = {
+"c8587",
+},
+["n"] = "Delivery to Magatha Grimtotem",
 },
 [94768] = {
 ["e"] = {
@@ -15011,12 +16091,32 @@
 },
 ["n"] = "Bring Me His Head",
 },
-[5725] = {
-["lv"] = 16,
-["g"] = {
-"c2425",
+[3517] = {
+["e"] = {
+"c8587",
 },
-["n"] = "The Power to Destroy...",
+["lv"] = 52,
+["g"] = {
+"c8587",
+},
+["n"] = "Stealing Knowledge",
+},
+[91952] = {
+["e"] = {
+"c256222",
+},
+["lv"] = 55,
+["g"] = {
+"c10922",
+},
+["n"] = "The Source of the Corruption",
+},
+[4741] = {
+["lv"] = 58,
+["g"] = {
+"c10306",
+},
+["n"] = "Wild Guardians",
 },
 [1367] = {
 ["lv"] = 33,
@@ -15025,14 +16125,23 @@
 },
 ["n"] = "Magram Alliance",
 },
-[6322] = {
+[93552] = {
+["c"] = {
+247840,
+247841,
+247846,
+},
+["r"] = {
+255663,
+},
 ["e"] = {
-"c4551",
+"c251363",
 },
+["lv"] = 4,
 ["g"] = {
-"c4556",
+"c251363",
 },
-["n"] = "Michael Garrett",
+["n"] = "Harvesting Windstones",
 },
 [95982] = {
 ["lv"] = 38,
@@ -15071,14 +16180,19 @@
 },
 ["n"] = "Seeking Refuge",
 },
-[1359] = {
+[7847] = {
 ["e"] = {
-"c5204",
+"c14736",
+},
+["c"] = {
+19114,
+19115,
+270111,
 },
 ["g"] = {
-"c1937",
+"c14757",
 },
-["n"] = "Zinge's Delivery",
+["n"] = "Return to Primal Torntusk",
 },
 [95120] = {
 ["e"] = {
@@ -15087,31 +16201,38 @@
 ["lv"] = 42,
 ["n"] = "WANTED: Old Rot-Chum",
 },
-[6030] = {
+[5535] = {
+["e"] = {
+"c11548",
+},
+["lv"] = 47,
+["g"] = {
+"c11548",
+},
+["n"] = "Spiritual Unrest",
+},
+[3561] = {
+["e"] = {
+"c8379",
+},
 ["lv"] = 52,
 ["g"] = {
-"c10431",
+"c8587",
 },
-["n"] = "Duke Nicholas Zverenhoff",
+["n"] = "Delivery to Archmage Xylem",
 },
-[3221] = {
+[2770] = {
+["r"] = {
+11122,
+},
 ["e"] = {
-"c1937",
+"c4453",
 },
+["lv"] = 50,
 ["g"] = {
-"c1952",
+"c4453",
 },
-["n"] = "Speak with Renferrel",
-},
-[96899] = {
-["e"] = {
-"c267008",
-},
-["lv"] = 12,
-["g"] = {
-"c267009",
-},
-["n"] = "Bandarion Keep",
+["n"] = "Gahz'rilla",
 },
 [94737] = {
 ["e"] = {
@@ -15122,35 +16243,35 @@
 },
 ["n"] = "A Treat for a Friend",
 },
-[4491] = {
-["c"] = {
-11910,
-11911,
-11913,
-270122,
-},
+[91208] = {
 ["e"] = {
-"c9997",
+"c244808",
+},
+["lv"] = 4,
+["g"] = {
+"c244808",
+},
+["n"] = "Coming to Terms",
+},
+[4492] = {
+["e"] = {
+"c9999",
 },
 ["lv"] = 55,
 ["g"] = {
-"c9999",
+"c9997",
 },
-["n"] = "A Little Help From My Friends",
+["n"] = "Lost!",
 },
-[97957] = {
-["lv"] = 6,
+[94483] = {
+["e"] = {
+"c256418",
+},
+["lv"] = 39,
 ["g"] = {
-"c265812",
+"c256418",
 },
-["n"] = "Camping 101: Herbalism",
-},
-[8464] = {
-["lv"] = 58,
-["g"] = {
-"c11556",
-},
-["n"] = "Winterfall Activity",
+["n"] = "Show Them How It's Done",
 },
 [5482] = {
 ["e"] = {
@@ -15187,12 +16308,14 @@
 },
 ["n"] = "Biting the Hand",
 },
-[8460] = {
-["lv"] = 48,
-["g"] = {
-"c11554",
+[409] = {
+["e"] = {
+"c1497",
 },
-["n"] = "Timbermaw Ally",
+["g"] = {
+"c1497",
+},
+["n"] = "Proving Allegiance",
 },
 [8413] = {
 ["e"] = {
@@ -15208,15 +16331,15 @@
 },
 ["n"] = "Da Voodoo",
 },
-[97960] = {
+[8465] = {
 ["e"] = {
-"c6289",
+"c11556",
 },
-["lv"] = 6,
+["lv"] = 55,
 ["g"] = {
-"c265812",
+"c15395",
 },
-["n"] = "Camping 101: Skinning",
+["n"] = "Speak to Salfa",
 },
 [7029] = {
 ["lv"] = 47,
@@ -15257,30 +16380,17 @@
 },
 ["n"] = "Gettin' Buzzed",
 },
-[447] = {
-["lv"] = 12,
-["g"] = {
-"c1937",
-},
-["n"] = "A Recipe For Death",
-},
-[381] = {
-["c"] = {
-3268,
-3269,
-3267,
-5779,
-},
-["r"] = {
-159,
-},
+[95601] = {
 ["e"] = {
-"c1570",
+"c260931",
 },
 ["g"] = {
-"c1570",
+"c261208",
 },
-["n"] = "The Scarlet Crusade",
+["n"] = "The Purple Ones",
+},
+[410] = {
+["n"] = "The Dormant Shade",
 },
 [95792] = {
 ["e"] = {
@@ -15291,283 +16401,6 @@
 "c262399",
 },
 ["n"] = "Clear 'em Out",
-},
-[98203] = {
-["lv"] = 49,
-["g"] = {
-"c270780",
-},
-["n"] = "Witch Doctor Ti'ik",
-},
-[92020] = {
-["lv"] = 55,
-["g"] = {
-"c9271",
-},
-["n"] = "Hol'anyee's Big Book of Big Lizards",
-},
-[4492] = {
-["e"] = {
-"c9999",
-},
-["lv"] = 55,
-["g"] = {
-"c9997",
-},
-["n"] = "Lost!",
-},
-[92343] = {
-["g"] = {
-"c5770",
-},
-["n"] = "Get to the Roots of It",
-},
-[6029] = {
-["e"] = {
-"c10839",
-},
-["lv"] = 52,
-["g"] = {
-"c10431",
-},
-["n"] = "The Everlook Report",
-},
-[94962] = {
-["e"] = {
-"c257062",
-},
-["g"] = {
-"c257062",
-},
-["n"] = "Bloodmaster's Ring",
-},
-[94483] = {
-["e"] = {
-"c256418",
-},
-["lv"] = 39,
-["g"] = {
-"c256418",
-},
-["n"] = "Show Them How It's Done",
-},
-[3518] = {
-["e"] = {
-"c4046",
-},
-["lv"] = 52,
-["g"] = {
-"c8587",
-},
-["n"] = "Delivery to Magatha Grimtotem",
-},
-[4504] = {
-["e"] = {
-"c7876",
-},
-["lv"] = 54,
-["g"] = {
-"c7876",
-},
-["n"] = "Super Sticky",
-},
-[95601] = {
-["e"] = {
-"c260931",
-},
-["g"] = {
-"c261208",
-},
-["n"] = "The Purple Ones",
-},
-[95122] = {
-["e"] = {
-"c259961",
-},
-["lv"] = 44,
-["g"] = {
-"c259961",
-},
-["n"] = "Unchecked Expansion",
-},
-[1898] = {
-["e"] = {
-"c6522",
-},
-["g"] = {
-"c6467",
-},
-["n"] = "The Deathstalkers",
-},
-[5534] = {
-["e"] = {
-"c8420",
-},
-["g"] = {
-"c8420",
-},
-["n"] = "Kim'jael's \"Missing\" Equipment",
-},
-[5536] = {
-["e"] = {
-"c11548",
-},
-["lv"] = 47,
-["g"] = {
-"c11548",
-},
-["n"] = "A Land Filled with Hatred",
-},
-[94739] = {
-["e"] = {
-"c257062",
-},
-["g"] = {
-"c257062",
-},
-["n"] = "Bloodmaster's Ring",
-},
-[3517] = {
-["e"] = {
-"c8587",
-},
-["lv"] = 52,
-["g"] = {
-"c8587",
-},
-["n"] = "Stealing Knowledge",
-},
-[95314] = {
-["e"] = {
-"c2132",
-},
-["lv"] = 10,
-["g"] = {
-"c2132",
-},
-["n"] = "That Shadowvale Green Elixir",
-},
-[1899] = {
-["e"] = {
-"c6467",
-},
-["g"] = {
-"c6522",
-},
-["n"] = "The Deathstalkers",
-},
-[91952] = {
-["e"] = {
-"c256222",
-},
-["lv"] = 55,
-["g"] = {
-"c10922",
-},
-["n"] = "The Source of the Corruption",
-},
-[4741] = {
-["lv"] = 58,
-["g"] = {
-"c10306",
-},
-["n"] = "Wild Guardians",
-},
-[92008] = {
-["e"] = {
-"c228216",
-},
-["lv"] = 56,
-["g"] = {
-"c249235",
-},
-["n"] = "Premiere Parts",
-},
-[94963] = {
-["lv"] = 40,
-["g"] = {
-"c259158",
-},
-["n"] = "Biting the Hand",
-},
-[2781] = {
-["n"] = "WANTED: Caliph Scorpidsting",
-["lv"] = 46,
-},
-[477] = {
-["g"] = {
-"c2121",
-},
-["n"] = "Border Crossings",
-},
-[96656] = {
-["e"] = {
-"c265812",
-},
-["g"] = {
-"c1570",
-},
-["n"] = "The Adventurer",
-},
-[95602] = {
-["e"] = {
-"c260931",
-},
-["lv"] = 40,
-["g"] = {
-"c260931",
-},
-["n"] = "Sickening Lights",
-},
-[95123] = {
-["lv"] = 44,
-["g"] = {
-"c259961",
-},
-["n"] = "A Blast Ye Scurvy Dogs!",
-},
-[5055] = {
-["lv"] = 58,
-["g"] = {
-"c10303",
-},
-["n"] = "Brumeran of the Chillwind",
-},
-[571] = {
-["e"] = {
-"c2465",
-},
-["n"] = "Mok'thardin's Enchantment",
-},
-[5535] = {
-["e"] = {
-"c11548",
-},
-["lv"] = 47,
-["g"] = {
-"c11548",
-},
-["n"] = "Spiritual Unrest",
-},
-[91208] = {
-["e"] = {
-"c244808",
-},
-["lv"] = 4,
-["g"] = {
-"c244808",
-},
-["n"] = "Coming to Terms",
-},
-[95283] = {
-["e"] = {
-"c4791",
-},
-["lv"] = 53,
-["g"] = {
-"c3144",
-},
-["n"] = "The Missing Kor'kron",
 },
 [383] = {
 ["e"] = {
@@ -15598,6 +16431,312 @@
 },
 ["n"] = "Are We There, Yeti?",
 },
+[92343] = {
+["g"] = {
+"c5770",
+},
+["n"] = "Get to the Roots of It",
+},
+[6029] = {
+["e"] = {
+"c10839",
+},
+["lv"] = 52,
+["g"] = {
+"c10431",
+},
+["n"] = "The Everlook Report",
+},
+[94962] = {
+["e"] = {
+"c257062",
+},
+["g"] = {
+"c257062",
+},
+["n"] = "Bloodmaster's Ring",
+},
+[411] = {
+["e"] = {
+"c1498",
+},
+["n"] = "The Prodigal Lich Returns",
+["g"] = {
+"c1497",
+},
+["r"] = {
+5940,
+},
+},
+[96656] = {
+["e"] = {
+"c265812",
+},
+["g"] = {
+"c1570",
+},
+["n"] = "The Adventurer",
+},
+[4504] = {
+["e"] = {
+"c7876",
+},
+["lv"] = 54,
+["g"] = {
+"c7876",
+},
+["n"] = "Super Sticky",
+},
+[4506] = {
+["e"] = {
+"c9996",
+},
+["lv"] = 54,
+["g"] = {
+"c9996",
+},
+["n"] = "Corrupted Sabers",
+},
+[95122] = {
+["e"] = {
+"c259961",
+},
+["lv"] = 44,
+["g"] = {
+"c259961",
+},
+["n"] = "Unchecked Expansion",
+},
+[1898] = {
+["e"] = {
+"c6522",
+},
+["g"] = {
+"c6467",
+},
+["n"] = "The Deathstalkers",
+},
+[5534] = {
+["e"] = {
+"c8420",
+},
+["g"] = {
+"c8420",
+},
+["n"] = "Kim'jael's \"Missing\" Equipment",
+},
+[1899] = {
+["e"] = {
+"c6467",
+},
+["g"] = {
+"c6522",
+},
+["n"] = "The Deathstalkers",
+},
+[94739] = {
+["e"] = {
+"c257062",
+},
+["g"] = {
+"c257062",
+},
+["n"] = "Bloodmaster's Ring",
+},
+[94672] = {
+["e"] = {
+"c256710",
+},
+["lv"] = 41,
+["g"] = {
+"c256710",
+},
+["n"] = "Encroaching Twilight",
+},
+[95314] = {
+["e"] = {
+"c2132",
+},
+["lv"] = 10,
+["g"] = {
+"c2132",
+},
+["n"] = "That Shadowvale Green Elixir",
+},
+[7845] = {
+["e"] = {
+"c14757",
+},
+["lv"] = 51,
+["g"] = {
+"c14736",
+},
+["n"] = "Kidnapped Elder Torntusk!",
+},
+[375] = {
+["c"] = {
+3833,
+5939,
+},
+["e"] = {
+"c1521",
+},
+["lv"] = 8,
+["g"] = {
+"c1521",
+},
+["n"] = "The Chill of Death",
+},
+[1368] = {
+["lv"] = 33,
+["g"] = {
+"c5412",
+},
+["n"] = "Gelkis Alliance",
+},
+[4505] = {
+["e"] = {
+"c9996",
+},
+["g"] = {
+"c9996",
+},
+["n"] = "Well of Corruption",
+},
+[94963] = {
+["lv"] = 40,
+["g"] = {
+"c259158",
+},
+["n"] = "Biting the Hand",
+},
+[2781] = {
+["n"] = "WANTED: Caliph Scorpidsting",
+["lv"] = 46,
+},
+[477] = {
+["g"] = {
+"c2121",
+},
+["n"] = "Border Crossings",
+},
+[7067] = {
+["r"] = {
+17774,
+},
+["e"] = {
+"c13717",
+},
+["lv"] = 48,
+["g"] = {
+"c13717",
+},
+["n"] = "The Pariah's Instructions",
+},
+[95602] = {
+["e"] = {
+"c260931",
+},
+["lv"] = 40,
+["g"] = {
+"c260931",
+},
+["n"] = "Sickening Lights",
+},
+[826] = {
+["lv"] = 10,
+["g"] = {
+"c3188",
+},
+["n"] = "Zalazane",
+},
+[96775] = {
+["e"] = {
+"c264074",
+},
+["lv"] = 46,
+["g"] = {
+"c264074",
+},
+["n"] = "Zum'rah's Head",
+},
+[5055] = {
+["lv"] = 58,
+["g"] = {
+"c10303",
+},
+["n"] = "Brumeran of the Chillwind",
+},
+[407] = {
+["e"] = {
+"c1931",
+},
+["g"] = {
+"c1518",
+},
+["n"] = "Fields of Grief",
+},
+[8] = {
+["e"] = {
+"c5688",
+},
+["g"] = {
+"c6784",
+},
+["c"] = {
+4604,
+159,
+},
+["n"] = "A Rogue's Deal",
+},
+[95283] = {
+["e"] = {
+"c4791",
+},
+["lv"] = 53,
+["g"] = {
+"c3144",
+},
+["n"] = "The Missing Kor'kron",
+},
+[405] = {
+["e"] = {
+"c1498",
+},
+["lv"] = 8,
+["g"] = {
+"c1499",
+},
+["n"] = "The Prodigal Lich",
+},
+[4300] = {
+["c"] = {
+11862,
+11863,
+11864,
+},
+["e"] = {
+"c8659",
+},
+["lv"] = 52,
+["g"] = {
+"c8659",
+},
+["n"] = "Bone-Bladed Weapons",
+},
+[86784] = {
+["r"] = {
+279939,
+},
+["e"] = {
+"c265812",
+},
+["lv"] = 7,
+["g"] = {
+"c1742",
+},
+["n"] = "Sticks and Bones",
+},
 [98477] = {
 ["lv"] = 60,
 ["g"] = {
@@ -15626,29 +16765,22 @@
 },
 ["n"] = "Bloodmaster's Ring",
 },
-[8461] = {
-["c"] = {
-21316,
-21317,
-},
+[96658] = {
 ["e"] = {
-"c15395",
+"c265944",
 },
-["lv"] = 55,
+["lv"] = 6,
 ["g"] = {
-"c15395",
+"c265812",
 },
-["n"] = "Deadwood of the North",
+["n"] = "Camping 101: Cooking",
 },
-[5054] = {
-["e"] = {
-"c10303",
-},
-["lv"] = 56,
+[2822] = {
+["lv"] = 46,
 ["g"] = {
-"c10303",
+"c7854",
 },
-["n"] = "Ursius of the Shardtooth",
+["n"] = "The Mark of Quality",
 },
 [3821] = {
 ["e"] = {
@@ -15675,40 +16807,48 @@
 ["n"] = "Winterfall Firewater",
 ["lv"] = 56,
 },
-[4505] = {
-["e"] = {
-"c9996",
-},
+[962] = {
+["lv"] = 18,
 ["g"] = {
-"c9996",
+"c3419",
 },
-["n"] = "Well of Corruption",
+["n"] = "Serpentbloom",
 },
-[8412] = {
+[3882] = {
+["c"] = {
+11908,
+11909,
+},
 ["e"] = {
-"c6176",
-},
-["g"] = {
-"c6176",
-},
-["n"] = "Spirit Totem",
-},
-[96776] = {
-["e"] = {
-"c268557",
+"c9272",
 },
 ["lv"] = 51,
 ["g"] = {
-"c268557",
+"c9272",
 },
-["n"] = "An'she's Radiance",
+["n"] = "Roll the Bones",
 },
-[2822] = {
-["lv"] = 46,
+[2974] = {
+["e"] = {
+"c4544",
+},
 ["g"] = {
-"c7854",
+"c4544",
 },
-["n"] = "The Mark of Quality",
+["n"] = "A Grim Discovery",
+},
+[437] = {
+["r"] = {
+3454,
+},
+["e"] = {
+"c1952",
+},
+["lv"] = 14,
+["g"] = {
+"c1952",
+},
+["n"] = "The Dead Fields",
 },
 [95284] = {
 ["e"] = {
@@ -15720,83 +16860,9 @@
 },
 ["n"] = "The Elite of the Elite",
 },
-[7845] = {
-["e"] = {
-"c14757",
-},
-["lv"] = 51,
-["g"] = {
-"c14736",
-},
-["n"] = "Kidnapped Elder Torntusk!",
-},
-[405] = {
-["e"] = {
-"c1498",
-},
-["lv"] = 8,
-["g"] = {
-"c1499",
-},
-["n"] = "The Prodigal Lich",
-},
-[4147] = {
-["e"] = {
-"c8496",
-},
-["lv"] = 52,
-["g"] = {
-"c9118",
-},
-["n"] = "Marvon's Workshop",
-},
-[92346] = {
-["e"] = {
-"c5770",
-},
-["lv"] = 55,
-["g"] = {
-"c8587",
-},
-["n"] = "Beneath Nordrassil",
-},
-[96658] = {
-["e"] = {
-"c265944",
-},
-["lv"] = 6,
-["g"] = {
-"c265812",
-},
-["n"] = "Camping 101: Cooking",
-},
-[94965] = {
-["c"] = {
-3928,
-13443,
-},
-["e"] = {
-"c257062",
-},
-["lv"] = 44,
-["g"] = {
-"c257062",
-},
-["n"] = "Bloodmaster's Ring",
-},
 [3844] = {
 ["lv"] = 52,
 ["n"] = "It's a Secret to Everybody",
-},
-[92474] = {
-["e"] = {
-"c251361",
-},
-["lv"] = 2,
-["g"] = {
-"c263113",
-},
-["n"] = "Falling With Style",
 },
 [98545] = {
 ["e"] = {
@@ -15812,47 +16878,58 @@
 },
 ["n"] = "Leonid's Letter",
 },
-[4145] = {
+[832] = {
+["n"] = "Burning Shadows",
+},
+[92346] = {
 ["e"] = {
-"c9118",
-},
-["lv"] = 52,
-["g"] = {
-"c9118",
-},
-["n"] = "Larion and Muigin",
-},
-[209] = {
-["e"] = {
-"c737",
-},
-["n"] = "Skullsplitter Tusks",
-},
-[87492] = {
-["e"] = {
-"c9619",
+"c5770",
 },
 ["lv"] = 55,
 ["g"] = {
-"c9619",
+"c8587",
 },
-["n"] = "Uncanny Crystal",
+["n"] = "Beneath Nordrassil",
+},
+[1690] = {
+["lv"] = 43,
+["g"] = {
+"c7407",
+},
+["n"] = "Wastewander Justice",
+},
+[94965] = {
+["c"] = {
+3928,
+13443,
+},
+["e"] = {
+"c257062",
+},
+["lv"] = 44,
+["g"] = {
+"c257062",
+},
+["n"] = "Bloodmaster's Ring",
 },
 [357] = {
+["e"] = {
+"c1498",
+},
 ["g"] = {
 "c1498",
 },
 ["n"] = "The Lich's Identity",
 },
-[354] = {
+[92474] = {
 ["e"] = {
-"c1500",
+"c251361",
 },
-["lv"] = 11,
+["lv"] = 2,
 ["g"] = {
-"c1500",
+"c263113",
 },
-["n"] = "Deaths in the Family",
+["n"] = "Falling With Style",
 },
 [2846] = {
 ["c"] = {
@@ -15871,6 +16948,62 @@
 },
 ["n"] = "Tiara of the Deep",
 },
+[1189] = {
+["e"] = {
+"c4706",
+},
+["g"] = {
+"c4708",
+},
+["c"] = {
+6726,
+6727,
+},
+["n"] = "Safety First",
+},
+[209] = {
+["e"] = {
+"c737",
+},
+["n"] = "Skullsplitter Tusks",
+},
+[87492] = {
+["e"] = {
+"c9619",
+},
+["lv"] = 55,
+["g"] = {
+"c9619",
+},
+["n"] = "Uncanny Crystal",
+},
+[4147] = {
+["e"] = {
+"c8496",
+},
+["lv"] = 52,
+["g"] = {
+"c9118",
+},
+["n"] = "Marvon's Workshop",
+},
+[354] = {
+["e"] = {
+"c1500",
+},
+["lv"] = 11,
+["g"] = {
+"c1500",
+},
+["n"] = "Deaths in the Family",
+},
+[3362] = {
+["lv"] = 50,
+["g"] = {
+"c7876",
+},
+["n"] = "Thistleshrub Valley",
+},
 [95285] = {
 ["lv"] = 53,
 ["g"] = {
@@ -15885,42 +17018,42 @@
 ["lv"] = 52,
 ["n"] = "It's a Secret to Everybody",
 },
-[3362] = {
-["lv"] = 50,
-["g"] = {
-"c7876",
-},
-["n"] = "Thistleshrub Valley",
-},
-[359] = {
+[94968] = {
 ["e"] = {
-"c1495",
+"c256418",
 },
-["lv"] = 9,
+["c"] = {
+279852,
+279480,
+279853,
+},
 ["g"] = {
-"c1499",
+"c256418",
 },
-["n"] = "Forsaken Duties",
+["n"] = "Eye of Mugg",
 },
-[3883] = {
+[97959] = {
+["lv"] = 6,
+["g"] = {
+"c265812",
+},
+["n"] = "Camping 101: Mining",
+},
+[3373] = {
+["lv"] = 55,
+["n"] = "The Essence of Eranikus",
+["r"] = {
+10455,
+},
+},
+[5728] = {
 ["e"] = {
-"c9271",
+"c4949",
 },
-["lv"] = 52,
 ["g"] = {
-"c9271",
+"c4949",
 },
-["n"] = "Alien Ecology",
-},
-[99152] = {
-["e"] = {
-"c246389",
-},
-["lv"] = 12,
-["g"] = {
-"c246389",
-},
-["n"] = "As Above, So Below",
+["n"] = "Hidden Enemies",
 },
 [355] = {
 ["e"] = {
@@ -15941,14 +17074,15 @@
 },
 ["n"] = "The Goblin Trader",
 },
-[407] = {
+[94745] = {
 ["e"] = {
-"c1931",
+"c258570",
 },
+["lv"] = 44,
 ["g"] = {
-"c1518",
+"c258570",
 },
-["n"] = "Fields of Grief",
+["n"] = "Carving a Path",
 },
 [95062] = {
 ["e"] = {
@@ -15960,31 +17094,19 @@
 },
 ["n"] = "Frazzlespark's Crate",
 },
-[2974] = {
+[97332] = {
 ["e"] = {
-"c4544",
+"c259961",
 },
-["g"] = {
-"c4544",
+["n"] = "Twice Misplaced Trust",
+["c"] = {
+278017,
+278018,
+278019,
 },
-["n"] = "A Grim Discovery",
+["r"] = {
+2595,
 },
-[437] = {
-["lv"] = 14,
-["g"] = {
-"c1952",
-},
-["n"] = "The Dead Fields",
-},
-[95288] = {
-["e"] = {
-"c255897",
-},
-["lv"] = 43,
-["g"] = {
-"c255897",
-},
-["n"] = "Smuggler's Paradise",
 },
 [93787] = {
 ["e"] = {
@@ -15996,6 +17118,19 @@
 },
 ["n"] = "Food for the Taking",
 },
+[2875] = {
+["n"] = "WANTED: Andre Firebeard",
+["lv"] = 45,
+},
+[371] = {
+["e"] = {
+"c1515",
+},
+["g"] = {
+"c1515",
+},
+["n"] = "At War With The Scarlet Crusade",
+},
 [356] = {
 ["e"] = {
 "c1495",
@@ -16006,15 +17141,12 @@
 },
 ["n"] = "Rear Guard Patrol",
 },
-[5155] = {
+[95254] = {
 ["e"] = {
-"c10922",
+"c259962",
 },
-["lv"] = 51,
-["g"] = {
-"c10922",
-},
-["n"] = "Forces of Jaedenar",
+["lv"] = 42,
+["n"] = "WANTED: Trapclaw",
 },
 [5157] = {
 ["e"] = {
@@ -16025,19 +17157,29 @@
 },
 ["n"] = "Collection of the Corrupt Water",
 },
-[2873] = {
-["lv"] = 45,
+[613] = {
+["e"] = {
+"c2501",
+},
 ["g"] = {
-"c7881",
+"c2501",
 },
-["n"] = "Stoley's Shipment",
+["c"] = {
+4129,
+270090,
+270091,
 },
-[977] = {
-["lv"] = 58,
+["n"] = "Cracking Maury's Foot",
+},
+[3380] = {
+["e"] = {
+"c7771",
+},
+["lv"] = 51,
 ["g"] = {
-"c10305",
+"c8115",
 },
-["n"] = "Are We There, Yeti?",
+["n"] = "The Sunken Temple",
 },
 [91294] = {
 ["e"] = {
@@ -16061,12 +17203,15 @@
 },
 ["n"] = "Shroud of the Winter Wilds",
 },
-[97490] = {
-["lv"] = 60,
-["g"] = {
-"c11757",
+[4145] = {
+["e"] = {
+"c9118",
 },
-["n"] = "Halt the Hail",
+["lv"] = 52,
+["g"] = {
+"c9118",
+},
+["n"] = "Larion and Muigin",
 },
 [1424] = {
 ["e"] = {
@@ -16078,6 +17223,9 @@
 ["n"] = "Pool of Tears",
 },
 [421] = {
+["e"] = {
+"c1938",
+},
 ["g"] = {
 "c1938",
 },
@@ -16105,26 +17253,25 @@
 },
 ["n"] = "Bloodmaster's Ring",
 },
-[3901] = {
-["c"] = {
-3274,
-11851,
-11852,
-},
-["e"] = {
-"c1569",
-},
-["lv"] = 3,
-["g"] = {
-"c1569",
-},
-["n"] = "Rattling the Rattlecages",
-},
 [3906] = {
 ["e"] = {
 "c9084",
 },
 ["n"] = "Disharmony of Flame",
+},
+[426] = {
+["c"] = {
+3447,
+3834,
+},
+["e"] = {
+"c1496",
+},
+["lv"] = 8,
+["g"] = {
+"c1496",
+},
+["n"] = "The Mills Overrun",
 },
 [87494] = {
 ["e"] = {
@@ -16188,28 +17335,11 @@
 },
 ["n"] = "A Message in Blood",
 },
-[426] = {
-["c"] = {
-3447,
-3834,
-},
-["e"] = {
-"c1496",
-},
-["lv"] = 8,
+[1445] = {
 ["g"] = {
-"c1496",
+"c1443",
 },
-["n"] = "The Mills Overrun",
-},
-[3908] = {
-["e"] = {
-"c9298",
-},
-["g"] = {
-"c8737",
-},
-["n"] = "It's a Secret to Everybody",
+["n"] = "The Temple of Atal'Hakkar",
 },
 [3909] = {
 ["lv"] = 52,
@@ -16217,6 +17347,16 @@
 "c9298",
 },
 ["n"] = "The Videre Elixir",
+},
+[7816] = {
+["e"] = {
+"c14740",
+},
+["lv"] = 48,
+["g"] = {
+"c14740",
+},
+["n"] = "Gammerita, Mon!",
 },
 [3881] = {
 ["e"] = {
@@ -16228,19 +17368,15 @@
 },
 ["n"] = "Expedition Salvation",
 },
-[94968] = {
+[359] = {
 ["e"] = {
-"c256418",
+"c1495",
 },
-["c"] = {
-279852,
-279480,
-279853,
-},
+["lv"] = 9,
 ["g"] = {
-"c256418",
+"c1499",
 },
-["n"] = "Eye of Mugg",
+["n"] = "Forsaken Duties",
 },
 [2861] = {
 ["e"] = {
@@ -16259,44 +17395,53 @@
 ["lv"] = 50,
 ["n"] = "Williden's Journal",
 },
-[590] = {
+[99152] = {
 ["e"] = {
-"c6784",
+"c246389",
 },
+["lv"] = 12,
 ["g"] = {
-"c6784",
+"c246389",
 },
-["n"] = "A Rogue's Deal",
+["n"] = "As Above, So Below",
 },
-[8470] = {
-["n"] = "Deadwood Ritual Totem",
-["lv"] = 55,
-},
-[2865] = {
+[95992] = {
 ["e"] = {
-"c7876",
+"c263190",
 },
-["lv"] = 45,
+["lv"] = 42,
+["n"] = "WANTED: Ghostmaw",
+["r"] = {
+274962,
+},
+},
+[5722] = {
+["lv"] = 16,
 ["g"] = {
-"c7876",
+"c11833",
 },
-["n"] = "Scarab Shells",
+["n"] = "Searching for the Lost Satchel",
 },
-[974] = {
-["g"] = {
-"c10302",
-},
-["n"] = "Finding the Source",
-},
-[95417] = {
+[5724] = {
 ["e"] = {
-"c261208",
+"c11833",
 },
-["lv"] = 40,
+["c"] = {
+15452,
+15453,
+270003,
+},
+["n"] = "Returning the Lost Satchel",
+},
+[5726] = {
+["e"] = {
+"c4949",
+},
+["lv"] = 12,
 ["g"] = {
-"c260931",
+"c4949",
 },
-["n"] = "The Purple Ones",
+["n"] = "Hidden Enemies",
 },
 [360] = {
 ["e"] = {
@@ -16307,29 +17452,30 @@
 },
 ["n"] = "Return to the Magistrate",
 },
-[94745] = {
+[5730] = {
 ["e"] = {
-"c258570",
+"c4949",
 },
-["lv"] = 44,
-["g"] = {
-"c258570",
-},
-["n"] = "Carving a Path",
-},
-[97332] = {
-["e"] = {
-"c259961",
-},
-["n"] = "Twice Misplaced Trust",
 ["c"] = {
-278017,
-278018,
-278019,
+15443,
+15445,
+15424,
+15444,
 },
-["r"] = {
-2595,
+["g"] = {
+"c3216",
 },
+["n"] = "Hidden Enemies",
+},
+[95288] = {
+["e"] = {
+"c255897",
+},
+["lv"] = 43,
+["g"] = {
+"c255897",
+},
+["n"] = "Smuggler's Paradise",
 },
 [592] = {
 ["c"] = {
@@ -16361,24 +17507,20 @@
 },
 ["n"] = "Buying Friendship: Gelkis",
 },
-[2768] = {
-["c"] = {
-9533,
-9534,
-270099,
-},
-["e"] = {
-"c7407",
-},
-["lv"] = 47,
+[95322] = {
 ["g"] = {
-"c7407",
+"c3945",
 },
-["n"] = "Divino-matic Rod",
+["n"] = "Get the Goods",
 },
-[2875] = {
-["n"] = "WANTED: Andre Firebeard",
-["lv"] = 45,
+[593] = {
+["e"] = {
+"c2530",
+},
+["n"] = "Filling the Soul Gem",
+["r"] = {
+3913,
+},
 },
 [361] = {
 ["e"] = {
@@ -16396,15 +17538,12 @@
 },
 ["n"] = "Elemental Mastery",
 },
-[95033] = {
-["e"] = {
-"c8115",
-},
-["lv"] = 41,
+[977] = {
+["lv"] = 58,
 ["g"] = {
-"c263190",
+"c10305",
 },
-["n"] = "On the Other Side",
+["n"] = "Are We There, Yeti?",
 },
 [91488] = {
 ["e"] = {
@@ -16461,24 +17600,21 @@
 },
 ["n"] = "The Haunted Mills",
 },
-[1189] = {
+[3907] = {
+["lv"] = 56,
+["g"] = {
+"c9084",
+},
+["n"] = "Disharmony of Fire",
+},
+[3908] = {
 ["e"] = {
-"c4706",
+"c9298",
 },
 ["g"] = {
-"c4708",
+"c8737",
 },
-["c"] = {
-6726,
-6727,
-},
-["n"] = "Safety First",
-},
-[1445] = {
-["g"] = {
-"c1443",
-},
-["n"] = "The Temple of Atal'Hakkar",
+["n"] = "It's a Secret to Everybody",
 },
 [93788] = {
 ["e"] = {
@@ -16505,38 +17641,32 @@
 },
 ["n"] = "Jammal'an the Prophet",
 },
-[7840] = {
-["lv"] = 49,
+[2378] = {
+["lv"] = 16,
 ["g"] = {
-"c14731",
+"c6467",
 },
-["n"] = "Lard Lost His Lunch",
+["n"] = "Find the Shattered Hand",
 },
-[7816] = {
+[95417] = {
 ["e"] = {
-"c14740",
+"c261208",
 },
-["lv"] = 48,
+["lv"] = 40,
 ["g"] = {
-"c14740",
+"c260931",
 },
-["n"] = "Gammerita, Mon!",
+["n"] = "The Purple Ones",
 },
-[95322] = {
+[91497] = {
 ["g"] = {
-"c3945",
+"c247449",
 },
-["n"] = "Get the Goods",
+["n"] = "Seals of the Sin'dorei",
 },
-[95992] = {
-["e"] = {
-"c263190",
-},
-["lv"] = 42,
-["n"] = "WANTED: Ghostmaw",
-["r"] = {
-274962,
-},
+[8470] = {
+["n"] = "Deadwood Ritual Totem",
+["lv"] = 55,
 },
 [427] = {
 ["e"] = {
@@ -16548,27 +17678,24 @@
 },
 ["n"] = "At War With The Scarlet Crusade",
 },
-[86784] = {
-["r"] = {
-279939,
-},
+[4291] = {
 ["e"] = {
-"c265812",
-},
-["lv"] = 7,
-["g"] = {
-"c1742",
-},
-["n"] = "Sticks and Bones",
-},
-[371] = {
-["e"] = {
-"c1515",
+"c9619",
 },
 ["g"] = {
-"c1515",
+"c9619",
 },
-["n"] = "At War With The Scarlet Crusade",
+["n"] = "The Scent of Lar'korwi",
+},
+[94748] = {
+["e"] = {
+"c258570",
+},
+["lv"] = 44,
+["g"] = {
+"c258570",
+},
+["n"] = "Break Their Chains",
 },
 [7828] = {
 ["lv"] = 48,
@@ -16616,28 +17743,18 @@
 },
 ["n"] = "The Mindless Ones",
 },
-[613] = {
+[2933] = {
 ["e"] = {
-"c2501",
+"c2216",
 },
+["n"] = "Venom Bottles",
+},
+[7840] = {
+["lv"] = 49,
 ["g"] = {
-"c2501",
+"c14731",
 },
-["c"] = {
-4129,
-270090,
-270091,
-},
-["n"] = "Cracking Maury's Foot",
-},
-[492] = {
-["e"] = {
-"c2211",
-},
-["g"] = {
-"c1518",
-},
-["n"] = "A New Plague",
+["n"] = "Lard Lost His Lunch",
 },
 [600] = {
 ["e"] = {
@@ -16700,14 +17817,15 @@
 },
 ["n"] = "Fields of Grief",
 },
-[6321] = {
+[429] = {
 ["e"] = {
-"c2226",
+"c1937",
 },
+["lv"] = 11,
 ["g"] = {
-"c6389",
+"c1950",
 },
-["n"] = "Supplying the Sepulcher",
+["n"] = "Wild Hearts",
 },
 [3421] = {
 ["e"] = {
@@ -16715,21 +17833,26 @@
 },
 ["n"] = "Return Trip",
 },
-[6323] = {
+[94973] = {
 ["e"] = {
-"c4556",
+"c256657",
 },
+["lv"] = 41,
+["n"] = "Krol'dok Moulding",
+},
+[94972] = {
+["c"] = {
+279859,
+279860,
+},
+["e"] = {
+"c256710",
+},
+["lv"] = 44,
 ["g"] = {
-"c2226",
+"c256710",
 },
-["n"] = "Ride to the Undercity",
-},
-[1690] = {
-["lv"] = 43,
-["g"] = {
-"c7407",
-},
-["n"] = "Wastewander Justice",
+["n"] = "Tome of Twilight",
 },
 [7862] = {
 ["e"] = {
@@ -16762,38 +17885,28 @@
 },
 ["n"] = "The Apes of Un'Goro",
 },
-[4291] = {
+[366] = {
 ["e"] = {
-"c9619",
+"c1497",
 },
+["lv"] = 8,
 ["g"] = {
-"c9619",
+"c1498",
 },
-["n"] = "The Scent of Lar'korwi",
+["n"] = "Return the Book",
 },
-[94748] = {
-["e"] = {
-"c258570",
-},
-["lv"] = 44,
+[4293] = {
+["lv"] = 52,
 ["g"] = {
-"c258570",
+"c10136",
 },
-["n"] = "Break Their Chains",
+["n"] = "A Sample of Slime...",
 },
-[408] = {
-["c"] = {
-3446,
-3440,
-},
-["e"] = {
-"c1499",
-},
-["lv"] = 13,
+[992] = {
 ["g"] = {
-"c1499",
+"c7724",
 },
-["n"] = "The Family Crypt",
+["n"] = "Gadgetzan Water Survey",
 },
 [98389] = {
 ["e"] = {
@@ -16825,29 +17938,22 @@
 },
 ["n"] = "The Mighty U'cha",
 },
-[94972] = {
-["c"] = {
-279859,
-279860,
-},
-["e"] = {
-"c256710",
-},
-["lv"] = 44,
+[96026] = {
+["lv"] = 41,
 ["g"] = {
-"c256710",
+"c263440",
 },
-["n"] = "Tome of Twilight",
+["n"] = "Step Two: More Rock",
 },
-[3444] = {
+[2936] = {
 ["e"] = {
-"c7771",
+"c3188",
 },
-["lv"] = 51,
+["lv"] = 45,
 ["g"] = {
-"c7771",
+"c3188",
 },
-["n"] = "The Stone Circle",
+["n"] = "The Spider God",
 },
 [367] = {
 ["r"] = {
@@ -16862,19 +17968,20 @@
 },
 ["n"] = "A New Plague",
 },
-[96026] = {
-["lv"] = 41,
+[431] = {
+["n"] = "Candles of Beckoning",
+["r"] = {
+3080,
+},
+},
+[2935] = {
+["e"] = {
+"c3188",
+},
 ["g"] = {
-"c263440",
+"c2216",
 },
-["n"] = "Step Two: More Rock",
-},
-[95803] = {
-["lv"] = 12,
-["g"] = {
-"c246378",
-},
-["n"] = "A Token of Good Faith",
+["n"] = "Consult Master Gadrin",
 },
 [99156] = {
 ["c"] = {
@@ -16891,24 +17998,21 @@
 },
 ["n"] = "Rear Guard Patrol",
 },
-[2935] = {
+[2934] = {
 ["e"] = {
-"c3188",
+"c2216",
 },
 ["g"] = {
 "c2216",
 },
-["n"] = "Consult Master Gadrin",
+["n"] = "Undamaged Venom Sac",
 },
-[2936] = {
+[95260] = {
 ["e"] = {
-"c3188",
+"c260231",
 },
-["lv"] = 45,
-["g"] = {
-"c3188",
-},
-["n"] = "The Spider God",
+["lv"] = 42,
+["n"] = "Terrors From the Deep",
 },
 [1978] = {
 ["e"] = {
@@ -16922,12 +18026,20 @@
 },
 ["n"] = "The Deathstalkers",
 },
-[94973] = {
-["e"] = {
-"c256657",
+[2938] = {
+["c"] = {
+9649,
+9650,
+10686,
 },
-["lv"] = 41,
-["n"] = "Krol'dok Moulding",
+["e"] = {
+"c2055",
+},
+["lv"] = 55,
+["g"] = {
+"c2216",
+},
+["n"] = "Venom to the Undercity",
 },
 [368] = {
 ["r"] = {
@@ -16942,21 +18054,22 @@
 },
 ["n"] = "A New Plague",
 },
-[95260] = {
+[3444] = {
 ["e"] = {
-"c260231",
+"c7771",
 },
-["lv"] = 42,
-["n"] = "Terrors From the Deep",
-},
-[2934] = {
-["e"] = {
-"c2216",
-},
+["lv"] = 51,
 ["g"] = {
-"c2216",
+"c7771",
 },
-["n"] = "Undamaged Venom Sac",
+["n"] = "The Stone Circle",
+},
+[95803] = {
+["lv"] = 12,
+["g"] = {
+"c246378",
+},
+["n"] = "A Token of Good Faith",
 },
 [3446] = {
 ["lv"] = 51,
@@ -16985,11 +18098,14 @@
 },
 ["n"] = "Summoning Shadra",
 },
-[992] = {
-["g"] = {
-"c7724",
+[95420] = {
+["e"] = {
+"c255829",
 },
-["n"] = "Gadgetzan Water Survey",
+["g"] = {
+"c256710",
+},
+["n"] = "Land of Giants",
 },
 [609] = {
 ["e"] = {
@@ -17009,15 +18125,14 @@
 3442,
 },
 },
-[3380] = {
+[4808] = {
 ["e"] = {
-"c7771",
+"c10468",
 },
-["lv"] = 51,
 ["g"] = {
-"c8115",
+"c10267",
 },
-["n"] = "The Sunken Temple",
+["n"] = "Felnok Steelspring",
 },
 [92482] = {
 ["e"] = {
@@ -17029,29 +18144,32 @@
 },
 ["n"] = "The Way of the Hunter",
 },
-[593] = {
+[430] = {
 ["e"] = {
-"c2530",
-},
-["n"] = "Filling the Soul Gem",
-["r"] = {
-3913,
-},
-},
-[91497] = {
-["g"] = {
-"c247449",
-},
-["n"] = "Seals of the Sin'dorei",
-},
-[4808] = {
-["e"] = {
-"c10468",
+"c1951",
 },
 ["g"] = {
-"c10267",
+"c1937",
 },
-["n"] = "Felnok Steelspring",
+["n"] = "Return to Quinn",
+},
+[6321] = {
+["e"] = {
+"c2226",
+},
+["g"] = {
+"c6389",
+},
+["n"] = "Supplying the Sepulcher",
+},
+[492] = {
+["e"] = {
+"c2211",
+},
+["g"] = {
+"c1518",
+},
+["n"] = "A New Plague",
 },
 [6395] = {
 ["e"] = {
@@ -17067,20 +18185,20 @@
 },
 ["n"] = "Marla's Last Wish",
 },
-[2938] = {
+[97558] = {
 ["c"] = {
-9649,
-9650,
-10686,
+281283,
+281284,
+281285,
 },
 ["e"] = {
-"c2055",
+"c3549",
 },
-["lv"] = 55,
+["lv"] = 11,
 ["g"] = {
-"c2216",
+"c3549",
 },
-["n"] = "Venom to the Undercity",
+["n"] = "Hides for the Forsaken",
 },
 [370] = {
 ["e"] = {
@@ -17111,34 +18229,48 @@
 },
 ["n"] = "Smuggler's Special",
 },
-[95420] = {
+[1444] = {
 ["e"] = {
-"c255829",
+"c1443",
 },
 ["g"] = {
-"c256710",
+"c5598",
 },
-["n"] = "Land of Giants",
+["n"] = "Return to Fel'Zerul",
 },
-[2933] = {
+[363] = {
 ["e"] = {
-"c2216",
+"c1569",
 },
-["n"] = "Venom Bottles",
-},
-[97959] = {
-["lv"] = 6,
 ["g"] = {
-"c265812",
+"c1568",
 },
-["n"] = "Camping 101: Mining",
+["n"] = "Rude Awakening",
 },
-[4293] = {
-["lv"] = 52,
+[3901] = {
+["c"] = {
+3274,
+11851,
+11852,
+},
+["e"] = {
+"c1569",
+},
+["lv"] = 3,
 ["g"] = {
-"c10136",
+"c1569",
 },
-["n"] = "A Sample of Slime...",
+["n"] = "Rattling the Rattlecages",
+},
+[95033] = {
+["e"] = {
+"c8115",
+},
+["lv"] = 41,
+["g"] = {
+"c263190",
+},
+["n"] = "On the Other Side",
 },
 [77] = {
 ["g"] = {
@@ -17165,49 +18297,37 @@
 },
 ["n"] = "Escorting Erland",
 },
-[97558] = {
-["c"] = {
-281283,
-281284,
-281285,
-},
-["e"] = {
-"c3549",
-},
-["lv"] = 11,
+[2873] = {
+["lv"] = 45,
 ["g"] = {
-"c3549",
+"c7881",
 },
-["n"] = "Hides for the Forsaken",
+["n"] = "Stoley's Shipment",
 },
-[429] = {
-["e"] = {
-"c1937",
-},
-["lv"] = 11,
+[974] = {
 ["g"] = {
-"c1950",
+"c10302",
 },
-["n"] = "Wild Hearts",
+["n"] = "Finding the Source",
 },
-[363] = {
+[2865] = {
 ["e"] = {
-"c1569",
+"c7876",
+},
+["lv"] = 45,
+["g"] = {
+"c7876",
+},
+["n"] = "Scarab Shells",
+},
+[590] = {
+["e"] = {
+"c6784",
 },
 ["g"] = {
-"c1568",
+"c6784",
 },
-["n"] = "Rude Awakening",
-},
-[99134] = {
-["e"] = {
-"c1515",
-},
-["lv"] = 6,
-["g"] = {
-"c1515",
-},
-["n"] = "Discipline",
+["n"] = "A Rogue's Deal",
 },
 [5405] = {
 ["e"] = {
@@ -17215,11 +18335,15 @@
 },
 ["n"] = "Argent Dawn Commission",
 },
-[430] = {
-["g"] = {
-"c1937",
+[3883] = {
+["e"] = {
+"c9271",
 },
-["n"] = "Return to Quinn",
+["lv"] = 52,
+["g"] = {
+"c9271",
+},
+["n"] = "Alien Ecology",
 },
 [372] = {
 ["e"] = {
@@ -17258,29 +18382,12 @@
 },
 ["n"] = "Smuggler's Bargain",
 },
-[1444] = {
-["e"] = {
-"c1443",
-},
+[97490] = {
+["lv"] = 60,
 ["g"] = {
-"c5598",
+"c11757",
 },
-["n"] = "Return to Fel'Zerul",
-},
-[4300] = {
-["c"] = {
-11862,
-11863,
-11864,
-},
-["e"] = {
-"c8659",
-},
-["lv"] = 52,
-["g"] = {
-"c8659",
-},
-["n"] = "Bone-Bladed Weapons",
+["n"] = "Halt the Hail",
 },
 [4726] = {
 ["e"] = {
@@ -17291,6 +18398,16 @@
 "c10267",
 },
 ["n"] = "Broodling Essence",
+},
+[5155] = {
+["e"] = {
+"c10922",
+},
+["lv"] = 51,
+["g"] = {
+"c10922",
+},
+["n"] = "Forces of Jaedenar",
 },
 [1000] = {
 ["lv"] = 55,
@@ -17358,33 +18475,44 @@
 },
 ["n"] = "A Grim Discovery",
 },
-[3373] = {
-["lv"] = 55,
-["n"] = "The Essence of Eranikus",
-["r"] = {
-10455,
-},
-},
-[3882] = {
+[408] = {
 ["c"] = {
-11908,
-11909,
+3446,
+3440,
 },
 ["e"] = {
-"c9272",
+"c1499",
 },
-["lv"] = 51,
+["lv"] = 13,
 ["g"] = {
-"c9272",
+"c1499",
 },
-["n"] = "Roll the Bones",
+["n"] = "The Family Crypt",
 },
-[3907] = {
-["lv"] = 56,
+[99134] = {
+["e"] = {
+"c1515",
+},
+["lv"] = 6,
 ["g"] = {
-"c9084",
+"c1515",
 },
-["n"] = "Disharmony of Fire",
+["n"] = "Discipline",
+},
+[2768] = {
+["c"] = {
+9533,
+9534,
+270099,
+},
+["e"] = {
+"c7407",
+},
+["lv"] = 47,
+["g"] = {
+"c7407",
+},
+["n"] = "Divino-matic Rod",
 },
 [374] = {
 ["c"] = {
@@ -17421,82 +18549,15 @@
 },
 ["n"] = "I Know a Guy",
 },
-[95254] = {
+[96776] = {
 ["e"] = {
-"c259962",
+"c268557",
 },
-["lv"] = 42,
-["n"] = "WANTED: Trapclaw",
-},
-[96775] = {
-["e"] = {
-"c264074",
-},
-["lv"] = 46,
+["lv"] = 51,
 ["g"] = {
-"c264074",
+"c268557",
 },
-["n"] = "Zum'rah's Head",
-},
-[1368] = {
-["lv"] = 33,
-["g"] = {
-"c5412",
-},
-["n"] = "Gelkis Alliance",
-},
-[95934] = {
-["lv"] = 42,
-["g"] = {
-"c262399",
-},
-["n"] = "Proof of Profit",
-},
-[7067] = {
-["r"] = {
-17774,
-},
-["e"] = {
-"c13717",
-},
-["lv"] = 48,
-["g"] = {
-"c13717",
-},
-["n"] = "The Pariah's Instructions",
-},
-[375] = {
-["c"] = {
-3833,
-5939,
-},
-["e"] = {
-"c1521",
-},
-["lv"] = 8,
-["g"] = {
-"c1521",
-},
-["n"] = "The Chill of Death",
-},
-[8] = {
-["e"] = {
-"c5688",
-},
-["g"] = {
-"c6784",
-},
-["c"] = {
-4604,
-159,
-},
-["n"] = "A Rogue's Deal",
-},
-[3501] = {
-["g"] = {
-"c7363",
-},
-["n"] = "Everything Counts In Large Amounts",
+["n"] = "An'she's Radiance",
 },
 [4292] = {
 ["lv"] = 56,
@@ -17505,18 +18566,77 @@
 },
 ["n"] = "The Bait for Lar'korwi",
 },
+[571] = {
+["e"] = {
+"c2465",
+},
+["n"] = "Mok'thardin's Enchantment",
+},
+[95934] = {
+["lv"] = 42,
+["g"] = {
+"c262399",
+},
+["n"] = "Proof of Profit",
+},
+[95123] = {
+["lv"] = 44,
+["g"] = {
+"c259961",
+},
+["n"] = "A Blast Ye Scurvy Dogs!",
+},
+[92421] = {
+["lv"] = 22,
+["g"] = {
+"c266484",
+},
+["n"] = "Light's Justice",
+},
+[8461] = {
+["c"] = {
+21316,
+21317,
+},
+["e"] = {
+"c15395",
+},
+["lv"] = 55,
+["g"] = {
+"c15395",
+},
+["n"] = "Deadwood of the North",
+},
+[3501] = {
+["g"] = {
+"c7363",
+},
+["n"] = "Everything Counts In Large Amounts",
+},
+[8412] = {
+["e"] = {
+"c6176",
+},
+["g"] = {
+"c6176",
+},
+["n"] = "Spirit Totem",
+},
 [3503] = {
 ["e"] = {
 "c8395",
 },
 ["n"] = "Meeting with the Master",
 },
-[826] = {
-["lv"] = 10,
-["g"] = {
-"c3188",
+[5536] = {
+["e"] = {
+"c11548",
 },
-["n"] = "Zalazane",
+["lv"] = 47,
+["g"] = {
+"c11548",
+},
+["n"] = "A Land Filled with Hatred",
 },
 [3505] = {
 ["e"] = {
@@ -17528,15 +18648,21 @@
 },
 ["n"] = "Betrayed",
 },
-[94672] = {
+[94533] = {
+["c"] = {
+274942,
+274943,
+274944,
+274946,
+},
 ["e"] = {
-"c256710",
+"c258031",
 },
-["lv"] = 41,
+["lv"] = 40,
 ["g"] = {
-"c256710",
+"c258031",
 },
-["n"] = "Encroaching Twilight",
+["n"] = "Snargl's Snout",
 },
 [376] = {
 ["e"] = {
@@ -17566,15 +18692,15 @@
 },
 ["n"] = "Shipping and Handling",
 },
-[8465] = {
+[5054] = {
 ["e"] = {
-"c11556",
+"c10303",
 },
-["lv"] = 55,
+["lv"] = 56,
 ["g"] = {
-"c15395",
+"c10303",
 },
-["n"] = "Speak to Salfa",
+["n"] = "Ursius of the Shardtooth",
 },
 [5481] = {
 ["e"] = {
@@ -17603,45 +18729,32 @@
 },
 ["n"] = "Might Makes Right",
 },
-[94533] = {
-["c"] = {
-274942,
-274943,
-274944,
-274946,
-},
+[4284] = {
 ["e"] = {
-"c258031",
+"c9117",
 },
-["lv"] = 40,
+["lv"] = 53,
 ["g"] = {
-"c258031",
+"c9117",
 },
-["n"] = "Snargl's Snout",
+["n"] = "Crystals of Power",
 },
-[3561] = {
+[8464] = {
+["lv"] = 58,
+["g"] = {
+"c11556",
+},
+["n"] = "Winterfall Activity",
+},
+[4521] = {
 ["e"] = {
-"c8379",
+"c10306",
 },
-["lv"] = 52,
+["lv"] = 56,
 ["g"] = {
-"c8587",
+"c10306",
 },
-["n"] = "Delivery to Archmage Xylem",
-},
-[7847] = {
-["e"] = {
-"c14736",
-},
-["c"] = {
-19114,
-19115,
-270111,
-},
-["g"] = {
-"c14757",
-},
-["n"] = "Return to Primal Torntusk",
+["n"] = "Wild Guardians",
 },
 [96063] = {
 ["r"] = {
@@ -17672,18 +18785,15 @@
 },
 ["n"] = "Twisted Evils",
 },
-[2770] = {
-["r"] = {
-11122,
-},
+[97957] = {
 ["e"] = {
-"c4453",
+"c2114",
 },
-["lv"] = 50,
+["lv"] = 6,
 ["g"] = {
-"c4453",
+"c265812",
 },
-["n"] = "Gahz'rilla",
+["n"] = "Camping 101: Herbalism",
 },
 [3520] = {
 ["e"] = {
@@ -17695,53 +18805,43 @@
 },
 ["n"] = "Screecher Spirits",
 },
-[4506] = {
+[6322] = {
 ["e"] = {
-"c9996",
+"c4551",
 },
-["lv"] = 54,
 ["g"] = {
-"c9996",
+"c4556",
 },
-["n"] = "Corrupted Sabers",
+["n"] = "Michael Garrett",
 },
-[93552] = {
-["c"] = {
-247840,
-247841,
-247846,
-},
-["r"] = {
-255663,
-},
+[96899] = {
 ["e"] = {
-"c251363",
+"c267008",
 },
-["lv"] = 4,
+["lv"] = 12,
 ["g"] = {
-"c251363",
+"c267009",
 },
-["n"] = "Harvesting Windstones",
+["n"] = "Bandarion Keep",
 },
-[4284] = {
+[3221] = {
 ["e"] = {
-"c9117",
+"c1937",
 },
-["lv"] = 53,
 ["g"] = {
-"c9117",
+"c1952",
 },
-["n"] = "Crystals of Power",
+["n"] = "Speak with Renferrel",
 },
-[4521] = {
+[5723] = {
 ["e"] = {
-"c10306",
+"c11833",
 },
-["lv"] = 56,
+["lv"] = 15,
 ["g"] = {
-"c10306",
+"c11833",
 },
-["n"] = "Wild Guardians",
+["n"] = "Testing an Enemy's Strength",
 },
 [91209] = {
 ["e"] = {
@@ -17814,15 +18914,22 @@
 },
 ["n"] = "Beware of Pterrordax",
 },
-[5060] = {
-["n"] = "Locked Away",
-["r"] = {
-13474,
-13475,
+[92008] = {
+["e"] = {
+"c228216",
 },
+["lv"] = 56,
+["g"] = {
+"c249235",
+},
+["n"] = "Premiere Parts",
 },
 },
 ["recent"] = {
+["Creature-0-1515-0-1831001-1781-1C46CA11F1"] = 1797372748,
+["Creature-0-14505-0-3674791-1778-AE4EDD994E"] = 1797372280,
+["Creature-0-8809-0-14811842-1781-3C9420297F"] = 1797372778,
+["Creature-0-21701-0-15518098-1781-DE7261D1F2"] = 1797372811,
 },
 ["sp"] = {
 ["c:8956"] = {
@@ -17933,6 +19040,12 @@
 [1420] = {
 584,
 504,
+},
+},
+["c:3367"] = {
+[1454] = {
+548,
+574,
 },
 },
 ["c:7311"] = {
@@ -18559,6 +19672,18 @@
 513,
 },
 },
+["c:3556"] = {
+[1421] = {
+432,
+407,
+},
+},
+["c:1951"] = {
+[1421] = {
+534,
+127,
+},
+},
 ["c:1515"] = {
 [1420] = {
 605,
@@ -18575,6 +19700,18 @@
 [1447] = {
 225,
 514,
+},
+},
+["c:1535"] = {
+[1420] = {
+316,
+504,
+},
+},
+["c:250686"] = {
+[1421] = {
+445,
+429,
 },
 },
 ["c:6546"] = {
@@ -18595,6 +19732,14 @@
 584,
 },
 },
+["c:1778"] = {
+[1421] = {
+466,
+466,
+513,
+380,
+},
+},
 ["c:1738"] = {
 [1420] = {
 614,
@@ -18605,6 +19750,18 @@
 [2548] = {
 274,
 370,
+},
+},
+["c:1952"] = {
+[1421] = {
+434,
+409,
+},
+},
+["c:6389"] = {
+[1421] = {
+434,
+416,
 },
 },
 ["c:9998"] = {
@@ -18619,10 +19776,28 @@
 516,
 },
 },
+["c:2226"] = {
+[1421] = {
+456,
+425,
+},
+},
 ["c:737"] = {
 [1434] = {
 270,
 772,
+},
+},
+["c:11869"] = {
+[1456] = {
+408,
+628,
+},
+},
+["c:3216"] = {
+[1454] = {
+496,
+505,
 },
 },
 ["c:1740"] = {
@@ -18651,10 +19826,22 @@
 181,
 },
 },
+["c:2055"] = {
+[1458] = {
+487,
+693,
+},
+},
 ["c:10583"] = {
 [1449] = {
 452,
 59,
+},
+},
+["c:1554"] = {
+[1420] = {
+668,
+383,
 },
 },
 ["c:261208"] = {
@@ -18673,6 +19860,12 @@
 [1418] = {
 34,
 480,
+},
+},
+["c:2114"] = {
+[1420] = {
+598,
+521,
 },
 },
 ["c:1553"] = {
@@ -18713,10 +19906,32 @@
 448,
 },
 },
+["c:7048"] = {
+[1428] = {
+608,
+304,
+},
+},
 ["c:11756"] = {
 [1446] = {
 511,
 278,
+},
+},
+["c:3005"] = {
+[1456] = {
+439,
+448,
+},
+},
+["c:1555"] = {
+[1420] = {
+830,
+542,
+838,
+525,
+866,
+530,
 },
 },
 ["c:11899"] = {
@@ -18737,10 +19952,30 @@
 784,
 },
 },
-["c:1778"] = {
-[1421] = {
-466,
-466,
+["c:9167"] = {
+[1449] = {
+410,
+362,
+},
+},
+["c:5543"] = {
+[1456] = {
+275,
+247,
+},
+},
+["c:780"] = {
+[1434] = {
+472,
+397,
+472,
+310,
+},
+},
+["c:1560"] = {
+[1420] = {
+616,
+526,
 },
 },
 ["c:12045"] = {
@@ -18749,16 +19984,16 @@
 710,
 },
 },
-["c:1952"] = {
-[1421] = {
-434,
-409,
+["c:6929"] = {
+[1454] = {
+541,
+686,
 },
 },
-["c:6389"] = {
-[1421] = {
-434,
-416,
+["c:11183"] = {
+[1452] = {
+617,
+379,
 },
 },
 ["c:4544"] = {
@@ -18785,10 +20020,10 @@
 665,
 },
 },
-["c:2226"] = {
-[1421] = {
-456,
-425,
+["c:256799"] = {
+[2548] = {
+288,
+408,
 },
 },
 ["c:244808"] = {
@@ -18797,10 +20032,12 @@
 663,
 },
 },
-["c:1950"] = {
-[1421] = {
-535,
-135,
+["c:7157"] = {
+[1448] = {
+613,
+77,
+629,
+86,
 },
 },
 ["c:6522"] = {
@@ -18809,10 +20046,12 @@
 760,
 },
 },
-["c:1978"] = {
-[1421] = {
-562,
-92,
+["c:4465"] = {
+[1425] = {
+661,
+635,
+667,
+663,
 },
 },
 ["c:9529"] = {
@@ -18821,10 +20060,10 @@
 831,
 },
 },
-["c:1554"] = {
-[1420] = {
-668,
-383,
+["c:10306"] = {
+[1448] = {
+347,
+527,
 },
 },
 ["c:246389"] = {
@@ -18863,16 +20102,16 @@
 392,
 },
 },
-["c:2114"] = {
+["c:257554"] = {
+[2521] = {
+438,
+241,
+},
+},
+["c:2118"] = {
 [1420] = {
-598,
-521,
-},
-},
-["c:7048"] = {
-[1428] = {
-608,
-304,
+610,
+524,
 },
 },
 ["c:7440"] = {
@@ -18883,10 +20122,10 @@
 368,
 },
 },
-["c:9999"] = {
-[1449] = {
-518,
-499,
+["c:3198"] = {
+[1411] = {
+517,
+81,
 },
 },
 ["c:2135"] = {
@@ -18895,10 +20134,10 @@
 532,
 },
 },
-["c:9167"] = {
-[1449] = {
-410,
-362,
+["c:10303"] = {
+[1452] = {
+619,
+383,
 },
 },
 ["c:13699"] = {
@@ -18919,12 +20158,10 @@
 586,
 },
 },
-["c:780"] = {
-[1434] = {
-472,
-397,
-472,
-310,
+["c:251365"] = {
+[2521] = {
+435,
+236,
 },
 },
 ["c:710"] = {
@@ -18939,22 +20176,24 @@
 487,
 },
 },
-["c:4556"] = {
+["c:4562"] = {
 [1458] = {
-617,
+694,
+392,
+},
+},
+["c:9164"] = {
+[1449] = {
 417,
-},
-},
-["c:6929"] = {
-[1454] = {
 541,
-686,
+357,
+447,
 },
 },
-["c:11183"] = {
-[1452] = {
-617,
-379,
+["c:16227"] = {
+[1413] = {
+631,
+371,
 },
 },
 ["c:10136"] = {
@@ -18963,28 +20202,22 @@
 728,
 },
 },
-["c:256799"] = {
-[2548] = {
-288,
-408,
-},
-},
-["c:7157"] = {
+["c:7092"] = {
 [1448] = {
-613,
-77,
-629,
-86,
+415,
+591,
 },
 },
-["c:1555"] = {
+["c:7101"] = {
+[1448] = {
+571,
+213,
+},
+},
+["c:1890"] = {
 [1420] = {
-830,
-542,
-838,
-525,
-866,
-530,
+311,
+607,
 },
 },
 ["c:2851"] = {
@@ -18993,10 +20226,10 @@
 327,
 },
 },
-["c:10306"] = {
-[1448] = {
-347,
-527,
+["c:3320"] = {
+[1454] = {
+493,
+697,
 },
 },
 ["c:674"] = {
@@ -19007,10 +20240,10 @@
 428,
 },
 },
-["c:257554"] = {
-[2521] = {
-438,
-241,
+["c:1934"] = {
+[1420] = {
+373,
+515,
 },
 },
 ["c:3549"] = {
@@ -19019,34 +20252,34 @@
 601,
 },
 },
-["c:2118"] = {
-[1420] = {
-610,
-524,
-},
-},
 ["c:10305"] = {
 [1452] = {
 609,
 377,
 },
 },
-["c:10303"] = {
+["c:7408"] = {
+[1446] = {
+524,
+284,
+},
+},
+["c:6176"] = {
+[1416] = {
+804,
+669,
+},
+},
+["c:11629"] = {
 [1452] = {
-619,
-383,
+613,
+389,
 },
 },
-["c:251365"] = {
-[2521] = {
-435,
-236,
-},
-},
-["c:2861"] = {
-[1418] = {
-40,
-449,
+["o:179914"] = {
+[1425] = {
+621,
+753,
 },
 },
 ["c:11798"] = {
@@ -19073,30 +20306,28 @@
 458,
 },
 },
-["c:9164"] = {
-[1449] = {
-417,
-541,
-357,
-447,
+["c:9695"] = {
+[1428] = {
+784,
+305,
 },
 },
-["c:16227"] = {
-[1413] = {
-631,
-371,
+["c:255897"] = {
+[2548] = {
+771,
+528,
 },
 },
-["c:7092"] = {
-[1448] = {
-415,
-591,
+["c:2861"] = {
+[1418] = {
+40,
+449,
 },
 },
-["c:2055"] = {
-[1458] = {
-487,
-693,
+["c:2077"] = {
+[1438] = {
+599,
+425,
 },
 },
 ["c:2703"] = {
@@ -19105,10 +20336,10 @@
 339,
 },
 },
-["c:4552"] = {
-[1458] = {
-622,
-445,
+["c:14738"] = {
+[1425] = {
+793,
+791,
 },
 },
 ["c:275954"] = {
@@ -19125,22 +20356,22 @@
 636,
 },
 },
-["c:1890"] = {
-[1420] = {
-311,
-607,
-},
-},
-["c:9459"] = {
-[1428] = {
-950,
-316,
-},
-},
 ["c:3000"] = {
 [1449] = {
 441,
 73,
+},
+},
+["c:271080"] = {
+[1420] = {
+164,
+547,
+},
+},
+["c:4552"] = {
+[1458] = {
+622,
+445,
 },
 },
 ["c:5759"] = {
@@ -19149,10 +20380,10 @@
 528,
 },
 },
-["c:271080"] = {
-[1420] = {
-164,
-547,
+["c:258466"] = {
+[1456] = {
+441,
+451,
 },
 },
 ["c:1513"] = {
@@ -19175,16 +20406,10 @@
 255,
 },
 },
-["c:7408"] = {
-[1446] = {
-524,
-284,
-},
-},
-["c:14738"] = {
-[1425] = {
-793,
-791,
+["c:15190"] = {
+[1451] = {
+517,
+386,
 },
 },
 ["c:263113"] = {
@@ -19193,16 +20418,24 @@
 241,
 },
 },
-["c:11629"] = {
-[1452] = {
-613,
-389,
+["c:2130"] = {
+[1420] = {
+617,
+521,
 },
 },
-["c:6176"] = {
-[1416] = {
-804,
-669,
+["c:2645"] = {
+[1425] = {
+624,
+655,
+628,
+690,
+},
+},
+["c:1656"] = {
+[1420] = {
+446,
+321,
 },
 },
 ["c:11832"] = {
@@ -19211,30 +20444,30 @@
 420,
 },
 },
-["o:179914"] = {
+["c:3621"] = {
+[1447] = {
+219,
+522,
+},
+},
+["c:9619"] = {
+[1449] = {
+717,
+760,
+},
+},
+["o:153451"] = {
 [1425] = {
-621,
-753,
+634,
+732,
+608,
+646,
 },
 },
-["c:255769"] = {
+["c:257057"] = {
 [2548] = {
-303,
-661,
-},
-},
-["c:3216"] = {
-[1454] = {
-496,
-505,
-},
-},
-["o:179922"] = {
-[1425] = {
-660,
-719,
-622,
-691,
+675,
+194,
 },
 },
 ["c:1661"] = {
@@ -19267,10 +20500,10 @@
 434,
 },
 },
-["c:9695"] = {
-[1428] = {
-784,
-305,
+["c:4791"] = {
+[1445] = {
+352,
+307,
 },
 },
 ["c:6375"] = {
@@ -19291,10 +20524,10 @@
 611,
 },
 },
-["c:13177"] = {
-[1428] = {
-656,
-241,
+["c:251965"] = {
+[2521] = {
+433,
+235,
 },
 },
 ["c:696"] = {
@@ -19303,10 +20536,10 @@
 351,
 },
 },
-["c:251001"] = {
-[1420] = {
-652,
-601,
+["c:13177"] = {
+[1428] = {
+656,
+241,
 },
 },
 ["c:9117"] = {
@@ -19315,10 +20548,10 @@
 26,
 },
 },
-["c:267008"] = {
-[1420] = {
-221,
-447,
+["o:164659"] = {
+[1449] = {
+697,
+348,
 },
 },
 ["c:1523"] = {
@@ -19339,10 +20572,10 @@
 217,
 },
 },
-["c:2642"] = {
-[1425] = {
-649,
-714,
+["c:3230"] = {
+[1454] = {
+325,
+361,
 },
 },
 ["c:257062"] = {
@@ -19351,28 +20584,28 @@
 213,
 },
 },
-["c:3230"] = {
-[1454] = {
-325,
-361,
+["c:272633"] = {
+[1412] = {
+335,
+226,
 },
 },
-["c:2130"] = {
-[1420] = {
-617,
-521,
+["c:255769"] = {
+[2548] = {
+303,
+661,
 },
 },
-["c:1744"] = {
-[1420] = {
-614,
-532,
-},
-},
-["c:9618"] = {
+["c:8737"] = {
 [1449] = {
-463,
-134,
+447,
+82,
+},
+},
+["c:272526"] = {
+[1458] = {
+698,
+470,
 },
 },
 ["c:11870"] = {
@@ -19397,10 +20630,10 @@
 290,
 },
 },
-["c:255894"] = {
-[2548] = {
-787,
-540,
+["c:11900"] = {
+[1448] = {
+344,
+539,
 },
 },
 ["c:1506"] = {
@@ -19421,16 +20654,16 @@
 497,
 },
 },
-["c:1656"] = {
-[1420] = {
-446,
-321,
+["c:2927"] = {
+[1425] = {
+358,
+468,
 },
 },
-["c:8579"] = {
-[1446] = {
-670,
-224,
+["c:9618"] = {
+[1449] = {
+463,
+134,
 },
 },
 ["c:3003"] = {
@@ -19439,28 +20672,28 @@
 538,
 },
 },
+["c:2393"] = {
+[1424] = {
+624,
+191,
+},
+},
+["o:620422"] = {
+[2548] = {
+638,
+365,
+},
+},
+["c:246143"] = {
+[1420] = {
+277,
+639,
+},
+},
 ["c:14736"] = {
 [1425] = {
 782,
 812,
-},
-},
-["c:8399"] = {
-[1447] = {
-264,
-462,
-},
-},
-["c:3621"] = {
-[1447] = {
-219,
-522,
-},
-},
-["c:9619"] = {
-[1449] = {
-717,
-760,
 },
 },
 ["c:1385"] = {
@@ -19475,34 +20708,34 @@
 412,
 },
 },
-["c:2927"] = {
-[1425] = {
-358,
-468,
-},
-},
-["c:257057"] = {
-[2548] = {
-675,
-194,
-},
-},
-["c:8759"] = {
+["c:8399"] = {
 [1447] = {
-183,
-528,
+264,
+462,
 },
 },
-["c:272633"] = {
-[1412] = {
-335,
-226,
-},
-},
-["c:246143"] = {
+["c:1499"] = {
 [1420] = {
-277,
-639,
+613,
+508,
+},
+},
+["c:2839"] = {
+[1434] = {
+283,
+746,
+},
+},
+["c:2640"] = {
+[1425] = {
+672,
+687,
+},
+},
+["c:12240"] = {
+[1414] = {
+385,
+577,
 },
 },
 ["c:6491"] = {
@@ -19517,10 +20750,12 @@
 459,
 },
 },
-["c:7876"] = {
-[1446] = {
-516,
-268,
+["c:1509"] = {
+[1420] = {
+344,
+632,
+360,
+637,
 },
 },
 ["c:3309"] = {
@@ -19529,10 +20764,10 @@
 695,
 },
 },
-["c:272526"] = {
-[1458] = {
-698,
-470,
+["c:260931"] = {
+[2548] = {
+499,
+471,
 },
 },
 ["c:1443"] = {
@@ -19541,10 +20776,10 @@
 550,
 },
 },
-["o:164659"] = {
-[1449] = {
-697,
-348,
+["c:7876"] = {
+[1446] = {
+516,
+268,
 },
 },
 ["c:8576"] = {
@@ -19571,10 +20806,10 @@
 499,
 },
 },
-["c:8737"] = {
-[1449] = {
-447,
-82,
+["c:2686"] = {
+[1425] = {
+335,
+734,
 },
 },
 ["c:3945"] = {
@@ -19589,16 +20824,10 @@
 73,
 },
 },
-["c:12240"] = {
-[1414] = {
-385,
-577,
-},
-},
-["o:620422"] = {
+["c:260391"] = {
 [2548] = {
-638,
-365,
+912,
+397,
 },
 },
 ["c:256418"] = {
@@ -19607,16 +20836,24 @@
 457,
 },
 },
+["c:2122"] = {
+[1420] = {
+324,
+656,
+},
+},
 ["c:4553"] = {
 [1458] = {
 623,
 434,
 },
 },
-["c:1499"] = {
-[1420] = {
-613,
-508,
+["c:1781"] = {
+[1421] = {
+347,
+79,
+353,
+96,
 },
 },
 ["c:265577"] = {
@@ -19625,10 +20862,10 @@
 386,
 },
 },
-["c:2839"] = {
-[1434] = {
-283,
-746,
+["c:13656"] = {
+[1443] = {
+622,
+396,
 },
 },
 ["c:3188"] = {
@@ -19643,16 +20880,16 @@
 465,
 },
 },
-["c:2640"] = {
-[1425] = {
-672,
-687,
+["c:8020"] = {
+[1444] = {
+754,
+443,
 },
 },
-["c:11189"] = {
-[1452] = {
-612,
-372,
+["c:10361"] = {
+[1447] = {
+223,
+511,
 },
 },
 ["c:1525"] = {
@@ -19675,10 +20912,10 @@
 520,
 },
 },
-["c:260428"] = {
-[1420] = {
-92,
-667,
+["c:260231"] = {
+[2548] = {
+799,
+525,
 },
 },
 ["c:12136"] = {
@@ -19687,34 +20924,34 @@
 128,
 },
 },
-["c:1519"] = {
-[1420] = {
-409,
-542,
-},
-},
-["c:4551"] = {
-[1458] = {
-634,
-485,
-},
-},
-["c:8610"] = {
-[1447] = {
-220,
-497,
-},
-},
 ["c:5885"] = {
 [1454] = {
 385,
 859,
 },
 },
-["c:8020"] = {
-[1444] = {
-754,
-443,
+["c:4574"] = {
+[1458] = {
+813,
+308,
+},
+},
+["c:2132"] = {
+[1420] = {
+595,
+522,
+},
+},
+["c:11189"] = {
+[1452] = {
+612,
+372,
+},
+},
+["c:260428"] = {
+[1420] = {
+92,
+667,
 },
 },
 ["c:1544"] = {
@@ -19731,10 +20968,10 @@
 389,
 },
 },
-["c:4574"] = {
+["c:4551"] = {
 [1458] = {
-813,
-308,
+634,
+485,
 },
 },
 ["c:1547"] = {
@@ -19749,12 +20986,10 @@
 444,
 },
 },
-["c:1766"] = {
-[1421] = {
-602,
-99,
-544,
-135,
+["c:8610"] = {
+[1447] = {
+220,
+497,
 },
 },
 ["c:7158"] = {
@@ -19769,16 +21004,18 @@
 192,
 },
 },
-["c:2122"] = {
+["c:1495"] = {
 [1420] = {
-324,
-656,
+655,
+602,
 },
 },
-["c:259158"] = {
-[2548] = {
-473,
-513,
+["c:1766"] = {
+[1421] = {
+602,
+99,
+544,
+135,
 },
 },
 ["c:6026"] = {
@@ -19795,10 +21032,10 @@
 608,
 },
 },
-["c:260231"] = {
-[2548] = {
-799,
-525,
+["c:1519"] = {
+[1420] = {
+409,
+542,
 },
 },
 ["c:2134"] = {
@@ -19837,16 +21074,16 @@
 694,
 },
 },
-["c:2132"] = {
-[1420] = {
-595,
-522,
+["c:251364"] = {
+[2521] = {
+434,
+235,
 },
 },
-["c:1495"] = {
-[1420] = {
-655,
-602,
+["c:7683"] = {
+[1458] = {
+584,
+549,
 },
 },
 ["c:4314"] = {
@@ -19867,10 +21104,10 @@
 689,
 },
 },
-["c:10361"] = {
-[1447] = {
-223,
-511,
+["c:3403"] = {
+[1454] = {
+378,
+368,
 },
 },
 ["c:7443"] = {
@@ -19905,18 +21142,16 @@
 921,
 },
 },
-["c:251364"] = {
-[2521] = {
-434,
-235,
+["c:259988"] = {
+[2548] = {
+696,
+259,
 },
 },
-["c:1509"] = {
+["c:1744"] = {
 [1420] = {
-344,
-632,
-360,
-637,
+614,
+532,
 },
 },
 ["c:1815"] = {
@@ -19927,16 +21162,16 @@
 609,
 },
 },
-["c:2686"] = {
-[1425] = {
-335,
-734,
+["c:8579"] = {
+[1446] = {
+670,
+224,
 },
 },
-["c:260391"] = {
-[2548] = {
-912,
-397,
+["c:8759"] = {
+[1447] = {
+183,
+528,
 },
 },
 ["c:9272"] = {
@@ -19945,10 +21180,10 @@
 74,
 },
 },
-["c:1535"] = {
-[1420] = {
-316,
-504,
+["c:255894"] = {
+[2548] = {
+787,
+540,
 },
 },
 ["c:1520"] = {
@@ -19963,22 +21198,22 @@
 662,
 },
 },
-["c:3403"] = {
-[1454] = {
-378,
-368,
+["c:2642"] = {
+[1425] = {
+649,
+714,
 },
 },
-["c:11900"] = {
-[1448] = {
-344,
-539,
+["c:267008"] = {
+[1420] = {
+221,
+447,
 },
 },
-["c:259988"] = {
-[2548] = {
-696,
-259,
+["c:251001"] = {
+[1420] = {
+652,
+601,
 },
 },
 ["c:14740"] = {
@@ -19987,36 +21222,36 @@
 815,
 },
 },
-["c:13656"] = {
-[1443] = {
-622,
-396,
-},
-},
-["c:2393"] = {
-[1424] = {
-624,
-191,
-},
-},
-["c:251965"] = {
-[2521] = {
-433,
-235,
-},
-},
-["c:260931"] = {
-[2548] = {
-499,
-471,
-},
-},
-["o:153451"] = {
+["o:179922"] = {
 [1425] = {
-634,
-732,
-608,
-646,
+660,
+719,
+622,
+691,
+},
+},
+["c:255993"] = {
+[2548] = {
+596,
+451,
+},
+},
+["c:268557"] = {
+[1412] = {
+327,
+242,
+},
+},
+["c:246378"] = {
+[1420] = {
+221,
+447,
+},
+},
+["c:2644"] = {
+[1425] = {
+661,
+750,
 },
 },
 ["c:7451"] = {
@@ -20055,10 +21290,10 @@
 278,
 },
 },
-["c:4791"] = {
-[1445] = {
-352,
-307,
+["c:9459"] = {
+[1428] = {
+950,
+316,
 },
 },
 ["c:7450"] = {
@@ -20067,10 +21302,10 @@
 354,
 },
 },
-["c:255993"] = {
-[2548] = {
-596,
-451,
+["c:4047"] = {
+[1454] = {
+389,
+382,
 },
 },
 ["c:1526"] = {
@@ -20081,16 +21316,16 @@
 487,
 },
 },
-["c:246378"] = {
-[1420] = {
-221,
-447,
-},
-},
-["c:2644"] = {
+["c:2681"] = {
 [1425] = {
-661,
-750,
+587,
+652,
+},
+},
+["c:9937"] = {
+[1448] = {
+342,
+524,
 },
 },
 ["c:3615"] = {
@@ -20099,16 +21334,16 @@
 303,
 },
 },
-["c:268557"] = {
-[1412] = {
-327,
-242,
+["c:262399"] = {
+[2548] = {
+303,
+691,
 },
 },
-["c:15190"] = {
+["c:15178"] = {
 [1451] = {
-517,
-386,
+488,
+366,
 },
 },
 ["c:9996"] = {
@@ -20129,18 +21364,16 @@
 527,
 },
 },
-["c:2077"] = {
-[1438] = {
-599,
-425,
+["c:256801"] = {
+[2548] = {
+708,
+718,
 },
 },
-["c:2645"] = {
-[1425] = {
-624,
-655,
-628,
-690,
+["c:4949"] = {
+[1454] = {
+318,
+378,
 },
 },
 ["c:4775"] = {
@@ -20149,16 +21382,16 @@
 501,
 },
 },
-["c:2681"] = {
-[1425] = {
-587,
-652,
+["c:10468"] = {
+[1452] = {
+616,
+386,
 },
 },
-["c:9937"] = {
-[1448] = {
-342,
-524,
+["c:11182"] = {
+[1452] = {
+616,
+379,
 },
 },
 ["c:1938"] = {
@@ -20167,16 +21400,16 @@
 398,
 },
 },
-["c:262399"] = {
-[2548] = {
-303,
-691,
+["c:4556"] = {
+[1458] = {
+617,
+417,
 },
 },
-["c:15178"] = {
-[1451] = {
-488,
-366,
+["c:2928"] = {
+[1425] = {
+504,
+498,
 },
 },
 ["c:8379"] = {
@@ -20191,34 +21424,34 @@
 389,
 },
 },
-["c:3320"] = {
-[1454] = {
-493,
-697,
+["c:9999"] = {
+[1449] = {
+518,
+499,
 },
 },
-["c:256801"] = {
-[2548] = {
-708,
-718,
+["c:1978"] = {
+[1421] = {
+562,
+92,
 },
 },
-["c:7101"] = {
-[1448] = {
-571,
-213,
+["c:11044"] = {
+[1458] = {
+467,
+744,
 },
 },
-["c:1934"] = {
-[1420] = {
-373,
-515,
+["c:4561"] = {
+[1458] = {
+641,
+379,
 },
 },
-["c:10468"] = {
-[1452] = {
-616,
-386,
+["c:4582"] = {
+[1458] = {
+840,
+723,
 },
 },
 ["c:1387"] = {
@@ -20227,10 +21460,10 @@
 293,
 },
 },
-["c:255897"] = {
-[2548] = {
-771,
-528,
+["c:1950"] = {
+[1421] = {
+535,
+135,
 },
 },
 ["c:260566"] = {
@@ -20239,10 +21472,10 @@
 537,
 },
 },
-["c:4562"] = {
-[1458] = {
-694,
-392,
+["c:5769"] = {
+[1456] = {
+783,
+286,
 },
 },
 ["c:246349"] = {
@@ -20251,10 +21484,12 @@
 453,
 },
 },
-["c:2928"] = {
-[1425] = {
-504,
-498,
+["c:11833"] = {
+[1456] = {
+706,
+316,
+703,
+297,
 },
 },
 ["c:15189"] = {
@@ -20263,10 +21498,10 @@
 386,
 },
 },
-["c:11182"] = {
-[1452] = {
-616,
-379,
+["c:3419"] = {
+[1456] = {
+229,
+209,
 },
 },
 ["c:270780"] = {
@@ -20295,30 +21530,28 @@
 423,
 },
 },
-["c:1560"] = {
+["o:1617"] = {
+[1411] = {
+512,
+115,
+},
+},
+["c:266484"] = {
+[1458] = {
+579,
+893,
+},
+},
+["c:1497"] = {
 [1420] = {
-616,
-526,
+682,
+419,
 },
 },
-["c:4582"] = {
-[1458] = {
-840,
-723,
-},
-},
-["c:4465"] = {
-[1425] = {
-661,
-635,
-667,
-663,
-},
-},
-["c:4561"] = {
-[1458] = {
-641,
-379,
+["c:259158"] = {
+[2548] = {
+473,
+513,
 },
 },
 },
@@ -20349,6 +21582,10 @@
 },
 [4128] = {
 "Silver Spade",
+2,
+},
+[15449] = {
+"Ghastly Trousers",
 2,
 },
 [2078] = {
@@ -20551,6 +21788,10 @@
 "Sprightring Helm",
 2,
 },
+[3253] = {
+"Grizzled Bear Heart",
+1,
+},
 [277255] = {
 "Misplaced Shooter",
 2,
@@ -20635,6 +21876,10 @@
 "Bleach",
 1,
 },
+[10311] = {
+"Pattern: Orange Martial Shirt",
+1,
+},
 [270106] = {
 "Vicious Throwing Stars",
 2,
@@ -20646,6 +21891,10 @@
 [6726] = {
 "Razzeric's Customized Seatbelt",
 2,
+},
+[11406] = {
+"Rotting Bear Carcass",
+0,
 },
 [3371] = {
 "Empty Vial",
@@ -20959,6 +22208,14 @@
 "Collection Plate",
 2,
 },
+[15443] = {
+"Kris of Orgrimmar",
+3,
+},
+[15451] = {
+"Gargoyle Leggings",
+2,
+},
 [274998] = {
 "Shadowlight Athame",
 3,
@@ -21171,6 +22428,10 @@
 "Giant Egg",
 1,
 },
+[15308] = {
+"Feral Cord of the Falcon",
+2,
+},
 [3833] = {
 "Adept's Cloak",
 1,
@@ -21202,6 +22463,14 @@
 [711] = {
 "Tattered Cloth Gloves",
 1,
+},
+[15444] = {
+"Staff of Orgrimmar",
+3,
+},
+[15452] = {
+"Featherbead Bracers",
+2,
 },
 [250173] = {
 "Recipe: Savory Stag Sliders",
@@ -21237,6 +22506,10 @@
 },
 [2880] = {
 "Weak Flux",
+1,
+},
+[5772] = {
+"Pattern: Red Woolen Bag",
 1,
 },
 [3913] = {
@@ -21307,6 +22580,10 @@
 "White Bone Spear",
 2,
 },
+[5940] = {
+"Bone Buckler",
+1,
+},
 [16583] = {
 "Demonic Figurine",
 1,
@@ -21354,6 +22631,10 @@
 [6060] = {
 "Flax Bracers",
 1,
+},
+[273007] = {
+"Chasm Walkers",
+3,
 },
 [11105] = {
 "Curled Map Parchment",
@@ -21410,6 +22691,10 @@
 [194] = {
 "Tattered Cloth Pants",
 1,
+},
+[15445] = {
+"Hammer of Orgrimmar",
+3,
 },
 [5173] = {
 "Deathweed",
@@ -21495,6 +22780,14 @@
 "Recipe: Longjaw Mud Snapper",
 1,
 },
+[3170] = {
+"Large Bear Tooth",
+0,
+},
+[3174] = {
+"Spider Ichor",
+1,
+},
 [4306] = {
 "Silk Cloth",
 1,
@@ -21531,12 +22824,28 @@
 "Jambiya",
 1,
 },
+[6272] = {
+"Pattern: Blue Linen Robe",
+1,
+},
 [5441] = {
 "Small Shot Pouch",
 1,
 },
+[5787] = {
+"Pattern: Murloc Scale Breastplate",
+1,
+},
 [20741] = {
 "Deadwood Ritual Totem",
+1,
+},
+[9650] = {
+"Honorguard Chestpiece",
+2,
+},
+[6892] = {
+"Recipe: Smoked Bear Meat",
 1,
 },
 [273289] = {
@@ -21551,8 +22860,20 @@
 "Satyr's Lash",
 3,
 },
+[3454] = {
+"Reconnaissance Boots",
+1,
+},
+[3448] = {
+"Senggin Root",
+1,
+},
 [9931] = {
 "Brigade Girdle of Agility",
+2,
+},
+[8112] = {
+"Hibernal Pants",
 2,
 },
 [7535] = {
@@ -21595,6 +22916,18 @@
 "Deathguard Buckler",
 1,
 },
+[15450] = {
+"Dredgemire Leggings",
+2,
+},
+[15453] = {
+"Savannah Bracers",
+2,
+},
+[5771] = {
+"Pattern: Red Linen Bag",
+1,
+},
 [270225] = {
 "Jewel of the Guard Captain",
 2,
@@ -21607,9 +22940,41 @@
 "Moonberry Juice",
 1,
 },
+[17028] = {
+"Holy Candle",
+1,
+},
+[252811] = {
+"Pattern: Mystic Heavy Armor Kit",
+2,
+},
+[253906] = {
+"Pattern: Filigreed Flame Gown",
+3,
+},
 [11122] = {
 "Carrot on a Stick",
 2,
+},
+[14364] = {
+"Mystic's Slippers",
+2,
+},
+[2030] = {
+"Gnarled Staff",
+1,
+},
+[3033] = {
+"Solid Shot",
+1,
+},
+[17026] = {
+"Wild Thornroot",
+1,
+},
+[2027] = {
+"Scimitar",
+1,
 },
 [22324] = {
 "Winter Kimchi",
@@ -21623,16 +22988,60 @@
 "Red Power Crystal",
 1,
 },
+[276203] = {
+"Primitive Fishing Pole",
+3,
+},
 [280459] = {
 "Crystal Infused Scale",
 1,
+},
+[8092] = {
+"Platemail Helm",
+1,
+},
+[8088] = {
+"Platemail Belt",
+1,
+},
+[15210] = {
+"Raider Shortsword of the Falcon",
+2,
 },
 [15326] = {
 "Gleaming Throwing Axe",
 1,
 },
+[248713] = {
+"Waylaid Crate: Artisan Parts",
+2,
+},
+[286743] = {
+"Riptear's Spare Arm",
+2,
+},
+[783] = {
+"Light Hide",
+1,
+},
+[277247] = {
+"Mug of Muddled Memories",
+2,
+},
+[8959] = {
+"Raw Spinefin Halibut",
+1,
+},
 [209] = {
 "Dirty Leather Pants",
+1,
+},
+[257280] = {
+"Vuldren Hide Bracers",
+1,
+},
+[17031] = {
+"Rune of Teleportation",
 1,
 },
 [4634] = {
@@ -21643,16 +23052,24 @@
 "Reinforced Steel Lockbox",
 2,
 },
+[252812] = {
+"Pattern: Forceful Heavy Armor Kit",
+2,
+},
 [2325] = {
 "Black Dye",
 1,
+},
+[1210] = {
+"Shadowgem",
+2,
 },
 [210] = {
 "Dirty Leather Boots",
 1,
 },
-[277247] = {
-"Mug of Muddled Memories",
+[11869] = {
+"Sha'ni's Ring",
 2,
 },
 [11362] = {
@@ -21663,37 +23080,37 @@
 "Barkwoven Belt",
 2,
 },
-[783] = {
-"Light Hide",
+[16216] = {
+"Formula: Enchant Cloak - Greater Resistance",
+2,
+},
+[714] = {
+"Dirty Leather Gloves",
 1,
 },
-[17026] = {
-"Wild Thornroot",
-1,
-},
-[2672] = {
-"Stringy Wolf Meat",
-1,
+[276199] = {
+"Haughty Fellow's Monocle",
+3,
 },
 [20742] = {
 "Winterfall Ritual Totem",
 1,
 },
-[17030] = {
-"Ankh",
+[3372] = {
+"Leaded Vial",
 1,
 },
 [17705] = {
 "Thrash Blade",
 3,
 },
-[3372] = {
-"Leaded Vial",
-1,
+[10403] = {
+"Blackened Defias Belt",
+3,
 },
-[3446] = {
-"Darkwood Staff",
-2,
+[2672] = {
+"Stringy Wolf Meat",
+1,
 },
 [17753] = {
 "Verdant Keeper's Aim",
@@ -21703,28 +23120,28 @@
 "Potion of Winterspring Shrouding",
 1,
 },
-[3445] = {
-"Ceremonial Knife",
+[8090] = {
+"Platemail Bracers",
 1,
 },
 [3382] = {
 "Minor Troll's Blood Elixir",
 1,
 },
-[2030] = {
-"Gnarled Staff",
+[286428] = {
+"Band of Bossman",
+3,
+},
+[854] = {
+"Quarter Staff",
 1,
 },
-[3033] = {
-"Solid Shot",
+[16217] = {
+"Formula: Enchant Shield - Greater Stamina",
 1,
 },
-[17034] = {
-"Maple Seed",
-1,
-},
-[2027] = {
-"Scimitar",
+[213545] = {
+"Scroll: PEATCHY ATTAX",
 1,
 },
 [4734] = {
@@ -21763,29 +23180,29 @@
 "Tarnished Chain Gloves",
 1,
 },
-[276203] = {
-"Primitive Fishing Pole",
+[273298] = {
+"Lookie's Spyglass",
 3,
 },
-[854] = {
-"Quarter Staff",
+[19064] = {
+"Shackle Key",
 1,
 },
-[1708] = {
-"Sweet Nectar",
+[17034] = {
+"Maple Seed",
 1,
 },
-[8092] = {
-"Platemail Helm",
+[5465] = {
+"Small Spider Leg",
 1,
 },
-[8088] = {
-"Platemail Belt",
+[3267] = {
+"Forsaken Shortsword",
 1,
 },
-[286743] = {
-"Riptear's Spare Arm",
-2,
+[3108] = {
+"Heavy Throwing Dagger",
+1,
 },
 [2399] = {
 "Light Chain Belt",
@@ -21799,13 +23216,13 @@
 "Light Chain Gloves",
 1,
 },
-[248713] = {
-"Waylaid Crate: Artisan Parts",
-2,
+[11830] = {
+"Webbed Diemetradon Scale",
+1,
 },
-[11869] = {
-"Sha'ni's Ring",
-2,
+[2417] = {
+"Augmented Chain Vest",
+1,
 },
 [12689] = {
 "Plans: Radiant Breastplate",
@@ -21815,20 +23232,20 @@
 "Slumber Sand",
 1,
 },
-[714] = {
-"Dirty Leather Gloves",
+[281242] = {
+"Winterspring Owl Feather",
 1,
 },
-[193] = {
-"Tattered Cloth Vest",
-1,
+[3446] = {
+"Darkwood Staff",
+2,
 },
-[2417] = {
-"Augmented Chain Vest",
-1,
+[3440] = {
+"Bonecracker",
+2,
 },
-[3442] = {
-"Apprentice Sash",
+[2419] = {
+"Augmented Chain Belt",
 1,
 },
 [3444] = {
@@ -21855,9 +23272,9 @@
 "Russet Pants",
 1,
 },
-[8959] = {
-"Raw Spinefin Halibut",
-1,
+[14905] = {
+"Brutish Gauntlets of the Tiger",
+2,
 },
 [2435] = {
 "Embroidered Armor",
@@ -21867,9 +23284,9 @@
 "Embroidered Pants",
 1,
 },
-[257280] = {
-"Vuldren Hide Bracers",
-1,
+[4633] = {
+"Heavy Bronze Lockbox",
+2,
 },
 [20503] = {
 "Enamored Water Spirit",
@@ -21879,37 +23296,37 @@
 "Strong Flux",
 1,
 },
-[8925] = {
-"Crystal Vial",
-1,
-},
-[10403] = {
-"Blackened Defias Belt",
-3,
-},
-[3440] = {
-"Bonecracker",
-2,
-},
-[2451] = {
-"Crested Heater Shield",
-1,
-},
-[3108] = {
-"Heavy Throwing Dagger",
-1,
-},
-[11850] = {
-"Short Duskbat Cape",
+[14341] = {
+"Rune Thread",
 1,
 },
 [11858] = {
 "Battlehard Cape",
 2,
 },
-[286744] = {
-"Thrice-Stitched Flesh",
+[11847] = {
+"Battered Cloak",
+1,
+},
+[2451] = {
+"Crested Heater Shield",
+1,
+},
+[278018] = {
+"Renegotiated Ring",
 2,
+},
+[11850] = {
+"Short Duskbat Cape",
+1,
+},
+[253665] = {
+"Pattern: Linen Reagent Bag",
+2,
+},
+[2402] = {
+"Light Chain Bracers",
+1,
 },
 [5941] = {
 "Brass Scale Pants",
@@ -21943,29 +23360,29 @@
 "Reinforced Leather Gloves",
 1,
 },
-[3267] = {
-"Forsaken Shortsword",
-1,
+[5133] = {
+"Seeping Gizzard",
+0,
 },
 [2479] = {
 "Broad Axe",
 1,
 },
-[276199] = {
-"Haughty Fellow's Monocle",
-3,
-},
-[11919] = {
-"Cragplate Greaves",
-2,
-},
-[3437] = {
-"Clasped Belt",
+[2947] = {
+"Small Throwing Knife",
 1,
 },
-[273298] = {
-"Lookie's Spyglass",
+[8925] = {
+"Crystal Vial",
+1,
+},
+[274759] = {
+"Everlook Pathcarver",
 3,
+},
+[15740] = {
+"Pattern: Frostsaber Boots",
+1,
 },
 [2489] = {
 "Two-handed Sword",
@@ -21987,21 +23404,21 @@
 "Recipe: Monster Omelet",
 1,
 },
-[286428] = {
-"Band of Bossman",
+[5191] = {
+"Cruel Barb",
 3,
 },
-[8094] = {
-"Platemail Armor",
+[2519] = {
+"Heavy Shot",
 1,
 },
-[274756] = {
-"Impractical Headwarmer",
+[2531] = {
+"Great Axe",
+1,
+},
+[253668] = {
+"Pattern: Woolen Reagent Bag",
 2,
-},
-[213545] = {
-"Scroll: PEATCHY ATTAX",
-1,
 },
 [2507] = {
 "Laminated Recurve Bow",
@@ -22023,8 +23440,8 @@
 "Sharp Arrow",
 1,
 },
-[4633] = {
-"Heavy Bronze Lockbox",
+[11918] = {
+"Grotslab Gloves",
 2,
 },
 [17035] = {
@@ -22051,9 +23468,9 @@
 "Zweihander",
 1,
 },
-[2531] = {
-"Great Axe",
-1,
+[270003] = {
+"Garrison Cuffs",
+2,
 },
 [2533] = {
 "War Maul",
@@ -22063,73 +23480,73 @@
 "War Staff",
 1,
 },
-[11913] = {
-"Clayridge Helm",
-2,
-},
-[11847] = {
-"Battered Cloak",
+[2024] = {
+"Espadon",
 1,
 },
-[2402] = {
-"Light Chain Bracers",
+[8089] = {
+"Platemail Boots",
+1,
+},
+[211786] = {
+"Scroll: CHAP BALK WELLES",
 1,
 },
 [8151] = {
 "Flask of Mojo",
 1,
 },
-[3268] = {
-"Forsaken Dagger",
-1,
+[11913] = {
+"Clayridge Helm",
+2,
 },
-[5133] = {
-"Seeping Gizzard",
-0,
+[2424] = {
+"Brigandine Belt",
+1,
 },
 [12226] = {
 "Recipe: Crispy Bat Wing",
 1,
 },
-[278018] = {
-"Renegotiated Ring",
-2,
-},
-[2024] = {
-"Espadon",
+[2506] = {
+"Hornwood Recurve Bow",
 1,
 },
-[14905] = {
-"Brutish Gauntlets of the Tiger",
-2,
+[257281] = {
+"Fur-Lined Shoes",
+1,
+},
+[4342] = {
+"Purple Dye",
+1,
 },
 [15327] = {
 "Wicked Throwing Dagger",
 1,
 },
+[274752] = {
+"Sandstorm Cover",
+2,
+},
 [3588] = {
 "Embroidered Bracers",
 1,
 },
-[2320] = {
-"Coarse Thread",
-1,
-},
-[5191] = {
-"Cruel Barb",
-3,
+[11863] = {
+"White Bone Shredder",
+2,
 },
 [6149] = {
 "Greater Mana Potion",
 1,
 },
-[11918] = {
-"Grotslab Gloves",
-2,
-},
-[11409] = {
-"Bear Flank",
+[4093] = {
+"Large Basilisk Tail",
 0,
+},
+[10316] = {
+"Pattern: Colorful Kilt",
+2,
 },
 [281261] = {
 "Crystal-flecked Cord",
@@ -22159,20 +23576,20 @@
 "Recipe: Magic Resistance Potion",
 2,
 },
-[20770] = {
-"Bubbling Green Ichor",
-0,
-},
-[211786] = {
-"Scroll: CHAP BALK WELLES",
+[8093] = {
+"Platemail Leggings",
 1,
+},
+[11123] = {
+"Rainstrider Leggings",
+3,
 },
 [2589] = {
 "Linen Cloth",
 1,
 },
-[2947] = {
-"Small Throwing Knife",
+[3162] = {
+"Notched Rib",
 1,
 },
 [18650] = {
@@ -22183,17 +23600,17 @@
 "Jug of Badlands Bourbon",
 1,
 },
-[2424] = {
-"Brigandine Belt",
+[2426] = {
+"Brigandine Boots",
 1,
 },
 [6217] = {
 "Copper Rod",
 1,
 },
-[14047] = {
-"Runecloth",
-1,
+[274757] = {
+"Substandard Belt Chain",
+2,
 },
 [11419] = {
 "Mysterious Unhatched Egg",
@@ -22207,62 +23624,6 @@
 "Grovekeeper's Drape",
 3,
 },
-[257281] = {
-"Fur-Lined Shoes",
-1,
-},
-[4342] = {
-"Purple Dye",
-1,
-},
-[11863] = {
-"White Bone Shredder",
-2,
-},
-[4093] = {
-"Large Basilisk Tail",
-0,
-},
-[8093] = {
-"Platemail Leggings",
-1,
-},
-[11123] = {
-"Rainstrider Leggings",
-3,
-},
-[6261] = {
-"Orange Dye",
-1,
-},
-[3162] = {
-"Notched Rib",
-1,
-},
-[2426] = {
-"Brigandine Boots",
-1,
-},
-[2524] = {
-"Truncheon",
-1,
-},
-[2532] = {
-"Morning Star",
-1,
-},
-[279480] = {
-"Bigger Rock on Bigger Stick",
-3,
-},
-[4337] = {
-"Thick Spider's Silk",
-1,
-},
-[6289] = {
-"Raw Longjaw Mud Snapper",
-1,
-},
 [3025] = {
 "BKP 42 \"Ultra\"",
 1,
@@ -22270,6 +23631,62 @@
 [10750] = {
 "Lifeforce Dirk",
 3,
+},
+[195] = {
+"Tattered Cloth Boots",
+1,
+},
+[6303] = {
+"Raw Slitherskin Mackerel",
+1,
+},
+[14544] = {
+"Lieutenant's Insignia",
+1,
+},
+[4542] = {
+"Moist Cornbread",
+1,
+},
+[6261] = {
+"Orange Dye",
+1,
+},
+[2522] = {
+"Crescent Axe",
+1,
+},
+[7073] = {
+"Broken Fang",
+0,
+},
+[19159] = {
+"Woven Ivy Necklace",
+3,
+},
+[853] = {
+"Hatchet",
+1,
+},
+[278019] = {
+"Apology Ring",
+2,
+},
+[10687] = {
+"Empty Vial Labeled #1",
+1,
+},
+[6289] = {
+"Raw Longjaw Mud Snapper",
+1,
+},
+[17036] = {
+"Ashwood Seed",
+1,
+},
+[6325] = {
+"Recipe: Brilliant Smallfish",
+1,
 },
 [15663] = {
 "Impenetrable Belt of Healing",
@@ -22283,8 +23700,8 @@
 "Arcane Powder",
 1,
 },
-[17036] = {
-"Ashwood Seed",
+[1836] = {
+"Dirty Leather Bracers",
 1,
 },
 [2649] = {
@@ -22295,53 +23712,9 @@
 "Highland Bow",
 2,
 },
-[6325] = {
-"Recipe: Brilliant Smallfish",
-1,
-},
-[4542] = {
-"Moist Cornbread",
-1,
-},
-[3187] = {
-"Sacrificial Kris of the Prophet",
-2,
-},
-[4291] = {
-"Silken Thread",
-1,
-},
-[7073] = {
-"Broken Fang",
+[3676] = {
+"Slimy Ichor",
 0,
-},
-[195] = {
-"Tattered Cloth Boots",
-1,
-},
-[9650] = {
-"Honorguard Chestpiece",
-2,
-},
-[252783] = {
-"Pattern: Mystic Medium Armor Kit",
-2,
-},
-[270108] = {
-"Bloodied Longmace",
-2,
-},
-[852] = {
-"Mace",
-1,
-},
-[3594] = {
-"Russet Bracers",
-1,
-},
-[6369] = {
-"Recipe: Rockscale Cod",
-1,
 },
 [11107] = {
 "A Small Pack",
@@ -22351,16 +23724,8 @@
 "Ogre Horn Ring",
 3,
 },
-[246265] = {
-"Salvaged Wooden Tower Shield",
-2,
-},
-[252784] = {
-"Pattern: Forceful Medium Armor Kit",
-2,
-},
-[2123] = {
-"Cracked Leather Boots",
+[4291] = {
+"Silken Thread",
 1,
 },
 [279939] = {
@@ -22371,44 +23736,96 @@
 "Shortsword",
 1,
 },
-[264908] = {
-"Ancient Heirloom",
+[276204] = {
+"Thrash's Trash",
+3,
+},
+[252783] = {
+"Pattern: Mystic Medium Armor Kit",
+2,
+},
+[248703] = {
+"Waylaid Crate: Apprentice Ingots",
+2,
+},
+[282064] = {
+"Tim's Lost Rib",
+2,
+},
+[274647] = {
+"Farraki Kris",
+3,
+},
+[6369] = {
+"Recipe: Rockscale Cod",
 1,
 },
-[11849] = {
-"Rustmetal Bracers",
+[20611] = {
+"Thick Black Claw",
 1,
 },
-[2139] = {
-"Dirk",
+[2516] = {
+"Light Shot",
 1,
 },
 [1630] = {
 "Broken Electro-lantern",
 0,
 },
-[7440] = {
-"Sentinel Trousers of Strength",
+[252784] = {
+"Pattern: Forceful Medium Armor Kit",
 2,
 },
 [4637] = {
 "Steel Lockbox",
 2,
 },
-[2834] = {
-"Embalming Ichor",
+[11184] = {
+"Blue Power Crystal",
 1,
 },
-[11859] = {
-"Jademoon Orb",
+[2321] = {
+"Fine Thread",
+1,
+},
+[264908] = {
+"Ancient Heirloom",
+1,
+},
+[3864] = {
+"Citrine",
 2,
 },
-[8766] = {
-"Morning Glory Dew",
+[3274] = {
+"Flax Boots",
+1,
+},
+[11285] = {
+"Jagged Arrow",
+1,
+},
+[7440] = {
+"Sentinel Trousers of Strength",
+2,
+},
+[1835] = {
+"Dirty Leather Belt",
+1,
+},
+[8924] = {
+"Dust of Deterioration",
 1,
 },
 [280417] = {
 "Damaged Blue Crystal",
+1,
+},
+[3730] = {
+"Big Bear Meat",
+1,
+},
+[2139] = {
+"Dirk",
 1,
 },
 [11851] = {
@@ -22423,20 +23840,20 @@
 "Spire of Hakkar",
 3,
 },
-[11184] = {
-"Blue Power Crystal",
+[17713] = {
+"Blackstone Ring",
+3,
+},
+[11284] = {
+"Accurate Slugs",
 1,
 },
-[1835] = {
-"Dirty Leather Belt",
-1,
-},
-[270111] = {
-"Forest Troll Leggings",
+[7909] = {
+"Aquamarine",
 2,
 },
-[3595] = {
-"Tattered Cloth Belt",
+[10695] = {
+"Box of Empty Vials",
 1,
 },
 [11907] = {
@@ -22447,104 +23864,104 @@
 "Shizzle's Drizzle Blocker",
 2,
 },
-[270107] = {
-"Bloodstained Longbow",
-2,
+[277114] = {
+"Apprentice's Skinning Satchel",
+1,
 },
 [248695] = {
 "Waylaid Crate: Earthly Artisan Herbs",
 1,
 },
-[20611] = {
-"Thick Black Claw",
-1,
-},
-[3265] = {
-"Scavenger Paw",
-1,
-},
-[282064] = {
-"Tim's Lost Rib",
-2,
-},
-[274647] = {
-"Farraki Kris",
-3,
-},
-[17713] = {
-"Blackstone Ring",
-3,
-},
 [11291] = {
 "Star Wood",
 1,
 },
-[10695] = {
-"Box of Empty Vials",
+[1074] = {
+"Hard Spider Leg Tip",
+0,
+},
+[8952] = {
+"Roasted Quail",
 1,
+},
+[270111] = {
+"Forest Troll Leggings",
+2,
 },
 [3770] = {
 "Mutton Chop",
 1,
 },
+[270091] = {
+"Seadog's Battered Cuffs",
+2,
+},
+[281284] = {
+"Howlhide Vest",
+2,
+},
+[281283] = {
+"Patchwing Pants",
+2,
+},
 [4471] = {
 "Flint and Tinder",
 1,
 },
-[2117] = {
-"Thin Cloth Shoes",
+[2132] = {
+"Short Staff",
 1,
 },
 [8950] = {
 "Homemade Cherry Pie",
 1,
 },
-[6529] = {
-"Shiny Bauble",
-1,
+[7552] = {
+"Falcon's Hook",
+2,
 },
 [7556] = {
 "Twilight Orb of the Elder",
+2,
+},
+[117] = {
+"Tough Jerky",
+1,
+},
+[260178] = {
+"Honor Guard's Plate",
+2,
+},
+[281285] = {
+"Finscale Soles",
 2,
 },
 [2130] = {
 "Club",
 1,
 },
-[14481] = {
-"Pattern: Runecloth Gloves",
-1,
-},
-[281285] = {
-"Finscale Soles",
-2,
-},
 [250999] = {
 "Recipe: Potion of Beast Slaying",
-1,
-},
-[4507] = {
-"Pit Fighter's Shield",
-2,
-},
-[274962] = {
-"Crocskin Waders",
-2,
-},
-[277114] = {
-"Apprentice's Skinning Satchel",
 1,
 },
 [17021] = {
 "Wild Berries",
 1,
 },
+[6063] = {
+"Cold Steel Gauntlets",
+1,
+},
+[14145] = {
+"Cursed Felblade",
+3,
+},
 [17037] = {
 "Hornbeam Seed",
 1,
 },
-[8952] = {
-"Roasted Quail",
+[11848] = {
+"Flax Belt",
 1,
 },
 [19115] = {
@@ -22555,37 +23972,37 @@
 "Symbol of Kings",
 1,
 },
-[17184] = {
-"Small Shield",
+[2026] = {
+"Rock Hammer",
 1,
 },
 [11124] = {
 "Helm of Exile",
 3,
 },
-[1074] = {
-"Hard Spider Leg Tip",
-0,
+[2134] = {
+"Hand Axe",
+1,
 },
 [12163] = {
 "Plans: Moonsteel Broadsword",
 1,
 },
-[260178] = {
-"Honor Guard's Plate",
+[11909] = {
+"Excavator's Utility Belt",
 2,
 },
-[270091] = {
-"Seadog's Battered Cuffs",
-2,
-},
-[11284] = {
-"Accurate Slugs",
+[265358] = {
+"Stolen Ore",
 1,
 },
 [9259] = {
 "Troll Tribal Necklace",
 1,
+},
+[4507] = {
+"Pit Fighter's Shield",
+2,
 },
 [12203] = {
 "Red Wolf Meat",
@@ -22595,8 +24012,8 @@
 "Yellow Power Crystal",
 1,
 },
-[11848] = {
-"Flax Belt",
+[6529] = {
+"Shiny Bauble",
 1,
 },
 [274948] = {
@@ -22607,8 +24024,8 @@
 "Theka's Last Breath",
 3,
 },
-[2026] = {
-"Rock Hammer",
+[17184] = {
+"Small Shield",
 1,
 },
 [3834] = {
@@ -22623,17 +24040,17 @@
 "Raw Spotted Yellowtail",
 1,
 },
-[117] = {
-"Tough Jerky",
+[2117] = {
+"Thin Cloth Shoes",
 1,
 },
 [12283] = {
 "Broodling Essence",
 1,
 },
-[2132] = {
-"Short Staff",
-1,
+[246265] = {
+"Salvaged Wooden Tower Shield",
+2,
 },
 [12299] = {
 "Netted Gloves",
@@ -22643,61 +24060,61 @@
 "Uncracked Scarab Shell",
 1,
 },
-[11909] = {
-"Excavator's Utility Belt",
+[274962] = {
+"Crocskin Waders",
 2,
 },
-[7909] = {
-"Aquamarine",
+[11859] = {
+"Jademoon Orb",
 2,
-},
-[2134] = {
-"Hand Axe",
-1,
 },
 [2421] = {
 "Augmented Chain Bracers",
 1,
 },
-[6063] = {
-"Cold Steel Gauntlets",
+[8766] = {
+"Morning Glory Dew",
 1,
 },
-[265358] = {
-"Stolen Ore",
+[14481] = {
+"Pattern: Runecloth Gloves",
 1,
 },
-[11285] = {
-"Jagged Arrow",
-1,
+[15424] = {
+"Axe of Orgrimmar",
+3,
 },
-[3864] = {
-"Citrine",
+[270107] = {
+"Bloodstained Longbow",
 2,
 },
-[19064] = {
-"Shackle Key",
+[10325] = {
+"Pattern: White Wedding Dress",
 1,
 },
 [3365] = {
 "Frayed Bracers",
 0,
 },
-[7552] = {
-"Falcon's Hook",
-2,
-},
 [274942] = {
 "Bristlepelt Vest",
 2,
 },
-[281283] = {
-"Patchwing Pants",
+[270083] = {
+"Blooded Pants",
 2,
 },
-[281284] = {
-"Howlhide Vest",
-2,
+[3595] = {
+"Tattered Cloth Belt",
+1,
+},
+[3265] = {
+"Scavenger Paw",
+1,
+},
+[11849] = {
+"Rustmetal Bracers",
+1,
 },
 [2855] = {
 "Putrid Claw",
@@ -22715,13 +24132,13 @@
 "Farmer Dalson's Shotgun",
 2,
 },
-[276204] = {
-"Thrash's Trash",
-3,
+[2834] = {
+"Embalming Ichor",
+1,
 },
-[270083] = {
-"Blooded Pants",
-2,
+[2123] = {
+"Cracked Leather Boots",
+1,
 },
 [3890] = {
 "Studded Hat",
@@ -22735,57 +24152,57 @@
 "Brigandine Helm",
 1,
 },
-[3274] = {
-"Flax Boots",
-1,
+[279480] = {
+"Bigger Rock on Bigger Stick",
+3,
 },
 [2875] = {
 "Scarlet Insignia Ring",
 1,
 },
-[3730] = {
-"Big Bear Meat",
+[6054] = {
+"Recipe: Shadow Protection Potion",
 1,
-},
-[8924] = {
-"Dust of Deterioration",
-1,
-},
-[2321] = {
-"Fine Thread",
-1,
-},
-[10687] = {
-"Empty Vial Labeled #1",
-1,
-},
-[15616] = {
-"Bonelink Legplates of the Bandit",
-2,
 },
 [2469] = {
 "Studded Gloves",
 1,
 },
-[8112] = {
-"Hibernal Pants",
+[2881] = {
+"Plans: Runed Copper Breastplate",
 2,
 },
-[853] = {
-"Hatchet",
-1,
+[3187] = {
+"Sacrificial Kris of the Prophet",
+2,
 },
-[2522] = {
-"Crescent Axe",
-1,
-},
-[2516] = {
-"Light Shot",
-1,
+[15616] = {
+"Bonelink Legplates of the Bandit",
+2,
 },
 [21317] = {
 "Helm of the Pathfinder",
 2,
+},
+[3594] = {
+"Russet Bracers",
+1,
+},
+[852] = {
+"Mace",
+1,
+},
+[270108] = {
+"Bloodied Longmace",
+2,
+},
+[5786] = {
+"Pattern: Murloc Scale Belt",
+1,
+},
+[2532] = {
+"Morning Star",
+1,
 },
 [9534] = {
 "Engineer's Guild Headpiece",
@@ -22807,61 +24224,33 @@
 "Greenleaf Handwraps",
 2,
 },
-[6054] = {
-"Recipe: Shadow Protection Potion",
+[2524] = {
+"Truncheon",
 1,
 },
-[278019] = {
-"Apology Ring",
-2,
-},
-[19159] = {
-"Woven Ivy Necklace",
-3,
-},
-[262890] = {
-"Sealed Artisan's Writ",
-3,
-},
-[3676] = {
-"Slimy Ichor",
-0,
-},
-[1836] = {
-"Dirty Leather Bracers",
+[4337] = {
+"Thick Spider's Silk",
 1,
-},
-[15760] = {
-"Pattern: Ironfeather Breastplate",
-3,
 },
 [5140] = {
 "Flash Powder",
 1,
 },
-[6303] = {
-"Raw Slitherskin Mackerel",
-1,
+[262890] = {
+"Sealed Artisan's Writ",
+3,
 },
 [1198] = {
 "Claymore",
 1,
 },
-[274752] = {
-"Sandstorm Cover",
+[248711] = {
+"Waylaid Crate: Artisan Fabrics",
 2,
 },
-[274757] = {
-"Substandard Belt Chain",
-2,
-},
-[281242] = {
-"Winterspring Owl Feather",
-1,
-},
-[2506] = {
-"Hornwood Recurve Bow",
-1,
+[15760] = {
+"Pattern: Ironfeather Breastplate",
+3,
 },
 [10286] = {
 "Heart of the Wild",
@@ -22875,21 +24264,49 @@
 "Shapeshifter's Helm",
 3,
 },
+[14047] = {
+"Runecloth",
+1,
+},
+[2523] = {
+"Bullova",
+1,
+},
+[3273] = {
+"Rugged Mail Vest",
+1,
+},
+[274753] = {
+"Jhordy's Misplaced Screwdriver",
+3,
+},
+[20770] = {
+"Bubbling Green Ichor",
+0,
+},
+[11409] = {
+"Bear Flank",
+0,
+},
+[2320] = {
+"Coarse Thread",
+1,
+},
 [3966] = {
 "Thick Leather Pants",
 0,
 },
-[2523] = {
-"Bullova",
+[2474] = {
+"Reinforced Leather Bracers",
 1,
 },
 [10749] = {
 "Avenguard Helm",
 3,
 },
-[274753] = {
-"Jhordy's Misplaced Screwdriver",
-3,
+[274756] = {
+"Impractical Headwarmer",
+2,
 },
 [273636] = {
 "Chef's Knife",
@@ -22899,21 +24316,21 @@
 "Hakkari Urn",
 2,
 },
-[248711] = {
-"Waylaid Crate: Artisan Fabrics",
+[11910] = {
+"Bejeweled Legguards",
 2,
 },
-[274759] = {
-"Everlook Pathcarver",
-3,
-},
-[3273] = {
-"Rugged Mail Vest",
+[3268] = {
+"Forsaken Dagger",
 1,
 },
-[2474] = {
-"Reinforced Leather Bracers",
-1,
+[17777] = {
+"Relentless Chain",
+2,
+},
+[270122] = {
+"Yesterday's Pants",
+2,
 },
 [3986] = {
 "Protective Pavise",
@@ -22927,29 +24344,29 @@
 "Roamer's Leggings",
 1,
 },
-[11910] = {
-"Bejeweled Legguards",
+[11919] = {
+"Cragplate Greaves",
 2,
 },
 [278242] = {
 "Duskbat Wing Membrane",
 1,
 },
-[17777] = {
-"Relentless Chain",
-2,
-},
-[8089] = {
-"Platemail Boots",
+[8094] = {
+"Platemail Armor",
 1,
 },
-[15740] = {
-"Pattern: Frostsaber Boots",
+[3442] = {
+"Apprentice Sash",
 1,
 },
-[270122] = {
-"Yesterday's Pants",
-2,
+[5779] = {
+"Forsaken Bastard Sword",
+1,
+},
+[1708] = {
+"Sweet Nectar",
+1,
 },
 [11908] = {
 "Archaeologist's Quarry Boots",
@@ -22959,16 +24376,16 @@
 "Shizzle's Muzzle",
 2,
 },
-[2519] = {
-"Heavy Shot",
+[3437] = {
+"Clasped Belt",
 1,
 },
 [278244] = {
 "Vile Fin Murloc Skin",
 1,
 },
-[5465] = {
-"Small Spider Leg",
+[193] = {
+"Tattered Cloth Vest",
 1,
 },
 [2991] = {
@@ -22983,28 +24400,28 @@
 "Mark of the Chosen",
 2,
 },
-[8090] = {
-"Platemail Bracers",
+[286744] = {
+"Thrice-Stitched Flesh",
+2,
+},
+[3455] = {
+"Deathstalker Shortsword",
 1,
 },
-[5779] = {
-"Forsaken Bastard Sword",
-1,
-},
-[11830] = {
-"Webbed Diemetradon Scale",
+[3445] = {
+"Ceremonial Knife",
 1,
 },
 [276200] = {
 "Crawler's Clackers",
 2,
 },
-[14341] = {
-"Rune Thread",
-1,
+[818] = {
+"Tigerseye",
+2,
 },
-[3455] = {
-"Deathstalker Shortsword",
+[3269] = {
+"Forsaken Maul",
 1,
 },
 [274922] = {
@@ -23015,25 +24432,25 @@
 "Misplaced Pantaloons",
 2,
 },
-[818] = {
-"Tigerseye",
+[270082] = {
+"Ceremonial Gown",
 2,
 },
-[16216] = {
-"Formula: Enchant Cloak - Greater Resistance",
-2,
-},
-[3269] = {
-"Forsaken Maul",
+[17030] = {
+"Ankh",
 1,
+},
+[4566] = {
+"Sturdy Quarterstaff of the Eagle",
+2,
 },
 [276202] = {
 "Disengagement Ring",
 2,
 },
-[2419] = {
-"Augmented Chain Belt",
-1,
+[14114] = {
+"Aboriginal Footwraps of the Sorcerer",
+2,
 },
 [3023] = {
 "Large Bore Blunderbuss",
@@ -23063,32 +24480,32 @@
 "Laquered Wooden Plate Legplates",
 2,
 },
-[270082] = {
-"Ceremonial Gown",
-2,
-},
-[17031] = {
-"Rune of Teleportation",
+[5565] = {
+"Infernal Stone",
 1,
+},
+[2073] = {
+"Dwarven Hatchet of the Wolf",
+2,
 },
 [274926] = {
 "Matriarch Quiver",
 2,
 },
-[17028] = {
-"Holy Candle",
-1,
+[14151] = {
+"Chanting Blade",
+3,
 },
 [15233] = {
 "Savage Axe of the Bandit",
 2,
 },
-[5565] = {
-"Infernal Stone",
+[765] = {
+"Silverleaf",
 1,
 },
-[16217] = {
-"Formula: Enchant Shield - Greater Stamina",
+[3080] = {
+"Candle of Beckoning",
 1,
 },
 },
