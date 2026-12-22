@@ -3,6 +3,7 @@ package-as: CommandCenter
 move-folders:
   CommandCenter/CommandCenter: CommandCenter
   CommandCenter/CCMessenger: CCMessenger   # Messenger module (own folder since 2026-12-06; Messenger chat)
+  CommandCenter/ItemRightClickMenu: ItemRightClickMenu   # ItemMenu module (own folder since 2026-12-22; ItemMenu chat)
 
 # The Forever database ships as its own CurseForge project (ForeverDB, project 1807282).
 # The CurseForge app installs it with Command Center. Without it, Command Center still works
@@ -13,5 +14,6 @@ required-dependencies:
 ignore:
   - collected
   - sync
+  - tools
   - README.md
   - .github
