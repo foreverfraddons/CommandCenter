@@ -1,3 +1,4 @@
+"""HISTORY: made the first version (rev 4) of the folder. ItemMenu.lua has been edited by hand since - do not re-run over it."""
 """Builds ItemRightClickMenu/ from Command Center's ItemMenu.lua, ItemDB.lua, UI.lua (LF). Every replacement must match exactly."""
 import sys,shutil,pathlib,hashlib
 cc,out=pathlib.Path(sys.argv[1]),pathlib.Path(sys.argv[2]); here=pathlib.Path(__file__).parent

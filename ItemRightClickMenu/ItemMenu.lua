@@ -1,6 +1,7 @@
 -- ItemMenu: right-click an item (with your chosen modifier key) for a menu:
 --   bags: open all, preview, copy link, Wowhead link, where it comes from, link in chat,
---         mark as unwanted (deleted automatically whenever it lands in your bags), delete
+--         mark as unwanted (deleted automatically whenever it lands in your bags), delete,
+--         disenchant (enchanters), pick lock (rogues)
 --   chat: the same minus the bag things
 -- Bag clicks are caught through the game's own modified-click handler, so the item
 -- isn't used when you open the menu (unless you pick "no modifier").
@@ -8,7 +9,7 @@
 local _, own = ...
 local S = own.S
 if not S then return end      -- a Command Center that still has ItemMenu built in: stay off
-if S.ModuleRev then S:ModuleRev("ItemMenu", 4) end
+if S.ModuleRev then S:ModuleRev("ItemMenu", 5) end
 local NAME = S.standalone and "ItemRightClickMenu" or "ItemMenu"
 local UI = S.UI
 
@@ -96,6 +97,17 @@ local function totalCount(id)
   for _, s in ipairs(slotsOf(id)) do n = n + (s.count or 1) end
   return n
 end
+-- does this bag item's tooltip have a line that says exactly this?
+local function tipHas(bag, slot, text)
+  if not text or not (C_TooltipInfo and C_TooltipInfo.GetBagItem) then return false end
+  local ok, tip = pcall(C_TooltipInfo.GetBagItem, bag, slot)
+  for _, line in ipairs(ok and type(tip) == "table" and tip.lines or {}) do
+    if line.leftText == text then return true end
+  end
+  return false
+end
+-- a lockbox that hasn't been picked yet
+local function boxLocked(bag, slot) return tipHas(bag, slot, LOCKED) end
 local function wowheadURL(id) return WOWHEAD .. tostring(id) end
 local function dressable(link)
   if C_Item and C_Item.IsDressableItemByID then
@@ -113,9 +125,10 @@ end
 -- button (the game's own secure "use item" action, set to that bag slot): each click
 -- opens the next one, and the button moves on to the next stack after the loot closes.
 local openBtn, openID
+local castBtn, castJob, endCast            -- the Disenchant / Pick lock button (below)
 local function nextLootSlot(id)
   for _, sl in ipairs(slotsOf(id)) do
-    if sl.loot then
+    if sl.loot and not boxLocked(sl.bag, sl.slot) then
       local i = slotInfo(sl.bag, sl.slot)
       if i and not i.isLocked then return sl end
     end
@@ -123,7 +136,7 @@ local function nextLootSlot(id)
 end
 local function openLeft(id)
   local n = 0
-  for _, sl in ipairs(slotsOf(id)) do if sl.loot then local i = slotInfo(sl.bag, sl.slot); n = n + ((i and i.stackCount) or 1) end end
+  for _, sl in ipairs(slotsOf(id)) do if sl.loot and not boxLocked(sl.bag, sl.slot) then local i = slotInfo(sl.bag, sl.slot); n = n + ((i and i.stackCount) or 1) end end
   return n
 end
 local function refreshOpen()
@@ -165,14 +178,16 @@ local function getOpenBtn()
   openBtn = b
   return b
 end
-local function openAll(id)
+local function openAll(id, x, y)
   if combat() then S:Print("Can't open items in a fight - try again after.") return end
+  if castJob then endCast() end              -- never two click-to-act buttons at the mouse
   openID = id
   local b = getOpenBtn()
   b.opened = 0
   -- put it under the mouse, so the first click is right there
   local scale = b:GetEffectiveScale() or 1
   local cx, cy = GetCursorPosition()
+  if x and y then cx, cy = x, y end          -- (or where the Pick lock button was)
   b:ClearAllPoints(); b:SetPoint("CENTER", UIParent, "BOTTOMLEFT", (cx or 0) / scale, (cy or 0) / scale)
   refreshOpen()
 end
@@ -181,6 +196,139 @@ S:On("LOOT_CLOSED", function() if openID then C_Timer.After(0.4, refreshOpen) en
 S:On("BAG_UPDATE_DELAYED", function() if openID then C_Timer.After(0.2, refreshOpen) end end)
 S:On("PLAYER_REGEN_DISABLED", function() if openBtn then openBtn:Hide() end end)
 S:On("PLAYER_REGEN_ENABLED", function() if openID then C_Timer.After(0.5, refreshOpen) end end)
+
+---------------------------------------------------------------------------
+-- Disenchant (enchanters) / Pick lock (rogues)
+---------------------------------------------------------------------------
+-- Casting a spell is protected too, so this works like "Open all": the menu line puts a
+-- small secure button at the mouse and your click on it casts the spell on that one item.
+-- For Disenchant that second click is also the "are you sure".
+local DISENCHANT, PICK_LOCK = 13262, 1804
+local ENCHANTING = 333                       -- the profession's skill line
+local function knows(spell)
+  if C_SpellBook and C_SpellBook.IsSpellKnown then
+    local ok, v = pcall(C_SpellBook.IsSpellKnown, spell); if ok and v then return true end
+  end
+  if IsPlayerSpell then
+    local ok, v = pcall(IsPlayerSpell, spell); if ok and v then return true end
+  end
+  -- Forever keeps Disenchant with the profession, not in the spellbook
+  if spell == DISENCHANT and GetProfessions and GetProfessionInfo then
+    local p1, p2 = GetProfessions()
+    for _, p in pairs({ p1, p2 }) do
+      if select(7, GetProfessionInfo(p)) == ENCHANTING then return true end
+    end
+  end
+  return false
+end
+local function inMyBags(bag)
+  for _, b in ipairs(bagList()) do if b == bag then return true end end
+  return false
+end
+-- which of the two works on this bag item for you: a spell id, or nil
+local function spellFor(bag, slot)
+  local i = inMyBags(bag) and slotInfo(bag, slot)
+  if not i or not i.itemID then return nil end
+  if boxLocked(bag, slot) then return knows(PICK_LOCK) and PICK_LOCK or nil end
+  local f = (C_Item and C_Item.GetItemInfoInstant) or GetItemInfoInstant
+  if not f then return nil end
+  local _, _, _, equipLoc, _, class = f(i.itemID)
+  local q = i.quality or select(3, itemInfo(i.itemID)) or 0
+  if (class == 2 or class == 4) and q >= 2 and q <= 4           -- weapons and armor, green to purple
+    and equipLoc ~= "INVTYPE_BODY" and equipLoc ~= "INVTYPE_TABARD"
+    and knows(DISENCHANT) and not tipHas(bag, slot, ITEM_DISENCHANT_NOT_DISENCHANTABLE) then
+    return DISENCHANT
+  end
+end
+-- one certain item, not just "whatever is in that slot": bags get sorted, and a
+-- disenchanted item is gone
+local function itemKey(bag, slot)
+  local i = slotInfo(bag, slot)
+  if not i or not i.itemID then return nil end
+  if C_Item and C_Item.GetItemGUID and ItemLocation and ItemLocation.CreateFromBagAndSlot then
+    local ok, guid = pcall(function() return C_Item.GetItemGUID(ItemLocation:CreateFromBagAndSlot(bag, slot)) end)
+    if ok and guid then return guid end
+  end
+  return i.hyperlink or i.itemID
+end
+local castWatch = CreateFrame("Frame")
+-- arm = true: the button casts on the picked item; false: a click does nothing at all
+local function setArmed(arm)
+  castBtn:SetAttribute("type", arm and "spell" or nil)
+  castBtn:SetAttribute("spell", arm and castJob.spell or nil)
+  castBtn:SetAttribute("target-bag", arm and castJob.bag or nil)
+  castBtn:SetAttribute("target-slot", arm and castJob.slot or nil)
+end
+function endCast()
+  castJob = nil
+  castWatch:UnregisterEvent("UNIT_SPELLCAST_SUCCEEDED")
+  if castBtn and not combat() then setArmed(false); castBtn:Hide() end
+end
+local function refreshCast()
+  local j = castJob
+  if not j or combat() then return end
+  if itemKey(j.bag, j.slot) ~= j.key then endCast() return end      -- disenchanted, or moved
+  if j.spell == PICK_LOCK and not boxLocked(j.bag, j.slot) then      -- picked: offer to open it
+    endCast()
+    if nextLootSlot(j.id) then openAll(j.id, j.x, j.y) end
+  end
+end
+castWatch:SetScript("OnEvent", function(_, _, _, _, spell)
+  if castJob and spell == castJob.spell then C_Timer.After(0.5, refreshCast) end
+end)
+local function getCastBtn()
+  if castBtn then return castBtn end
+  local b = CreateFrame("Button", "CC_ItemSpellButton", UIParent, "SecureActionButtonTemplate" .. (BackdropTemplateMixin and ", BackdropTemplate" or ""))
+  b:SetSize(280, 34); b:SetFrameStrata("HIGH"); b:SetClampedToScreen(true)
+  b:RegisterForClicks("LeftButtonUp", "LeftButtonDown")
+  b:SetAttribute("useOnKeyDown", false)      -- cast when the button is let go, never on the press
+  UI:Skin(b, function(self, th) UI.Flat(self, th.bg, 0.95, { 0.65, 0.45, 1 }, 1, 1) end)
+  b.icon = b:CreateTexture(nil, "ARTWORK"); b.icon:SetSize(26, 26); b.icon:SetPoint("LEFT", 4, 0); b.icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
+  b.text = UI:Text(b, "", "normal"); b.text:SetPoint("LEFT", b.icon, "RIGHT", 8, 0); b.text:SetPoint("RIGHT", -24, 0); b.text:SetWordWrap(false)
+  local x = CreateFrame("Button", nil, b); x:SetSize(18, 18); x:SetPoint("RIGHT", -3, 0)
+  x.t = UI:Text(x, "|cffaaaaaax|r", "normal"); x.t:SetPoint("CENTER")
+  x:SetScript("OnClick", endCast)
+  -- last look before the game casts: is it still the item you picked?
+  b:SetScript("PreClick", function()
+    if combat() then return end
+    local same = castJob and itemKey(castJob.bag, castJob.slot) == castJob.key
+    -- (a double-click on the menu line must not cast: the button starts listening a moment later)
+    setArmed(same and GetTime() - castJob.at >= 0.4)
+    if not same and castJob then
+      endCast()
+      S:Print("That item moved, so nothing was cast. Open its menu again.")
+    end
+  end)
+  b:SetScript("OnEnter", function(self)
+    if not castJob then return end
+    GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
+    if GameTooltip.SetBagItem then GameTooltip:SetBagItem(castJob.bag, castJob.slot) end
+    GameTooltip:AddLine(castJob.spell == DISENCHANT and "Click to disenchant it. This destroys the item." or "Click to pick the lock.", 0.75, 0.6, 1, true)
+    GameTooltip:Show()
+  end)
+  b:SetScript("OnLeave", function() GameTooltip:Hide() end)
+  castBtn = b
+  return b
+end
+local function startCast(spell, id, link, bag, slot, key)
+  if combat() then S:Print("Can't do that in a fight - try again after.") return end
+  if not key or itemKey(bag, slot) ~= key then S:Print("That item moved. Open its menu again.") return end
+  if openBtn then openBtn:Hide() end
+  openID = nil
+  local b = getCastBtn()
+  local cx, cy = GetCursorPosition()
+  castJob = { spell = spell, id = id, bag = bag, slot = slot, key = key, x = cx, y = cy, at = GetTime() }
+  setArmed(true)
+  local _, _, _, _, icon = itemInfo(id)
+  b.icon:SetTexture(icon or 134400)
+  b.text:SetText((spell == DISENCHANT and "|cffb48cffDisenchant:|r " or "|cffb48cffPick lock:|r ") .. (link or ("item " .. id)))
+  local scale = b:GetEffectiveScale() or 1
+  b:ClearAllPoints(); b:SetPoint("CENTER", UIParent, "BOTTOMLEFT", (cx or 0) / scale, (cy or 0) / scale)
+  if castWatch.RegisterUnitEvent then castWatch:RegisterUnitEvent("UNIT_SPELLCAST_SUCCEEDED", "player") end
+  b:Show()
+end
+S:On("BAG_UPDATE_DELAYED", function() if castJob then C_Timer.After(0.2, refreshCast) end end)
+S:On("PLAYER_REGEN_DISABLED", function() if castJob then endCast() end end)
 
 ---------------------------------------------------------------------------
 -- Delete / unwanted
@@ -855,7 +1003,8 @@ function S.ItemMenuChatLink(link)
     if b then b:Insert(link) else insertChatLink(link) end
   end)
 end
-local function showMenu(link, bag, slot)
+-- clickedKey: which item was in that slot at the moment of the click (the menu opens a frame later)
+local function showMenu(link, bag, slot, clickedKey)
   local id = idFromLink(link)
   if not id then return end
   local name, _, q = itemInfo(link)
@@ -865,9 +1014,18 @@ local function showMenu(link, bag, slot)
   local function add(t) items[#items + 1] = t end
   if inBags then
     local i = slotInfo(bag, slot)
-    if i and i.hasLoot then
-      add({ text = n > 1 and ("Open all (" .. n .. ")") or "Open", func = function() openAll(id) end, disabled = combat() })
+    local left = i and i.hasLoot and not boxLocked(bag, slot) and openLeft(id) or 0
+    if left > 0 then
+      add({ text = left > 1 and ("Open all (" .. left .. ")") or "Open", func = function() openAll(id) end, disabled = combat() })
     end
+  end
+  local spell = inBags and spellFor(bag, slot)
+  local key = spell and itemKey(bag, slot)
+  local now = spell and slotInfo(bag, slot)
+  if spell and key and (clickedKey == nil or clickedKey == key) and now.itemID == id
+    and not (spell == DISENCHANT and cfg().mod == "none") then       -- (without a key the same click puts the item on)
+    add({ text = spell == DISENCHANT and "Disenchant" or "Pick lock", disabled = combat(),
+      func = function() startCast(spell, id, link, bag, slot, key) end })
   end
   if dressable(link) then add({ text = "Preview", func = function() if DressUpItemLink then DressUpItemLink(link) end end }) end
   -- a link only stays clickable when the game puts it into the chat box itself
@@ -910,7 +1068,8 @@ local function tryShow(link, bag, slot, isChat)
   if not S:ItemMenuIsOn() or type(link) ~= "string" or not link:find("item:") then return end
   if GetTime() - lastShown < 0.15 then return end     -- one click can reach us twice
   lastShown = GetTime()
-  C_Timer.After(0, function() showMenu(link, bag, slot) end)
+  local key = bag and slot and (itemKey(bag, slot) or false)
+  C_Timer.After(0, function() showMenu(link, bag, slot, key) end)
 end
 -- modified clicks on items anywhere (bags, BiB, chat links...): the game calls this
 if type(HandleModifiedItemClick) == "function" then

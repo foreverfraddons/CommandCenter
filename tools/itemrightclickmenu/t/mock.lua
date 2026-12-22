@@ -19,6 +19,7 @@ function M:SetScript(e,fn) self.scripts[e]=fn end
 function M:GetScript(e) return self.scripts[e] end
 function M:HookScript(e,fn) local o=self.scripts[e]; self.scripts[e]=function(...) if o then o(...) end fn(...) end end
 function M:RegisterEvent(e) self.events[e]=true end
+function M:RegisterUnitEvent(e) self.events[e]=true end
 function M:UnregisterEvent(e) self.events[e]=nil end
 local function sec(f) if COMBAT and f.tmpl and f.tmpl:find("Secure") and not LOCKOK then ERR[#ERR+1]="protected call in combat "..tostring(f.name) end end
 function M:SetPoint() sec(self) end function M:ClearAllPoints() sec(self) end
@@ -44,6 +45,7 @@ function M:GetFont() return "Fonts\\FRIZQT__.TTF",12,"" end
 function M:GetObjectType() return self.kind end function M:GetChildren() return unpack(self.kids) end function M:GetRegions() end
 function M:GetVerticalScroll() return 0 end function M:GetVerticalScrollRange() return 0 end function M:GetMinMaxValues() return 0,1 end function M:GetValue() return 0 end
 function M:HasFocus() return false end function M:IsMouseOver() return false end function M:IsEnabled() return true end function M:GetAlpha() return 1 end
+function M:RegisterForClicks(...) self.clicks=table.concat({...}," ") end
 function M:SetAttribute(k,v) assert(not COMBAT,"secure in combat"); self.attrs[k]=v end
 function M:CreateTexture() return newFrame("Texture",nil,nil) end
 function M:SetTexture(t) self.tex=t; if type(t)=="string" and t:find("AddOns") then TEX=TEX or {}; TEX[t]=true end return true end
@@ -77,7 +79,7 @@ function hooksecurefunc(a,b,c) local t,k,f; if type(a)=="table" then t,k,f=a,b,c
 function HandleModifiedItemClick() end function SetItemRef() end
 ITEMS={ [100]={"Clam",1,"",""}, [200]={"Epic Sword",4,"INVTYPE_WEAPON"} , [300]={"Rag",0,""} }
 function LINK(id) return "|cffffffff|Hitem:"..id.."::::|h["..ITEMS[id][1].."]|h|r" end
-C_Item={GetItemInfo=function(x) local id=tonumber(x) or tonumber(tostring(x):match("item:(%d+)")); local i=ITEMS[id]; if i then return i[1],LINK(id),i[2],10,5,"T","Sub",20,i[3],1234,77 end end}
+C_Item={GetItemInfo=function(x) local id=tonumber(x) or tonumber(tostring(x):match("item:(%d+)")); local i=ITEMS[id]; if i and i[1] then return i[1],LINK(id),i[2],10,5,"T","Sub",20,i[3],1234,77 end end}
 BAGS={[0]={ {itemID=100,stackCount=2,hasLoot=true}, {itemID=200,stackCount=1}, {itemID=300,stackCount=3}, {itemID=300,stackCount=1} }}
 CURSOR=nil
 C_Container={GetContainerNumSlots=function(b) return BAGS[b] and 4 or 0 end,
@@ -98,3 +100,24 @@ HAVEFDB=true
 C_AddOns={GetAddOnMetadata=function() return "1.0.0" end,LoadAddOn=function(n) LOADED=n; if n=="ForeverDB" and HAVEFDB then ForeverDB=FDB end end}
 -- helpers
 function click(id,bag,slot,b) BTN=b or "RightButton"; NOW=NOW+1; HandleModifiedItemClick(LINK(id), bag and {IsBagAndSlot=function() return true end,GetBagAndSlot=function() return bag,slot end}); flush() end
+
+LOCKED="Locked" ITEM_DISENCHANT_NOT_DISENCHANTABLE="Cannot be disenchanted" KNOWN={} PROF=nil
+CLASSOF={[200]={4,"INVTYPE_CHEST"},[500]={2,"INVTYPE_WEAPON"},[501]={4,"INVTYPE_TABARD"},[502]={4,"INVTYPE_CHEST"},[503]={4,"INVTYPE_CHEST"}}
+ITEMS[400]={"Lockbox",1,""} ITEMS[500]={"Green Axe",2,"INVTYPE_WEAPON"} ITEMS[501]={"Tabard",2,"INVTYPE_TABARD"} ITEMS[502]={"No DE",3,"INVTYPE_CHEST"} ITEMS[503]={"White Vest",1,"INVTYPE_CHEST"}
+C_Item.GetItemInfoInstant=function(id) local c=CLASSOF[id] or {15,""}; return id,"","",c[2],77,c[1],0 end
+C_SpellBook={IsSpellKnown=function(s) return KNOWN[s] or false end}
+function GetProfessions() return PROF end function GetProfessionInfo(p) return "Enchanting",1,1,75,1,0,p end
+C_TooltipInfo={GetBagItem=function(b,s) local i=BAGS[b] and BAGS[b][s]; return i and {lines={{leftText="x"},{leftText=i.locked and "Locked" or "y"},{leftText=i.itemID==502 and ITEM_DISENCHANT_NOT_DISENCHANTABLE or "z"}}} end}
+ItemLocation={CreateFromBagAndSlot=function(_,b,s) return {b,s} end}
+C_Item.GetItemGUID=function(l) return "G"..tostring(BAGS[l[1]][l[2]]) end
+-- a real click on a secure button: PreClick, then the game's own cast on target-bag/slot (once, on release)
+function secureClick(b,quick)
+  if not quick then NOW=NOW+1 end
+  local cast
+  for _,down in ipairs({true,false}) do
+    if b.scripts.PreClick then b.scripts.PreClick(b,"LeftButton",down) end
+    if not down and b.clicks:find("LeftButtonUp") and b.attrs.useOnKeyDown==false and b.attrs.type=="spell" then cast={b.attrs.spell,BAGS[b.attrs["target-bag"]][b.attrs["target-slot"]]}; cast.bag,cast.slot=b.attrs["target-bag"],b.attrs["target-slot"] end
+  end
+  return cast
+end
+CLASSOF[600]={2,"INVTYPE_WEAPON"} CLASSOF[601]={2,"INVTYPE_WEAPON"} ITEMS[600]={"Worn Epic",4,"INVTYPE_WEAPON"} ITEMS[601]={"Legendary",5,"INVTYPE_WEAPON"}
