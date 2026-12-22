@@ -3,8 +3,8 @@
 local _, own = ...
 local S = own.S          -- Command Center's S when it is installed, the Messenger's own otherwise
 if not S then return end  -- an older Command Center with the Messenger built in is running it (see Host.lua)
-if S.ModuleRev then S:ModuleRev("Messenger", 8) end
-local UI = S.UI
+if S.ModuleRev then S:ModuleRev("Messenger", 9) end
+local UI = own.UI          -- the Messenger's own UI kit (UI.lua), also inside Command Center
 
 -- One spelling per person. WoW Forever names have two parts ("Saphira Oakhallow") and the
 -- realm part is only a label each client makes up (it has even started coming through
@@ -287,6 +287,11 @@ local function openChat(name, scroll)
 end
 
 -- conversation list -------------------------------------------------------
+-- Select mode: tick several chats and remove them at once (the tick button by the search box,
+-- or Ctrl-click a chat; Shift-click picks everything between two chats)
+local selMode, selected, selAnchor, shownList = false, {}, nil, {}
+local setSelMode
+local function selCount() local n = 0; for _ in pairs(selected) do n = n + 1 end; return n end
 local rows = {}
 local function getRow(i)
   if rows[i] then return rows[i] end
@@ -303,6 +308,10 @@ local function getRow(i)
   r.badge = UI:Badge(r, 16); r.badge:SetPoint("BOTTOMRIGHT", -6, 8)
   r.pin = r:CreateTexture(nil, "OVERLAY"); r.pin:SetSize(12, 12); r.pin:SetPoint("TOPRIGHT", r.av, "TOPRIGHT", 3, 3)
   r.pin:SetTexture("Interface\\TargetingFrame\\UI-RaidTargetingIcon_1"); r.pin:Hide()
+  -- select mode: a tick box over the picture
+  r.box = r:CreateTexture(nil, "OVERLAY", nil, 5); r.box:SetSize(16, 16); r.box:SetPoint("TOPLEFT", r.av, "TOPLEFT", -3, 3); r.box:Hide()
+  r.boxIn = r:CreateTexture(nil, "OVERLAY", nil, 6); r.boxIn:SetPoint("TOPLEFT", r.box, "TOPLEFT", 1, -1); r.boxIn:SetPoint("BOTTOMRIGHT", r.box, "BOTTOMRIGHT", -1, 1); r.boxIn:Hide()
+  r.tick = UI:Icon(r, "check", 16, "OVERLAY"); r.tick:SetDrawLayer("OVERLAY", 7); r.tick:SetPoint("CENTER", r.box, "CENTER", 0, 0); r.tick:Hide()
   -- swipe left to delete: drag the row left past the red strip and let go
   r.swipeBg = r:CreateTexture(nil, "BACKGROUND", nil, -7); r.swipeBg:SetAllPoints(); r.swipeBg:Hide()
   r.del = CreateFrame("Frame", nil, win.listChild)
@@ -330,6 +339,7 @@ local function getRow(i)
   r:HookScript("OnMouseDown", function(self, button)
     if button ~= "LeftButton" then return end
     self.swiped = false
+    if selMode or IsControlKeyDown() or IsShiftKeyDown() then return end   -- picking chats, not swiping
     local x0 = cursorX()
     self:SetScript("OnUpdate", function(f)
       if not IsMouseButtonDown("LeftButton") then endSwipe(f) return end
@@ -351,6 +361,23 @@ local function getRow(i)
   r:HookScript("OnMouseUp", function(self) if self:GetScript("OnUpdate") then endSwipe(self) end end)
   r:SetScript("OnClick", function(self, button)
     if self.swiped then self.swiped = false return end   -- that was a swipe, not a click
+    if button ~= "RightButton" and self.who and not self.isNew and (selMode or IsControlKeyDown() or IsShiftKeyDown()) then
+      -- (the anchor is a person, not a row: the list re-sorts when a whisper comes in)
+      local ai
+      if IsShiftKeyDown() and selMode and selAnchor then
+        for k, c in ipairs(shownList) do if c.with == selAnchor then ai = k break end end
+      end
+      if ai then
+        -- everything between the last picked chat and this one
+        local a, b = math.min(ai, self.idx), math.max(ai, self.idx)
+        for k = a, b do local c = shownList[k]; if c and not c.new then selected[c.with] = true end end
+      else
+        selected[self.who] = (not selected[self.who]) or nil
+        selAnchor = self.who
+      end
+      if not selMode then setSelMode(true) else renderList() end
+      return
+    end
     if button == "RightButton" then
       local who = self.who
       UI:Menu(nil, {
@@ -393,7 +420,7 @@ local function getRow(i)
   return r
 end
 
-local RMASK = UI.MEDIA .. "UI\\rmask5"     -- Command Center's Media inside it, our own copy on our own
+local RMASK = UI.MEDIA .. "UI\\rmask5"     -- CCMessenger\Media (the Messenger's own kit, also inside Command Center)
 local RRING = UI.MEDIA .. "UI\\rring5"
 local BUB, GAP = 40, 12
 local function contactBubble(i)
@@ -506,9 +533,16 @@ function renderList()
   end
   -- a brand-new chat (no messages yet) still shows at the top
   if active and not seenActive then table.insert(shown, 1, { with = active, msgs = {}, unread = 0, new = true }) end
+  shownList = shown
+  -- picked chats that aren't in the inbox any more drop out of the pick (ones the search
+  -- box only hides stay picked)
+  local here = {}
+  for _, c in ipairs(convs) do here[c.with] = true end
+  for who in pairs(selected) do if not here[who] then selected[who] = nil end end
+  local th = UI:Theme()
   for i, c in ipairs(shown) do
     local r = getRow(i)
-    r.who = c.with
+    r.who, r.idx, r.isNew = c.with, i, c.new and true or false
     r.baseY = -(i - 1) * ROW_H
     if not r.swipeDx then r:ClearAllPoints(); r:SetPoint("TOPLEFT", 0, r.baseY) end
     setAvatar(r.av, c.with); setDot(r.dot, c.with)
@@ -524,12 +558,30 @@ function renderList()
     end
     r.badge:SetCount(c.unread)
     local pp = S:MsgPerson(c.with); r.pin:SetShown(pp and pp.pinned and true or false)
-    r.sel:SetShown(c.with == active)
+    local picked = selMode and selected[c.with] and true or false
+    r.sel:SetShown(c.with == active or picked)
+    if picked then r.sel:SetColorTexture(th.gold[1], th.gold[2], th.gold[3], 0.18) else r.sel:SetColorTexture(1, 1, 1, 0.10) end
+    local box = selMode and not c.new
+    r.box:SetShown(box); r.boxIn:SetShown(box); r.tick:SetShown(box and picked)
+    if box then
+      r.box:SetColorTexture(th.edge[1], th.edge[2], th.edge[3], 1)
+      r.boxIn:SetColorTexture(th.field[1], th.field[2], th.field[3], 1)
+      r.tick:SetVertexColor(th.gold[1], th.gold[2], th.gold[3], 1)
+    end
     r:Show()
   end
   for i = #shown + 1, #rows do rows[i]:Hide() end
   win.listChild:SetHeight(math.max(10, #shown * ROW_H))
   win.listEmpty:SetShown(#shown == 0)
+  if win.selBar and selMode then
+    local n = selCount()
+    win.selRemove:SetText(n > 0 and ("Remove (" .. n .. ")") or "Remove")
+    win.selRemove:SetEnabled(n > 0); win.selWipe:SetAlpha(n > 0 and 1 or 0.4)
+    local all, any = true, false
+    for _, c in ipairs(shown) do if not c.new then any = true; if not selected[c.with] then all = false break end end end
+    all = all and any
+    win.selAll:SetText(all and "None" or "All")
+  end
   local unread = S:UnreadMail()
   win.title:SetText(unread > 0 and ("Messenger (" .. unread .. ")") or "Messenger")
 end
@@ -737,7 +789,6 @@ local function send()
   topic = nil
   win.input:SetText("")
   renderList(); renderChat(true)
-  win.input:SetFocus()
 end
 
 local function build()
@@ -746,8 +797,11 @@ local function build()
   -- left: conversations ------------------------------------------------------
   local left = UI:Panel(win, LIST_W, WIN_H - 56, { 0.03, 0.03, 0.04, 0.9 })
   left:SetPoint("TOPLEFT", 16 + RAIL, -36)
-  win.search = UI:Edit(left, LIST_W - 16, 22, "Search or type a name")
+  win.search = UI:Edit(left, LIST_W - 16 - 28, 22, "Search or type a name")
   win.search:SetPoint("TOPLEFT", 8, -8)
+  win.selBtn = UI:IconButton(left, "check", 22, nil, function() setSelMode(not selMode) end)
+  win.selBtn:SetPoint("LEFT", win.search, "RIGHT", 6, 0)
+  UI:Tip(win.selBtn, "Select chats", "Tick several chats and remove them at once.\nTip: Ctrl-click a chat to start picking, Shift-click to pick everything in between.")
   win.search:HookScript("OnTextChanged", function(self)
     filter = S.Trim(self:GetText() or "")
     renderList()
@@ -779,9 +833,57 @@ local function build()
   end)
   local line = UI:Line(left); line:SetPoint("TOPLEFT", 8, -34 - STRIP_H - 2); line:SetPoint("TOPRIGHT", -8, -34 - STRIP_H - 2)
   win.strip = strip
-  local sf, child = UI:Scroll(left, LIST_W - 4, WIN_H - 56 - 44 - STRIP_H - 4)
+  local LIST_H = WIN_H - 56 - 44 - STRIP_H - 4
+  local sf, child = UI:Scroll(left, LIST_W - 4, LIST_H)
   sf:SetPoint("TOPLEFT", 4, -38 - STRIP_H - 4)
   win.listChild = child
+  -- select-mode bar along the bottom of the list (the list gets shorter while it shows)
+  local bar = CreateFrame("Frame", nil, left)
+  bar:SetPoint("BOTTOMLEFT", 6, 6); bar:SetPoint("BOTTOMRIGHT", -6, 6); bar:SetHeight(28)
+  bar:SetFrameLevel(left:GetFrameLevel() + 20)
+  bar.bg = bar:CreateTexture(nil, "BACKGROUND"); bar.bg:SetAllPoints()
+  UI:Skin(bar.bg, function(self, th) self:SetColorTexture(th.panel2[1], th.panel2[2], th.panel2[3], 0.97) end)
+  win.selDone = UI:Button(bar, "Done", 50, 22, function() setSelMode(false) end)
+  win.selDone:SetPoint("RIGHT", -3, 0)
+  win.selWipe = UI:IconButton(bar, "sweep", 22, nil, function()
+    local list = {}
+    for who in pairs(selected) do list[#list + 1] = who end
+    if #list == 0 then return end
+    UI:Confirm("Wipe your chat history with " .. (#list == 1 and "this person" or (#list .. " people")) .. "?\n|cff888888Every message is wiped for good (only on this computer).|r", function()
+      for _, who in ipairs(list) do S:ClearConversation(who); if active == who then active = nil end end
+      setSelMode(false)
+    end, "Wipe")
+  end)
+  win.selWipe:SetPoint("RIGHT", win.selDone, "LEFT", -4, 0)
+  UI:Tip(win.selWipe, "Wipe history", "Delete every message with the picked people for good (asks first).")
+  win.selRemove = UI:PrimaryButton(bar, "Remove", 92, 22, function()
+    local list = {}
+    for who in pairs(selected) do list[#list + 1] = who end
+    if #list == 0 then return end
+    UI:Confirm("Remove " .. (#list == 1 and "this chat" or (#list .. " chats")) .. " from your inbox?\n|cff888888Chat history is kept - a chat comes back when you open it again or they message you.|r", function()
+      for _, who in ipairs(list) do S:DeleteConversation(who); if active == who then active = nil end end
+      setSelMode(false)
+    end, "Remove")
+  end)
+  win.selRemove:SetPoint("RIGHT", win.selWipe, "LEFT", -4, 0)
+  if win.selRemove.SetMotionScriptsWhileDisabled then win.selRemove:SetMotionScriptsWhileDisabled(true) end
+  UI:Tip(win.selRemove, "Remove from inbox", "Take the picked chats out of your inbox. Their history is kept.")
+  win.selAll = UI:Button(bar, "All", 44, 22, function()
+    local all = true
+    for _, c in ipairs(shownList) do if not c.new and not selected[c.with] then all = false break end end
+    for _, c in ipairs(shownList) do if not c.new then selected[c.with] = (not all) or nil end end
+    renderList()
+  end)
+  win.selAll:SetPoint("RIGHT", win.selRemove, "LEFT", -4, 0)
+  bar:Hide()
+  win.selBar = bar
+  setSelMode = function(on)
+    selMode = on and true or false
+    if not selMode then wipe(selected); selAnchor = nil end
+    bar:SetShown(selMode)
+    sf:SetHeight(selMode and (LIST_H - 32) or LIST_H)
+    renderList()
+  end
   win.listEmpty = UI:Text(left, "|cff888888No conversations yet.\nType a name in the search box above\nand press Enter to start one.|r", "small", "CENTER")
   win.listEmpty:SetPoint("TOP", 0, -150)
 
@@ -849,8 +951,9 @@ local function build()
   -- a whisper can be 255 bytes at most (the game drops longer ones); links count in full
   win.input:SetPoint("BOTTOMLEFT", 36, 4); win.input:SetMaxLetters(255)
   if win.input.SetMaxBytes then win.input:SetMaxBytes(256) end
-  win.input:SetScript("OnEnterPressed", function() send() end)
-  local sb = UI:PrimaryButton(win.footer, "Send", 76, 24, send)
+  -- Enter sends and leaves the box, so your keys go back to the game (click it to type again)
+  win.input:SetScript("OnEnterPressed", function(self) send(); self:ClearFocus() end)
+  local sb = UI:PrimaryButton(win.footer, "Send", 76, 24, function() send(); if active then win.input:SetFocus() end end)
   sb:SetPoint("BOTTOMRIGHT", -6, 4)
   win.sendBtn = sb
 
@@ -869,6 +972,7 @@ local function build()
   win.chatEmpty = UI:Text(right, "|cffffd100Messenger|r\n\n|cffaaaaaaYour whispers show up here as chats.\nPick one on the left, or type a name in the search box to whisper someone.\nWhispers are only kept on this computer.|r", "normal", "CENTER")
   win.chatEmpty:SetPoint("CENTER")
   win:HookScript("OnShow", function() renderList(); renderChat(true) end)
+  win:HookScript("OnHide", function() if selMode then setSelMode(false) end end)
   -- remembers where you put it and how big (streamer mode: tuck it behind your webcam)
   local g = S.db.global
   if type(g.msgrPos) == "table" and g.msgrPos.x then win:ClearAllPoints(); win:SetPoint("CENTER", UIParent, "BOTTOMLEFT", g.msgrPos.x, g.msgrPos.y) end

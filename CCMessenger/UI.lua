@@ -7,12 +7,18 @@
 -- same on its own. Media path and frame / font names changed. Copy it again from
 -- CommandCenter\UI.lua with the same replacements instead of editing by hand:
 -- first lines, MEDIA, "CCMsgr_Font" -> "CCMsgr_Font", "CCMsgr_Scroll" -> "CCMsgr_Scroll",
--- "CC_Confirm"/"CC_Prompt"/"CC_Copy" -> "CCMsgr_..." and their titles.)
+-- "CC_Confirm"/"CC_Prompt"/"CC_Copy" -> "CCMsgr_..." and their titles - then put back the
+-- lines marked "(Messenger)": own.UI, the Ellesmere look in UI:Theme / UI:SetFont / flat() /
+-- UI:Window, and the Command Center hooks at the end.)
+-- (Messenger) The Messenger always uses this copy, also inside Command Center (it's a standalone
+-- addon that plugs in): same colours and fonts as Command Center's theme, and its own Ellesmere
+-- look (Ellesmere.lua) on just the Messenger's windows. Command Center's S.UI is left alone.
 local _, own = ...
-if own.withCC or not own.S then return end      -- inside Command Center its own UI is used
 local S = own.S
+if not S then return end      -- an older Command Center with the Messenger built in (Host.lua)
 local UI = {}
-S.UI = UI
+own.UI = UI
+if not own.withCC then S.UI = UI end
 
 local BACKDROP_T = BackdropTemplateMixin and "BackdropTemplate" or nil
 local WHITE = "Interface\\Buttons\\WHITE8x8"
@@ -121,6 +127,8 @@ function UI:BuildCustomTheme()
 end
 UI.THEMES.custom = setmetatable({ key = "custom", name = "Custom colours" }, { __index = function(_, k) return UI:BuildCustomTheme()[k] end })
 function UI:Theme()
+  local EM = own.EM                               -- (Messenger) EllesmereUI's colours
+  if EM and EM.Look() then return EM.Colors() end
   local k = S.db and S.db.global.theme or "horde"
   if k == "custom" then return UI:BuildCustomTheme() end
   return UI.THEMES[k] or UI.THEMES.horde
@@ -184,9 +192,20 @@ end
 function UI:SetFont(obj, kind, size, flags)
   flags = flags or ""
   local g = S.db and S.db.global or {}
-  local body = UI.fonts[g.font or "Friz Quadrata"] or FRIZ
+  local fname = g.font or "Friz Quadrata"
+  local body = UI.fonts[fname]
+  if not body then
+    -- (Messenger) a LibSharedMedia font picked in Command Center's settings (its list fills on demand)
+    local LSM = LibStub and LibStub("LibSharedMedia-3.0", true)
+    local ok, p = false, nil
+    if LSM then ok, p = pcall(LSM.Fetch, LSM, "font", fname, true) end
+    body = (ok and p) or (own.withCC and type(S.UI) == "table" and type(S.UI.fonts) == "table" and S.UI.fonts[fname]) or FRIZ
+  end
+  local EM = own.EM                               -- (Messenger) EllesmereUI's font, titles too
+  local em = EM and EM.Look() and EM.Font()
+  if em then body = em end
   local wants
-  if kind == "head" then wants = { UI.HEAD, UI.BOLD, body }
+  if kind == "head" and not em then wants = { UI.HEAD, UI.BOLD, body }
   elseif kind == "bold" then wants = { body }
   else wants = { body } end
   for _, path in ipairs(wants) do
@@ -258,7 +277,7 @@ function UI:ApplyTheme()
     local c = th[f.color] or th.text
     f.obj:SetTextColor(C(c))
   end
-  S.ACCENT_HEX = UI:AccentHex()
+  if not own.withCC then S.ACCENT_HEX = UI:AccentHex() end   -- (Messenger) Command Center keeps its own
   local r, gg, b = UI:Accent()
   for _, reg in ipairs(accentRegs) do
     local kind, obj, a = reg[1], reg[2], reg[3]
@@ -269,7 +288,7 @@ function UI:ApplyTheme()
     elseif kind == "fn" then obj(r, gg, b) end
   end
   for obj, fn in pairs(skins) do pcall(fn, obj, th) end
-  if S.ApplyMainTheme then S:ApplyMainTheme() end
+  if S.ApplyMainTheme and not own.withCC then S:ApplyMainTheme() end
 end
 function UI:RethemeDialogs() end   -- kept for older callers
 
@@ -334,6 +353,7 @@ UI.RADIUS = 6
 local function rounded(f, es, radius)
   if f.__round then return f.__round end
   local rd = { es = es, r = radius or (es >= 2 and 8 or UI.RADIUS) }
+  rd.r0 = rd.r                                    -- (Messenger) the normal corner, for the Ellesmere switch
   rd.fill = sliceSet(f, MEDIA .. "UI\\rfill", "BACKGROUND", -8)
   rd.edge = sliceSet(f, MEDIA .. "UI\\redge" .. (es >= 2 and 2 or 1), "BACKGROUND", 7, true)
   local function relayout() sliceLayout(rd.fill, rd.r); sliceLayout(rd.edge, rd.r) end
@@ -399,9 +419,14 @@ local function flat(f, bg, bgA, edge, edgeA, edgeSize)
     sliceShown(rd.edge, false)
     rd.edge = sliceSet(f, MEDIA .. "UI\\redge" .. (es >= 2 and 2 or 1), "BACKGROUND", 7, true)
     rd.es, rd.r = es, es >= 2 and 8 or UI.RADIUS
+    rd.r0 = rd.r
     rd.relayout()
   end
   rd = rounded(f, es)
+  -- (Messenger) EllesmereUI's look has square corners
+  local EM = own.EM
+  local want = (EM and EM.Look()) and 2 or (rd.r0 or rd.r)
+  if rd.r ~= want then rd.r = want; rd.relayout() end
   f:SetBackdropColor(bg[1], bg[2], bg[3], bgA or 1)
   f:SetBackdropBorderColor(edge[1], edge[2], edge[3], edgeA or 1)
 end
@@ -1217,7 +1242,7 @@ function UI:Window(name, title, w, h, opts)
   local outer = CreateFrame("Frame", nil, f)
   outer:SetPoint("TOPLEFT", -1, 1); outer:SetPoint("BOTTOMRIGHT", 1, -1)
   outer:SetFrameLevel(math.max(0, f:GetFrameLevel()))
-  rounded(outer, 1, 9)
+  local outerRd = rounded(outer, 1, 9)
   outer:SetBackdropColor(0, 0, 0, 0); outer:SetBackdropBorderColor(0, 0, 0, 1)
   -- header band: rounded top row + gradient body
   local cap = sliceSet(f, MEDIA .. "UI\\rfill", "BACKGROUND", 3)
@@ -1231,6 +1256,14 @@ function UI:Window(name, title, w, h, opts)
   f.headLine = f:CreateTexture(nil, "BORDER")
   f.headLine:SetPoint("TOPLEFT", 2, -2 - band); f.headLine:SetPoint("TOPRIGHT", -2, -2 - band); f.headLine:SetHeight(1)
   UI:Skin(f.header, function(self, th)
+    -- (Messenger) square top corners in EllesmereUI's look
+    local sq = own.EM and own.EM.Look()
+    local r = sq and 2 or 9
+    if outerRd.r ~= r then outerRd.r = r; outerRd.relayout() end
+    cap.TL:SetShown(not sq); cap.TR:SetShown(not sq)
+    cap.T:ClearAllPoints()
+    if sq then cap.T:SetPoint("TOPLEFT", f, "TOPLEFT", 2, -2); cap.T:SetPoint("BOTTOMRIGHT", f, "TOPRIGHT", -2, -8)
+    else cap.T:SetPoint("TOPLEFT", cap.TL, "TOPRIGHT"); cap.T:SetPoint("BOTTOMRIGHT", cap.TR, "BOTTOMLEFT") end
     UI:Gradient(self, "VERTICAL", th.head2[1], th.head2[2], th.head2[3], 1, th.head1[1], th.head1[2], th.head1[3], 1)
     for _, k in ipairs({ "TL", "T", "TR" }) do cap[k]:SetVertexColor(C(th.head1)) end
     f.headLine:SetColorTexture(C(th.edge))
@@ -1474,4 +1507,19 @@ function UI:Badge(parent, size)
   end
   b:Hide()
   return b
+end
+
+---------------------------------------------------------------------------
+-- (Messenger) Inside Command Center: repaint with it when its theme / font changes, and once
+-- now (its saved settings are already loaded - it loads before us)
+---------------------------------------------------------------------------
+if own.withCC then
+  local CCUI = S.UI
+  if type(CCUI) == "table" and CCUI ~= UI and type(CCUI.ApplyTheme) == "function" then
+    hooksecurefunc(CCUI, "ApplyTheme", function() if S.db then pcall(UI.ApplyTheme, UI) end end)
+  end
+  if S.db then pcall(UI.ApplyTheme, UI) end
+  local f = CreateFrame("Frame")
+  f:RegisterEvent("PLAYER_LOGIN")
+  f:SetScript("OnEvent", function() if S.db then pcall(UI.ApplyTheme, UI) end end)
 end

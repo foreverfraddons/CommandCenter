@@ -1,15 +1,16 @@
 ## Interface: 16001, 120007
 ## Title: |cff4fd1c5CC|r |cffe0b04aMessenger|r
-## Notes: Your whispers as chats: bubbles, history, contacts, profiles, nicknames + alts, notes, services, sounds and pop-ups. Runs on its own or inside Command Center.
+## Notes: Your whispers as chats: bubbles, history, contacts, profiles, nicknames + alts, notes, services, sounds and pop-ups. Runs on its own or inside Command Center. EllesmereUI look.
 ## Author: Fatedfr
-## Version: 1.0.0
+## Version: 1.1.0
 ## SavedVariables: CCMessengerDB
-## OptionalDeps: CommandCenter
+## OptionalDeps: CommandCenter, EllesmereUI
 ## IconTexture: Interface\AddOns\CCMessenger\icon.tga
 ## X-CommandCenter-Module: 1
 
 Host.lua
 UI.lua
+Ellesmere.lua
 Mail.lua
 IconNames.lua
 Players.lua

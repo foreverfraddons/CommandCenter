@@ -4,8 +4,8 @@
 local _, own = ...
 local S = own.S          -- Command Center's S when it is installed, the Messenger's own otherwise
 if not S then return end  -- an older Command Center with the Messenger built in is running it (see Host.lua)
-if S.ModuleRev then S:ModuleRev("MessengerPrefs", 4) end
-local UI = S.UI
+if S.ModuleRev then S:ModuleRev("MessengerPrefs", 5) end
+local UI = own.UI          -- the Messenger's own UI kit (UI.lua), also inside Command Center
 
 S.MSG_PRESETS = {
   { name = "Messenger Blue", mine = { 0.00, 0.44, 0.95 }, mineText = { 1, 1, 1 }, theirs = { 0.20, 0.20, 0.23 }, theirsText = { 1, 1, 1 }, bg = { 0.06, 0.06, 0.07 } },
@@ -150,19 +150,24 @@ local function pickColor(c, onChange)
 end
 
 UI.PickColor = pickColor
+-- Command Center's Settings and BOAB use UI.PickColor too (it lived on Command Center's kit when the
+-- Messenger was built in): keep giving it to Command Center's kit if it has none of its own
+if own.withCC and type(S.UI) == "table" and S.UI ~= UI and not S.UI.PickColor then S.UI.PickColor = pickColor end
 
-local function bubble(parent, w, text)
-  local b = UI:Panel(parent, w, 26)
-  b.fs = UI:Text(b, text, "small"); b.fs:SetPoint("LEFT", 9, 0)
+local function bubble(parent, w, text, K)
+  K = K or UI
+  local b = K:Panel(parent, w, 26)
+  b.fs = K:Text(b, text, "small"); b.fs:SetPoint("LEFT", 9, 0)
   return b
 end
 -- Bubble colours on the rounded panel. (It used to put a plain white backdrop on top,
 -- which the new rounded look never recoloured - every bubble came out white.)
-local function look(b, c, tc)
+local function look(b, c, tc, K)
+  K = K or b.__kit or UI
   local edge = { math.min(1, c[1] + 0.15), math.min(1, c[2] + 0.15), math.min(1, c[3] + 0.15) }
   b.__bubble = { c = { c[1], c[2], c[3] }, e = edge }
   -- own skin so a theme change doesn't repaint it in the panel colour
-  UI:Skin(b, function(self) local d = self.__bubble; if d then UI.Flat(self, d.c, 0.95, d.e, 1) end end)
+  K:Skin(b, function(self) local d = self.__bubble; if d then K.Flat(self, d.c, 0.95, d.e, 1) end end)
   if b.fs then b.fs:SetTextColor(tc[1], tc[2], tc[3]) end
 end
 S.MsgBubbleLook = look
@@ -171,7 +176,10 @@ S.MsgBubbleLook = look
 -- The settings block (used in the messenger cog window and the Settings tab)
 -- Returns the frame; height is ~ 360.
 ---------------------------------------------------------------------------
+local prefsWin
 function S:BuildMessengerSettings(parent, width)
+  -- on Command Center's Settings page: its own widgets, so the page matches the window around it
+  local UI = (own.withCC and parent ~= prefsWin and type(S.UI) == "table" and S.UI.Dropdown and S.UI) or UI
   local f = CreateFrame("Frame", nil, parent)
   f:SetSize(width, 380)
   local cfg = S.MsgCfg
@@ -186,6 +194,18 @@ function S:BuildMessengerSettings(parent, width)
   presets[#presets + 1] = "Custom"
   f.preset = UI:Dropdown(f, 170, presets, cfg(S).preset or "Custom", function(v) if v ~= "Custom" then S:ApplyMsgPreset(v) end end)
   f.preset:SetPoint("TOPLEFT", 110, y)
+  -- EllesmereUI installed: the Messenger's windows can take its look (Ellesmere.lua)
+  local EM = own.EM
+  if EM and EM.Present() then
+    f.ellesmere = UI:Check(f, "EllesmereUI look", EM.On(), function(v) EM.Set(v) end)
+    f.ellesmere:SetPoint("TOPLEFT", 300, y - 2)
+    f.emNote = UI:Text(f, "|cffff8866Off in EllesmereUI|r", "small"); f.emNote:SetPoint("TOPLEFT", 326, y - 20)
+    UI:Tip(f.ellesmere, "EllesmereUI look", function()
+      return { "The Messenger's windows in EllesmereUI's colours, font and square corners. Only the Messenger changes. While it's on, it sets the colours (not the theme).",
+        EM.Blocked() and ("|cffff8866" .. EM.BLOCKED_TEXT .. "|r") or nil }
+    end)
+    f.emNote:Hide()
+  end
   y = y - 32
 
   -- swatches
@@ -212,8 +232,9 @@ function S:BuildMessengerSettings(parent, width)
   -- live preview
   local prev = UI:Panel(f, math.min(width, 440), 74)
   prev:SetPoint("TOPLEFT", 0, y)
-  local theirs = bubble(prev, 170, "Raiding tonight?"); theirs:SetPoint("TOPLEFT", 10, -10)
-  local mine = bubble(prev, 190, "Yes! See you at 8 :)"); mine:SetPoint("BOTTOMRIGHT", -10, 10)
+  local theirs = bubble(prev, 170, "Raiding tonight?", UI); theirs:SetPoint("TOPLEFT", 10, -10)
+  local mine = bubble(prev, 190, "Yes! See you at 8 :)", UI); mine:SetPoint("BOTTOMRIGHT", -10, 10)
+  theirs.__kit, mine.__kit = UI, UI
   y = y - 86
 
   hdr("Message alerts")
@@ -252,6 +273,10 @@ function S:BuildMessengerSettings(parent, width)
   function f:Refresh()
     local c = cfg(S)
     self.preset:SetValue(c.preset or "Custom")
+    if self.ellesmere and own.EM then
+      self.ellesmere:SetChecked(own.EM.On())
+      if self.emNote then self.emNote:SetShown(own.EM.Blocked()) end
+    end
     for k, b in pairs(swatches) do b.sw:SetColorTexture(c[k][1], c[k][2], c[k][3], 1) end
     prev:SetBackdropColor(c.bg[1], c.bg[2], c.bg[3], 0.95)
     look(theirs, c.theirs, c.theirsText); look(mine, c.mine, c.mineText)
@@ -271,7 +296,6 @@ function S:BuildMessengerSettings(parent, width)
   return f
 end
 
-local prefsWin
 function S:ShowMessengerSettings()
   if not prefsWin then
     prefsWin = UI:Window("CC_MessengerSettings", "Message settings", 500, 470)

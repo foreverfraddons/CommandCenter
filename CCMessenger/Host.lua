@@ -570,6 +570,7 @@ SlashCmdList.CCMESSENGER = function(input)
     print("  |cffffff00/ccmsg streamer|r - hide what whispers say in pop-ups (for streaming)")
     print("  |cffffff00/ccmsg minimap|r - show / hide the minimap button")
     print("  |cffffff00/ccmsg theme|r horde / classic / fel - window colours")
+    print("  |cffffff00/ccmsg ellesmere|r - EllesmereUI's look on / off (with EllesmereUI installed)")
     return
   end
   if cmd == "settings" or cmd == "options" then if S.ShowMessengerSettings then S:ShowMessengerSettings() end return end
@@ -587,8 +588,17 @@ SlashCmdList.CCMESSENGER = function(input)
     S:Print("Minimap button " .. (m.hide and "hidden" or "shown") .. ".")
     return
   end
+  if cmd == "ellesmere" then
+    local EM = own.EM
+    if not (EM and EM.Present()) then S:Print("EllesmereUI isn't installed.") return end
+    EM.Set(not EM.On())
+    S:Print("EllesmereUI look " .. (EM.On() and "on." or "off."))
+    if EM.Blocked() then S:Print(EM.BLOCKED_TEXT) end
+    return
+  end
   if cmd == "theme" then
     local t = rest:lower()
+    if own.EM and own.EM.Look() then S:Print("The EllesmereUI look is on - it sets the colours. /ccmsg ellesmere turns it off.") end
     if S.UI and S.UI.THEMES and rawget(S.UI.THEMES, t) and t ~= "custom" then
       S.db.global.theme = t
       if S.UI.ApplyTheme then pcall(S.UI.ApplyTheme, S.UI) end

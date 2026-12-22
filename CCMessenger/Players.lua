@@ -7,8 +7,8 @@
 local _, own = ...
 local S = own.S          -- Command Center's S when it is installed, the Messenger's own otherwise
 if not S then return end  -- an older Command Center with the Messenger built in is running it (see Host.lua)
-if S.ModuleRev then S:ModuleRev("MessengerPlayers", 6) end
-local UI = S.UI
+if S.ModuleRev then S:ModuleRev("MessengerPlayers", 7) end
+local UI = own.UI          -- the Messenger's own UI kit (UI.lua), also inside Command Center
 
 local function G() return S.db.global end
 local function clean(v) if issecretvalue and issecretvalue(v) then return nil end return v end
