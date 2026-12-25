@@ -3,7 +3,7 @@
 local _, own = ...
 local S = own.S          -- Command Center's S when it is installed, the Messenger's own otherwise
 if not S then return end  -- an older Command Center with the Messenger built in is running it (see Host.lua)
-if S.ModuleRev then S:ModuleRev("Messenger", 9) end
+if S.ModuleRev then S:ModuleRev("Messenger", 10) end
 local UI = own.UI          -- the Messenger's own UI kit (UI.lua), also inside Command Center
 
 -- One spelling per person. WoW Forever names have two parts ("Saphira Oakhallow") and the
@@ -271,7 +271,13 @@ local function bubbleLook(f, c, tc) S.MsgBubbleLook(f, c, tc) end
 
 local renderList, renderChat
 local pending = false
+local dataPending = false
 local function refreshSoon()
+  -- the new windows (Popups / FullView / Dock) listen for MSGR_DATA
+  if not dataPending then
+    dataPending = true
+    C_Timer.After(0.05, function() dataPending = false; S:Fire("MSGR_DATA") end)
+  end
   if not win or not win:IsShown() or pending then return end
   pending = true
   C_Timer.After(0.05, function() pending = false; if win:IsShown() then renderList(); renderChat(false) end end)
@@ -1112,6 +1118,34 @@ setState = function(key, fields)
   elseif fields.read then e.read = true end
   refreshSoon()
 end
+-- for the new windows: read everything from one person / delete one message for me
+function S.MsgMarkRead(name)
+  if not name then return end
+  local c = S:Conversation(name)
+  local any = false
+  for _, m in ipairs(c and c.msgs or {}) do
+    if m.unread then
+      any = true
+      setState(m._key, { read = true }); m.unread = false
+      if m.whisper then m.read = true; if S.ReadNotif then S:ReadNotif("wh:" .. (m.id or "")) end end
+      if S.ReadNotif then S:ReadNotif("mail:" .. m._key) end
+    end
+  end
+  return any
+end
+function S.MsgDeleteMessage(m)
+  if type(m) ~= "table" then return end
+  -- find the entry itself (its number in the list can move when old whispers drop off)
+  local other = tostring(m._key or ""):match("^w:(.+):%d+$")
+  local list = other and whisperLog()[other]
+  if list then
+    for i, e in ipairs(list) do
+      if e == m then setState("w:" .. other .. ":" .. i, { read = true, del = true }) return end
+    end
+    return
+  end
+  if m._key then setState(m._key, { read = true, del = true }) end
+end
 function S:UnreadWhispers()
   local n = 0
   for _, list in pairs(whisperLog()) do for _, e in ipairs(list) do if e.to == ME() and not e.read then n = n + 1 end end end
@@ -1215,15 +1249,19 @@ S:On("CHAT_MSG_WHISPER", function(_, text, sender, ...)
     if e.censored then text = "(potentially inappropriate - click to show)" end
   end
   if S.MarkHeardFrom then S.MarkHeardFrom(who) end
+  if S.MsgHeard then S.MsgHeard(who) end
   local viewing = win and win:IsShown() and active == (S.MainOf and S.MainOf(who) or who)
-  if viewing then e.read = true; return end
+  if not viewing and S.MsgIsViewing then viewing = S.MsgIsViewing(who) end
+  if viewing then e.read = true; if S.MsgSendSeen then S.MsgSendSeen(who) end; refreshSoon(); return end
+  if S.MsgMuted and S.MsgMuted(who) then refreshSoon(); return end
   local mode = S:MsgNotifyMode(who)
-  if mode == "off" then return end
+  if mode == "off" then refreshSoon(); return end      -- alerts off: no window, no head, no pop-up box (the count still shows)
+  local shown = S.MsgOnWhisper and S.MsgOnWhisper(who, e)
   if S.Notify then
     S:Notify("wh:" .. e.id, { title = (S.DisplayName and S.DisplayName(who) or S.Short(who)) .. " (whisper)", text = (S.StreamerOn and S.StreamerOn("whispers") or (not S.StreamerOn and S.db.global.streamer)) and "" or oneLine(text or "", 60),
       icon = "Interface\\Icons\\INV_Letter_02", action = "whisper", arg = who, sound = false })
   end
-  if mode == "popup" then S:MsgToast(who, oneLine(text or "", 110), nil) end
+  if mode == "popup" and not shown then S:MsgToast(who, oneLine(text or "", 110), nil) end
   S:PlayMsgSound(S:MsgSoundKey(who))
 end)
 S:On("CHAT_MSG_WHISPER_INFORM", function(_, text, target)
@@ -1233,8 +1271,9 @@ S:On("CHAT_MSG_WHISPER_INFORM", function(_, text, target)
   if who then rawName[who] = rawName[who] or target end
   if S.MarkHeardFrom then S.MarkHeardFrom(who) end   -- the game only confirms a whisper to someone online
   -- whispered from game chat (not the Messenger): open the Messenger on them
-  if (S.msgrSending or 0) == 0 and S.db.global.msgOpenOnWhisper ~= false and not (win and win:IsShown() and active == (S.MainOf and S.MainOf(who) or who)) then
-    C_Timer.After(0, function() S:ShowMessenger(who) end)
+  if (S.msgrSending or 0) == 0 and S.db.global.msgOpenOnWhisper ~= false and not (win and win:IsShown() and active == (S.MainOf and S.MainOf(who) or who))
+    and not (S.MsgIsViewing and S.MsgIsViewing(who)) then
+    C_Timer.After(0, function() if S.MsgOpenQuiet then S.MsgOpenQuiet(who) else S:ShowMessenger(who) end end)
   end
 end)
 S.notifyActions = S.notifyActions or {}   -- Command Center's bell (Notify.lua); not there on our own
@@ -1442,6 +1481,17 @@ end
 local lastLink, lastLinkAt
 function S.MsgInsertLink(link, force)
   if type(link) ~= "string" or link == "" then return false end
+  -- the new windows first: the chat box you're typing in (or the last one, when no game chat box is open)
+  if S.MsgLinkTarget then
+    local box = S.MsgLinkTarget(force or not gameChatBox())
+    if box then
+      local now = GetTime and GetTime() or 0
+      if lastLink == link and lastLinkAt == now then return true end
+      lastLink, lastLinkAt = link, now
+      box:SetFocus(); box:Insert(link)
+      return true
+    end
+  end
   if not win or not win:IsShown() or not win.input or not active then return false end
   local now = GetTime and GetTime() or 0
   if lastLink == link and lastLinkAt == now then return true end   -- both hooks fired

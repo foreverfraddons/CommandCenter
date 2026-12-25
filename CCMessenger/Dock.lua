@@ -1,0 +1,214 @@
+-- CC Messenger in the chat box: finds your chat box (EllesmereUI's chat panel, or the game's
+-- own ChatFrame1), puts a Messages tab and a Messenger button above it, and keeps the pop-up
+-- chats and the full view lined up with it as it moves or resizes.
+-- EllesmereUI's chat has no add-on hooks: we only READ where its panel is (its own per-frame
+-- table, EllesmereUI._chatCFD) and follow it with a frame of our own, placed by numbers.
+-- Nothing of ours is anchored to the game's chat frames and nothing calls their dock or tab
+-- functions (EllesmereUI's notes: that breaks whisper tabs in combat).
+-- Also routes every "open the Messenger" (whisper from chat, /r, the bell, pop-ups, slash
+-- commands, Command Center's tile) to the new windows.
+local _, own = ...
+local S = own.S
+if not S then return end
+if S.ModuleRev then S:ModuleRev("MessengerDock", 1) end
+local UI, K, A, P = own.UI, own.K, own.A, own.P
+local D = {}
+own.D = D
+
+local function G() return S.db and S.db.global or {} end
+local function PU() return own.PU end
+local function FV() return own.FV end
+
+---------------------------------------------------------------------------
+-- where the chat box is
+---------------------------------------------------------------------------
+local proxy = CreateFrame("Frame", "CCMsgr_ChatAnchor", UIParent)
+proxy:SetSize(430, 190)
+proxy:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", 32, 40)
+D.proxy = proxy
+local function chatPanel()
+  local cf = _G.ChatFrame1
+  if not cf then return nil end
+  local E = rawget(_G, "EllesmereUI")
+  if E and not rawget(_G, "EUI_CLIENT_BLOCKED") and type(E._chatCFD) == "function" then
+    local ok, d = pcall(E._chatCFD, cf)
+    if ok and type(d) == "table" and d.bg and d.bg.GetRect then return d.bg, "ellesmere", d.sidebar end
+  end
+  return cf, "game"
+end
+D.ChatPanel = chatPanel
+local last = {}
+local function follow()
+  local t, kind = chatPanel()
+  if not t then return end
+  local l, b, w, h = t:GetRect()
+  if not l or not w or w <= 0 then return end
+  local s = (t:GetEffectiveScale() or 1) / (UIParent:GetEffectiveScale() or 1)
+  l, b, w, h = math.floor(l * s + 0.5), math.floor(b * s + 0.5), math.floor(w * s + 0.5), math.floor(h * s + 0.5)
+  if kind == "game" then
+    -- the game's chat box: take its edit box in too when it sits right under the frame
+    local eb = _G.ChatFrame1EditBox
+    local el, eb_b, ew, eh
+    if eb and eb.GetRect then el, eb_b, ew, eh = eb:GetRect() end
+    if el and eb_b and eb_b < b and b - (eb_b + (eh or 0)) < 12 then
+      local es = (eb:GetEffectiveScale() or 1) / (UIParent:GetEffectiveScale() or 1)
+      local nb = math.floor(eb_b * es + 0.5)
+      h = h + (b - nb); b = nb
+    end
+  end
+  if last.l == l and last.b == b and last.w == w and last.h == h and last.kind == kind then return end
+  last.l, last.b, last.w, last.h, last.kind = l, b, w, h, kind
+  proxy:ClearAllPoints()
+  proxy:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", l, b)
+  proxy:SetSize(w, h)
+  D.kind = kind
+  if PU() then PU().Layout() end
+  D.PlaceTab()
+end
+D.Follow = follow
+local acc = 0
+proxy:SetScript("OnUpdate", function(_, e)
+  acc = acc + e
+  if acc < 0.25 then return end
+  acc = 0
+  follow()
+end)
+function D.Anchor() return proxy end
+
+---------------------------------------------------------------------------
+-- the Messages tab and the Messenger button, above the chat box's right end
+---------------------------------------------------------------------------
+local bar = CreateFrame("Frame", "CCMsgr_ChatBar", UIParent)
+bar:SetSize(150, 22)
+bar:SetFrameStrata("MEDIUM")
+D.bar = bar
+local tab = CreateFrame("Button", "CCMsgr_MessagesTab", bar)
+tab:SetHeight(22)
+tab:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+tab.bg = K.Fill(tab, K.C().head)
+tab.line = tab:CreateTexture(nil, "OVERLAY"); tab.line:SetHeight(2); tab.line:SetPoint("TOPLEFT"); tab.line:SetPoint("TOPRIGHT")
+tab.fs = K.Text(tab, 12); tab.fs:SetPoint("LEFT", 10, 0); tab.fs:SetText("Messages")
+tab.badge = CreateFrame("Frame", nil, tab); tab.badge:SetSize(16, 16); tab.badge:SetPoint("LEFT", tab.fs, "RIGHT", 6, 0)
+tab.badge.bg = tab.badge:CreateTexture(nil, "ARTWORK"); tab.badge.bg:SetAllPoints(); tab.badge.bg:SetTexture(UI.MEDIA .. "UI\\disc")
+tab.badge.fs = K.Text(tab.badge, 10); tab.badge.fs:SetPoint("CENTER", 0, 0)
+tab.badge:Hide()
+D.tab = tab
+local inboxBtn = K.IconButton(bar, "i_messages", 22, function(self) if PU() then PU().ToggleInbox(nil, bar) end end, "Messenger: your chats (pop-up windows)")
+inboxBtn:SetPoint("RIGHT", tab, "LEFT", -3, 0)
+D.inboxBtn = inboxBtn
+inboxBtn.badge = CreateFrame("Frame", nil, inboxBtn); inboxBtn.badge:SetSize(14, 14); inboxBtn.badge:SetPoint("TOPRIGHT", 5, 5)
+inboxBtn.badge:SetFrameLevel(inboxBtn:GetFrameLevel() + 3)
+inboxBtn.badge.bg = inboxBtn.badge:CreateTexture(nil, "ARTWORK"); inboxBtn.badge.bg:SetAllPoints(); inboxBtn.badge.bg:SetTexture(UI.MEDIA .. "UI\\disc")
+inboxBtn.badge.fs = K.Text(inboxBtn.badge, 9); inboxBtn.badge.fs:SetPoint("CENTER", 0, 0)
+inboxBtn.badge:Hide()
+
+local function paintTab()
+  local C = K.C()
+  local on = tab.active
+  tab.bg:SetColorTexture(on and C.sel[1] or C.head[1], on and C.sel[2] or C.head[2], on and C.sel[3] or C.head[3], 0.92)
+  tab.line:SetColorTexture(C.accent[1], C.accent[2], C.accent[3], on and 1 or 0)
+  K.Color(tab.fs, (on or tab:IsMouseOver()) and C.text or C.muted)
+  local n = (S.db and S.UnreadWhispers) and S:UnreadWhispers() or 0
+  for _, b in ipairs({ tab.badge, inboxBtn.badge }) do
+    b.bg:SetVertexColor(C.red[1], C.red[2], C.red[3], 1)
+    b.fs:SetText(n > 99 and "99" or tostring(n))
+    b:SetShown(n > 0)
+  end
+  local w = math.ceil(tab.fs:GetStringWidth() or 60) + 20 + (n > 0 and 22 or 0)
+  tab:SetWidth(w)
+  bar:SetWidth(w + 25)
+end
+D.PaintTab = paintTab
+tab:SetScript("OnEnter", function(self)
+  paintTab()
+  GameTooltip:SetOwner(self, "ANCHOR_TOP")
+  GameTooltip:AddLine("Messages", 1, 0.82, 0)
+  GameTooltip:AddLine("Click: your chats in the chat box. Right-click: the pop-up inbox.", 1, 1, 1, true)
+  GameTooltip:Show()
+end)
+tab:SetScript("OnLeave", function() paintTab(); GameTooltip:Hide() end)
+tab:SetScript("OnClick", function(_, btn)
+  if btn == "RightButton" then if PU() then PU().ToggleInbox(nil, bar) end return end
+  if FV() then FV().Toggle_() end
+end)
+function D.SetTab(on) tab.active = on and true or false; paintTab() end
+function D.PlaceTab()
+  bar:ClearAllPoints()
+  bar:SetPoint("BOTTOMRIGHT", proxy, "TOPRIGHT", 0, 2)
+  tab:ClearAllPoints(); tab:SetPoint("RIGHT", bar, "RIGHT", 0, 0)
+end
+function D.Apply()
+  local on = G().msgTab ~= false
+  tab:SetShown(on)
+  inboxBtn:ClearAllPoints()
+  if on then inboxBtn:SetPoint("RIGHT", tab, "LEFT", -3, 0) else inboxBtn:SetPoint("RIGHT", bar, "RIGHT", 0, 0) end
+  if not on and FV() and FV().IsOpen() then FV().Close() end
+  paintTab()
+end
+K.Skin(tab, function() paintTab() end)
+
+---------------------------------------------------------------------------
+-- all settings
+---------------------------------------------------------------------------
+function D.ShowAllSettings()
+  if S.ShowMessengerSettings then S:ShowMessengerSettings() end
+end
+
+---------------------------------------------------------------------------
+-- routing: every way of opening the Messenger lands in the new windows
+---------------------------------------------------------------------------
+S.MsgClassicShow = S.ShowMessenger          -- the old big window (kept for the guided tour)
+local function wantFull() return G().msgView == "full" and G().msgTab ~= false end
+function S:ShowMessenger(who, about)
+  if S.demoConvos and S.MsgClassicShow then return S.MsgClassicShow(S, who, about) end
+  if who and S.MsgName then
+    if S.MsgResolve and not (S.HasWhisperThread and S:HasWhisperThread(who)) then who = S.MsgResolve(who) end
+    if S.MsgName(who) == (S.MsgName and S.MsgName(S.me)) then S:Print("You can't whisper yourself.") return end
+  end
+  -- with a name: open that chat. Without one (Command Center's tile, /ccmsg, the Messages tool): open or close
+  if wantFull() then
+    if not FV() then return end
+    if who then FV().Open(who, { focus = true }) else FV().Toggle_() end
+  elseif who then
+    if PU() then PU().Open(who, { focus = true }) end
+  else
+    if PU() then PU().ToggleInbox(nil, bar) end
+  end
+end
+function S:ComposeMail(to) S:ShowMessenger(to) end
+function S:ShowMailbox() S:ShowMessenger() end
+-- you whispered someone from game chat: show the chat without taking the keyboard away
+function S.MsgOpenQuiet(who)
+  if not who then return end
+  if wantFull() then if FV() then FV().Open(who, {}) end
+  elseif PU() then PU().Open(who, {}) end
+end
+-- Mail.lua asks these when a whisper comes in
+function S.MsgIsViewing(who)
+  return (PU() and PU().IsViewing(who)) or (FV() and FV().IsViewing(who)) or false
+end
+-- returns true when the new windows showed it (so the old pop-up box stays away)
+function S.MsgOnWhisper(who)
+  if S.MsgMuted and S.MsgMuted(who) then return true end
+  paintTab()
+  if wantFull() then return false end
+  if not PU() then return false end
+  local w = PU().wins[P.Main(who)]
+  local keepHead = w and w.shown and w.mini          -- you minimised it: it stays a head with the count
+  if not keepHead and S.MsgAutoWin and S.MsgAutoWin(who) then PU().Open(who, {}); return true end
+  PU().Open(who, { minimized = true })
+  return G().msgHeads ~= false      -- no heads: the pop-up box still tells you
+end
+
+---------------------------------------------------------------------------
+-- keep things current
+---------------------------------------------------------------------------
+S:Listen("MSGR_DATA", function() paintTab() end)
+S:Listen("MSGR_STYLE", function() D.Apply() end)
+local ev = CreateFrame("Frame")
+ev:RegisterEvent("PLAYER_LOGIN")
+ev:SetScript("OnEvent", function()
+  C_Timer.After(1, function() follow(); D.PlaceTab(); D.Apply() end)
+  C_Timer.After(4, function() last = {}; follow() end)   -- EllesmereUI places its panel a moment later
+end)
+D.PlaceTab()

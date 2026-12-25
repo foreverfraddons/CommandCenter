@@ -4,7 +4,7 @@
 local _, own = ...
 local S = own.S          -- Command Center's S when it is installed, the Messenger's own otherwise
 if not S then return end  -- an older Command Center with the Messenger built in is running it (see Host.lua)
-if S.ModuleRev then S:ModuleRev("MessengerPrefs", 5) end
+if S.ModuleRev then S:ModuleRev("MessengerPrefs", 6) end
 local UI = own.UI          -- the Messenger's own UI kit (UI.lua), also inside Command Center
 
 S.MSG_PRESETS = {
@@ -54,7 +54,7 @@ function S:MsgPerson(who) return S:MsgCfg().people[who] end
 function S:SetMsgPerson(who, field, value)
   local ppl = S:MsgCfg().people
   local p = ppl[who] or {}
-  p[field] = (value ~= "default") and value or nil
+  if value == "default" then p[field] = nil else p[field] = value end   -- (false is a real setting: "don't pop up")
   ppl[who] = next(p) and p or nil
   S:Fire("MSGR_STYLE")
 end
@@ -187,55 +187,65 @@ function S:BuildMessengerSettings(parent, width)
   local function hdr(t) local h = UI:Header(f, t); h:SetPoint("TOPLEFT", 0, y); y = y - 26 end
   local function lbl(t, x, yy) local l = UI:Text(f, t, "small"); l:SetPoint("TOPLEFT", x or 0, (yy or y) - 4); return l end
 
-  hdr("Message colors")
-  lbl("Theme")
-  local presets = {}
-  for _, p in ipairs(S.MSG_PRESETS) do presets[#presets + 1] = p.name end
-  presets[#presets + 1] = "Custom"
-  f.preset = UI:Dropdown(f, 170, presets, cfg(S).preset or "Custom", function(v) if v ~= "Custom" then S:ApplyMsgPreset(v) end end)
-  f.preset:SetPoint("TOPLEFT", 110, y)
+  local g = S.db.global
+  local function D() return own.D end
+  hdr("Chat windows")
+  lbl("Open chats as")
+  f.view = UI:Dropdown(f, 200, { { text = "Pop-up windows", value = "popup" }, { text = "Full view in the chat box", value = "full" } },
+    g.msgView or "popup", function(v) g.msgView = v; S:Fire("MSGR_STYLE") end)
+  f.view:SetPoint("TOPLEFT", 120, y)
+  y = y - 30
+  lbl("Windows at once")
+  f.maxw = UI:Dropdown(f, 70, { { text = "1", value = 1 }, { text = "2", value = 2 }, { text = "3", value = 3 }, { text = "4", value = 4 }, { text = "5", value = 5 } },
+    tonumber(g.msgMaxWin) or 3, function(v) g.msgMaxWin = v end)
+  f.maxw:SetPoint("TOPLEFT", 120, y)
+  lbl("Animations", 210)
+  f.anim = UI:Dropdown(f, 90, { { text = "Full", value = "full" }, { text = "Reduced", value = "reduced" }, { text = "Off", value = "off" } },
+    g.msgAnim or "full", function(v) g.msgAnim = v end)
+  f.anim:SetPoint("TOPLEFT", 290, y)
+  y = y - 30
+  lbl("Animation speed", 210)
+  f.speed = UI:Dropdown(f, 90, { { text = "Slow", value = 0.7 }, { text = "Normal", value = 1 }, { text = "Fast", value = 1.5 } },
+    tonumber(g.msgAnimSpeed) or 1, function(v) g.msgAnimSpeed = v end)
+  f.speed:SetPoint("TOPLEFT", 290, y)
+  y = y - 34
+  local checks = {}
+  local function chk(label, x, yy, get, set, tip)
+    local c = UI:Check(f, label, get(), function(v) set(v); S:Fire("MSGR_STYLE") end)
+    c:SetPoint("TOPLEFT", x, yy)
+    if tip then UI:Tip(c, label, tip) end
+    c.get = get
+    checks[#checks + 1] = c
+    return c
+  end
+  chk("Messages tab in the chat box", 0, y, function() return g.msgTab ~= false end, function(v) g.msgTab = v and true or false; if D() then D().Apply() end end,
+    "A Messages tab above your chat box (EllesmereUI's or the game's) opens the full view.")
+  chk("Open a window when someone whispers", 230, y, function() return g.msgAutoWin ~= false end, function(v) g.msgAutoWin = v and true or false end,
+    "Off: a round chat head with the count shows instead. You can change it for one person with the gear in their chat.")
+  y = y - 26
+  chk("Chat heads for minimised chats", 0, y, function() return g.msgHeads ~= false end, function(v) g.msgHeads = v and true or false; if own.PU then own.PU.Layout() end end)
+  chk("Hide whispers from your chat box", 230, y, function() return g.msgWhispersHideChat and true or false end, function(v) g.msgWhispersHideChat = v and true or false end,
+    "They are all in the Messenger.")
+  y = y - 26
+  chk("Send \"Seen\" and \"typing...\"", 0, y, function() return g.msgSendSeen ~= false end, function(v) g.msgSendSeen = v and true or false; g.msgSendTyping = g.msgSendSeen end,
+    "Players who also have CC Messenger see when you read their message and when you're typing. You see theirs either way.")
+  chk("Record player history", 230, y, function() return g.msgHistory ~= false end, function(v) g.msgHistory = v and true or false end,
+    "Trades, quests together, dungeons, raids, portals, summons and enchants with each player (History tab in their profile).")
+  y = y - 30
+  f.checks = checks
   -- EllesmereUI installed: the Messenger's windows can take its look (Ellesmere.lua)
   local EM = own.EM
   if EM and EM.Present() then
     f.ellesmere = UI:Check(f, "EllesmereUI look", EM.On(), function(v) EM.Set(v) end)
-    f.ellesmere:SetPoint("TOPLEFT", 300, y - 2)
-    f.emNote = UI:Text(f, "|cffff8866Off in EllesmereUI|r", "small"); f.emNote:SetPoint("TOPLEFT", 326, y - 20)
+    f.ellesmere:SetPoint("TOPLEFT", 0, y)
+    f.emNote = UI:Text(f, "|cffff8866Off in EllesmereUI|r", "small"); f.emNote:SetPoint("TOPLEFT", 26, y - 18)
     UI:Tip(f.ellesmere, "EllesmereUI look", function()
-      return { "The Messenger's windows in EllesmereUI's colours, font and square corners. Only the Messenger changes. While it's on, it sets the colours (not the theme).",
+      return { "The Messenger's windows in EllesmereUI's colours, font and square corners. Only the Messenger changes.",
         EM.Blocked() and ("|cffff8866" .. EM.BLOCKED_TEXT .. "|r") or nil }
     end)
     f.emNote:Hide()
+    y = y - 34
   end
-  y = y - 32
-
-  -- swatches
-  local swatches = {}
-  local SW = { { "mine", "My bubbles" }, { "mineText", "My text" }, { "theirs", "Their bubbles" }, { "theirsText", "Their text" }, { "bg", "Chat background" } }
-  for i, s in ipairs(SW) do
-    local col = (i - 1) % 3
-    local row = math.floor((i - 1) / 3)
-    local x, yy = col * 150, y - row * 28
-    local b = CreateFrame("Button", nil, f)
-    b:SetSize(20, 20); b:SetPoint("TOPLEFT", x, yy)
-    local border = b:CreateTexture(nil, "BACKGROUND"); border:SetAllPoints(); border:SetColorTexture(0.8, 0.8, 0.8, 1)
-    b.sw = b:CreateTexture(nil, "ARTWORK"); b.sw:SetPoint("TOPLEFT", 2, -2); b.sw:SetPoint("BOTTOMRIGHT", -2, 2)
-    b:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
-    local t = UI:Text(f, s[2], "small"); t:SetPoint("LEFT", b, "RIGHT", 6, 0)
-    b:SetScript("OnClick", function()
-      pickColor(cfg(S)[s[1]], function() cfg(S).preset = "Custom"; S:Fire("MSGR_STYLE") end)
-    end)
-    UI:Tip(b, s[2], "Click to pick a color.")
-    swatches[s[1]] = b
-  end
-  y = y - 60
-
-  -- live preview
-  local prev = UI:Panel(f, math.min(width, 440), 74)
-  prev:SetPoint("TOPLEFT", 0, y)
-  local theirs = bubble(prev, 170, "Raiding tonight?", UI); theirs:SetPoint("TOPLEFT", 10, -10)
-  local mine = bubble(prev, 190, "Yes! See you at 8 :)", UI); mine:SetPoint("BOTTOMRIGHT", -10, 10)
-  theirs.__kit, mine.__kit = UI, UI
-  y = y - 86
 
   hdr("Message alerts")
   lbl("When someone messages me")
@@ -272,22 +282,25 @@ function S:BuildMessengerSettings(parent, width)
 
   function f:Refresh()
     local c = cfg(S)
-    self.preset:SetValue(c.preset or "Custom")
+    local g2 = S.db.global
+    self.view:SetValue(g2.msgView or "popup"); self.maxw:SetValue(tonumber(g2.msgMaxWin) or 3)
+    self.anim:SetValue(g2.msgAnim or "full"); self.speed:SetValue(tonumber(g2.msgAnimSpeed) or 1)
+    for _, ck in ipairs(self.checks) do ck:SetChecked(ck.get() and true or false) end
     if self.ellesmere and own.EM then
       self.ellesmere:SetChecked(own.EM.On())
       if self.emNote then self.emNote:SetShown(own.EM.Blocked()) end
     end
-    for k, b in pairs(swatches) do b.sw:SetColorTexture(c[k][1], c[k][2], c[k][3], 1) end
-    prev:SetBackdropColor(c.bg[1], c.bg[2], c.bg[3], 0.95)
-    look(theirs, c.theirs, c.theirsText); look(mine, c.mine, c.mineText)
     self.mode:SetValue(c.notify); self.time:SetValue(c.popupTime or 6)
     self.snd:SetChecked(c.sound and true or false); self.sound:SetValue(c.soundKey)
     self.sound:SetEnabled(c.sound and true or false)
     local list = {}
-    for who in pairs(c.people) do list[#list + 1] = S.Short(who) .. " |cff888888(" .. (S:MsgPersonSummary(who) or "") .. ")|r" end
+    for who in pairs(c.people) do
+      local sm = S:MsgPersonSummary(who)
+      list[#list + 1] = S.Short(who) .. ((sm and sm ~= "") and (" |cff888888(" .. sm .. ")|r") or "")
+    end
     table.sort(list)
     self.people:SetText("|cffffd100Per person:|r " .. (#list > 0 and table.concat(list, ", ") or
-      "|cff888888none - click the bell in a chat (or right-click a chat) to set alerts for one person.|r"))
+      "|cff888888none - use the gear at the top of a chat to set them for one person.|r"))
     self.reset:SetShown(#list > 0)
   end
   f:SetScript("OnShow", function(self) self:Refresh() end)
@@ -298,7 +311,7 @@ end
 
 function S:ShowMessengerSettings()
   if not prefsWin then
-    prefsWin = UI:Window("CC_MessengerSettings", "Message settings", 500, 470)
+    prefsWin = UI:Window("CC_MessengerSettings", "Messenger settings", 500, 540)
     prefsWin.body = S:BuildMessengerSettings(prefsWin, 450)
     prefsWin.body:SetPoint("TOPLEFT", 26, -40)
   end
