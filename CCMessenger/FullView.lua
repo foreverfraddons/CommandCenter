@@ -7,7 +7,7 @@
 local _, own = ...
 local S = own.S
 if not S then return end
-if S.ModuleRev then S:ModuleRev("MessengerFullView", 4) end
+if S.ModuleRev then S:ModuleRev("MessengerFullView", 5) end
 local UI, K, A, P = own.UI, own.K, own.A, own.P
 local FV = {}
 own.FV = FV
@@ -78,7 +78,7 @@ local function build()
   f.head = head
   local body = CreateFrame("Frame", nil, right)
   body:SetPoint("TOPLEFT", head, "BOTTOMLEFT"); body:SetPoint("BOTTOMRIGHT")
-  f.thread = P.Thread(body, { maxW = 300, barH = 40 })
+  f.thread = P.Thread(body, { maxW = 300, barH = 40, keepFocus = true })
   f.empty = K.Text(body, 13, C.muted); f.empty:SetPoint("CENTER"); f.empty:SetText("Pick a chat on the left, or search a name.")
   -- profile column: drops down on the right of the chat
   f.card = P.ProfileCard(right, {

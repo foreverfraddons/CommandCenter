@@ -6,7 +6,7 @@
 local _, own = ...
 local S = own.S
 if not S then return end
-if S.ModuleRev then S:ModuleRev("MessengerPopups", 5) end
+if S.ModuleRev then S:ModuleRev("MessengerPopups", 6) end
 local UI, K, A, P = own.UI, own.K, own.A, own.P
 local PU = { wins = {}, order = {}, heads = {} }
 own.PU = PU
@@ -61,7 +61,7 @@ local function build(who)
   local body = K.Clip(f)
   body:SetPoint("TOPLEFT", head, "BOTTOMLEFT"); body:SetPoint("BOTTOMRIGHT", -1, 1)
   w.body = body
-  w.thread = P.Thread(body, { maxW = 220, onEscape = function() PU.Minimize(w.who) end,
+  w.thread = P.Thread(body, { maxW = 220, keepFocus = true, onEscape = function() PU.Minimize(w.who) end,
     onTab = function(back) PU.Cycle(w, back) end,
     onUserType = function() w.cycled = nil end })
   w.card = P.ProfileCard(body, {

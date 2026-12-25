@@ -7,7 +7,7 @@
 local _, own = ...
 local S = own.S
 if not S then return end
-if S.ModuleRev then S:ModuleRev("MessengerPanels", 4) end
+if S.ModuleRev then S:ModuleRev("MessengerPanels", 5) end
 local UI, K, A = own.UI, own.K, own.A
 local P = {}
 own.P = P
@@ -154,7 +154,13 @@ function P.Thread(parent, opts)
   local hint = K.Text(bar, 12, C.dim); hint:SetPoint("LEFT", input, "LEFT", 0, 0)
   -- Enter sends and leaves the box, so your keys go back to the game
   -- (left with Enter / Esc: done typing, so a shift-click after that is not for this box)
-  input:SetScript("OnEnterPressed", function(self) T:Send(); T.doneTyping = true; self:ClearFocus() end)
+  -- Enter sends and the cursor stays (keepFocus: the Messenger's chats), so Esc still works after it;
+  -- Enter in an empty box leaves it, so your keys go back to the game
+  input:SetScript("OnEnterPressed", function(self)
+    local empty = (self:GetText() or ""):gsub("%s", "") == ""
+    if opts.keepFocus and not empty then T:Send(); return end
+    T:Send(); T.doneTyping = true; self:ClearFocus()
+  end)
   -- Esc: leave the box; a pop-up chat also shrinks to its chat head (only the X closes it)
   input:SetScript("OnEscapePressed", function(self)
     T.doneTyping = true; self:ClearFocus()
