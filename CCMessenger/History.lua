@@ -9,7 +9,7 @@
 local _, own = ...
 local S = own.S
 if not S then return end
-if S.ModuleRev then S:ModuleRev("MessengerHistory", 1) end
+if S.ModuleRev then S:ModuleRev("MessengerHistory", 2) end
 local K = own.K
 local H = {}
 own.H = H
@@ -460,7 +460,7 @@ function H.View(parent, compact)
   tileBox:SetHeight(tileH * math.ceil(6 / cols) + 6 * (math.ceil(6 / cols) - 1))
   for i = 1, 6 do
     local t = CreateFrame("Frame", nil, tileBox)
-    t.bg = K.Fill(t, C.card); t.edge = K.Border(t, C.line)
+    t.bg = K.RFill(t, C.card, 6); t.edge = K.REdge(t, C.line, 6)
     t.n = K.Text(t, compact and 14 or 17, C.gold); t.n:SetPoint("TOPLEFT", 7, compact and -4 or -6)
     t.l = K.Text(t, 10, C.muted); t.l:SetPoint("BOTTOMLEFT", 7, compact and 4 or 6); t.l:SetPoint("RIGHT", -4, 0)
     v.tiles[i] = t

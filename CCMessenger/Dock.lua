@@ -10,7 +10,7 @@
 local _, own = ...
 local S = own.S
 if not S then return end
-if S.ModuleRev then S:ModuleRev("MessengerDock", 1) end
+if S.ModuleRev then S:ModuleRev("MessengerDock", 2) end
 local UI, K, A, P = own.UI, own.K, own.A, own.P
 local D = {}
 own.D = D
@@ -80,16 +80,16 @@ function D.Anchor() return proxy end
 ---------------------------------------------------------------------------
 local bar = CreateFrame("Frame", "CCMsgr_ChatBar", UIParent)
 bar:SetSize(150, 22)
-bar:SetFrameStrata("MEDIUM")
+bar:SetFrameStrata("HIGH")
 D.bar = bar
 local tab = CreateFrame("Button", "CCMsgr_MessagesTab", bar)
 tab:SetHeight(22)
 tab:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-tab.bg = K.Fill(tab, K.C().head)
+tab.bg = K.RFill(tab, K.C().head, 5, "top")
 tab.line = tab:CreateTexture(nil, "OVERLAY"); tab.line:SetHeight(2); tab.line:SetPoint("TOPLEFT"); tab.line:SetPoint("TOPRIGHT")
 tab.fs = K.Text(tab, 12); tab.fs:SetPoint("LEFT", 10, 0); tab.fs:SetText("Messages")
 tab.badge = CreateFrame("Frame", nil, tab); tab.badge:SetSize(16, 16); tab.badge:SetPoint("LEFT", tab.fs, "RIGHT", 6, 0)
-tab.badge.bg = tab.badge:CreateTexture(nil, "ARTWORK"); tab.badge.bg:SetAllPoints(); tab.badge.bg:SetTexture(UI.MEDIA .. "UI\\disc")
+tab.badge.bg = tab.badge:CreateTexture(nil, "ARTWORK"); tab.badge.bg:SetAllPoints(); K.Tex(tab.badge.bg, UI.MEDIA .. "UI\\disc")
 tab.badge.fs = K.Text(tab.badge, 10); tab.badge.fs:SetPoint("CENTER", 0, 0)
 tab.badge:Hide()
 D.tab = tab
@@ -98,7 +98,7 @@ inboxBtn:SetPoint("RIGHT", tab, "LEFT", -3, 0)
 D.inboxBtn = inboxBtn
 inboxBtn.badge = CreateFrame("Frame", nil, inboxBtn); inboxBtn.badge:SetSize(14, 14); inboxBtn.badge:SetPoint("TOPRIGHT", 5, 5)
 inboxBtn.badge:SetFrameLevel(inboxBtn:GetFrameLevel() + 3)
-inboxBtn.badge.bg = inboxBtn.badge:CreateTexture(nil, "ARTWORK"); inboxBtn.badge.bg:SetAllPoints(); inboxBtn.badge.bg:SetTexture(UI.MEDIA .. "UI\\disc")
+inboxBtn.badge.bg = inboxBtn.badge:CreateTexture(nil, "ARTWORK"); inboxBtn.badge.bg:SetAllPoints(); K.Tex(inboxBtn.badge.bg, UI.MEDIA .. "UI\\disc")
 inboxBtn.badge.fs = K.Text(inboxBtn.badge, 9); inboxBtn.badge.fs:SetPoint("CENTER", 0, 0)
 inboxBtn.badge:Hide()
 
@@ -195,10 +195,71 @@ function S.MsgOnWhisper(who)
   if not PU() then return false end
   local w = PU().wins[P.Main(who)]
   local keepHead = w and w.shown and w.mini          -- you minimised it: it stays a head with the count
-  if not keepHead and S.MsgAutoWin and S.MsgAutoWin(who) then PU().Open(who, {}); return true end
+  if keepHead then PU().Pulse(who); return G().msgHeads ~= false end
+  if S.MsgAutoWin and S.MsgAutoWin(who) then
+    -- straight into the message box, unless you're typing somewhere else or fighting
+    -- (not while fighting, moving, in a dungeon / battleground, or typing somewhere else: your keys stay yours)
+    local busy = (InCombatLockdown and InCombatLockdown()) or (GetCurrentKeyBoardFocus and GetCurrentKeyBoardFocus())
+      or (GetUnitSpeed and (GetUnitSpeed("player") or 0) > 0) or (IsInInstance and select(2, IsInInstance()) ~= "none" and select(2, IsInInstance()) ~= nil)
+    PU().Open(who, { focus = not busy })
+    return true
+  end
   PU().Open(who, { minimized = true })
   return G().msgHeads ~= false      -- no heads: the pop-up box still tells you
 end
+
+---------------------------------------------------------------------------
+-- whispering from the game's chat box (/r, /w name, Tab through recent names, clicking a
+-- name -> Whisper): as soon as the box switches to whispering someone, their chat opens
+-- here with the cursor in it, and the game's box closes. Not in combat (leave the game's
+-- box alone there). Setting: msgCatchWhispers.
+---------------------------------------------------------------------------
+local catching
+local function grab(eb)
+  if catching or G().msgCatchWhispers == false or S.demoConvos then return end
+  if InCombatLockdown and InCombatLockdown() then return end
+  catching = true
+  C_Timer.After(0, function()
+    catching = false
+    if (InCombatLockdown and InCombatLockdown()) or not eb:IsShown() then return end
+    local ok, ct = pcall(eb.GetAttribute, eb, "chatType")
+    if not ok or ct ~= "WHISPER" then return end
+    local ok2, who = pcall(eb.GetAttribute, eb, "tellTarget")
+    if not ok2 or type(who) ~= "string" or who == "" or (issecretvalue and issecretvalue(who)) then return end
+    -- (nothing is written to the game's box: its chat type stays Blizzard's own. Our box simply
+    -- takes the keyboard and the game's box closes the way it always does when it loses focus.)
+    local text = eb:GetText() or ""
+    if issecretvalue and issecretvalue(text) then text = "" end
+    S:ShowMessenger(who)
+    if text ~= "" and GetCurrentKeyBoardFocus then
+      local box = GetCurrentKeyBoardFocus()
+      if box and box ~= eb and box.Insert then box:Insert(text) end
+    end
+  end)
+end
+D.GrabWhisper = grab   -- (tests)
+local hooked = {}
+local function hookBoxes()
+  for i = 1, (NUM_CHAT_WINDOWS or 10) do
+    local eb = _G["ChatFrame" .. i .. "EditBox"]
+    if eb and not hooked[eb] and eb.HookScript then
+      hooked[eb] = true
+      eb:HookScript("OnAttributeChanged", function(self, name)
+        if type(name) == "string" and not (issecretvalue and issecretvalue(name)) then
+          local n = name:lower()
+          if n == "chattype" or n == "telltarget" then grab(self) end
+        end
+      end)
+      -- typing in the game's box (party, guild...) while the Messages view covers it: step aside
+      eb:HookScript("OnEditFocusGained", function()
+        if FV() and FV().IsOpen() and G().msgCatchWhispers ~= false then FV().Close() end
+      end)
+    end
+  end
+end
+D.HookBoxes = hookBoxes
+-- whisper pop-out windows (and EllesmereUI boxes) are made later: hook those as they come
+if hooksecurefunc and _G.FCF_OpenTemporaryWindow then hooksecurefunc("FCF_OpenTemporaryWindow", function() C_Timer.After(0, hookBoxes) end) end
 
 ---------------------------------------------------------------------------
 -- keep things current
@@ -207,8 +268,10 @@ S:Listen("MSGR_DATA", function() paintTab() end)
 S:Listen("MSGR_STYLE", function() D.Apply() end)
 local ev = CreateFrame("Frame")
 ev:RegisterEvent("PLAYER_LOGIN")
-ev:SetScript("OnEvent", function()
-  C_Timer.After(1, function() follow(); D.PlaceTab(); D.Apply() end)
+ev:RegisterEvent("PLAYER_ENTERING_WORLD")
+ev:SetScript("OnEvent", function(_, e)
+  if e == "PLAYER_ENTERING_WORLD" then C_Timer.After(1, hookBoxes) return end
+  C_Timer.After(1, function() follow(); D.PlaceTab(); D.Apply(); hookBoxes() end)
   C_Timer.After(4, function() last = {}; follow() end)   -- EllesmereUI places its panel a moment later
 end)
 D.PlaceTab()

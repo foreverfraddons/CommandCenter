@@ -3,7 +3,7 @@
 local _, own = ...
 local S = own.S          -- Command Center's S when it is installed, the Messenger's own otherwise
 if not S then return end  -- an older Command Center with the Messenger built in is running it (see Host.lua)
-if S.ModuleRev then S:ModuleRev("Messenger", 10) end
+if S.ModuleRev then S:ModuleRev("Messenger", 11) end
 local UI = own.UI          -- the Messenger's own UI kit (UI.lua), also inside Command Center
 
 -- One spelling per person. WoW Forever names have two parts ("Saphira Oakhallow") and the
@@ -1261,7 +1261,7 @@ S:On("CHAT_MSG_WHISPER", function(_, text, sender, ...)
     S:Notify("wh:" .. e.id, { title = (S.DisplayName and S.DisplayName(who) or S.Short(who)) .. " (whisper)", text = (S.StreamerOn and S.StreamerOn("whispers") or (not S.StreamerOn and S.db.global.streamer)) and "" or oneLine(text or "", 60),
       icon = "Interface\\Icons\\INV_Letter_02", action = "whisper", arg = who, sound = false })
   end
-  if mode == "popup" and not shown then S:MsgToast(who, oneLine(text or "", 110), nil) end
+  if mode == "popup" then S:MsgToast(who, oneLine(text or "", 110), nil) end   -- the preview box comes with the window / head
   S:PlayMsgSound(S:MsgSoundKey(who))
 end)
 S:On("CHAT_MSG_WHISPER_INFORM", function(_, text, target)
@@ -1282,9 +1282,13 @@ S.notifyActions.whisper = function(who) S:ShowMessenger(who) end
 -- optionally keep whispers out of the chat window
 local function hideWhisper()
   local g = S.db and S.db.global
-  return g and g.msgWhispersHideChat and true or false
+  return g and g.msgWhispersHideChat ~= false or false   -- on unless turned off: whispers live in the Messenger
 end
-S.AddChatFilter("CHAT_MSG_WHISPER", function() return hideWhisper() end)
+-- (Game Master / developer whispers always stay in the chat box)
+S.AddChatFilter("CHAT_MSG_WHISPER", function(_, _, _, _, _, _, _, flag)
+  if flag == "GM" or flag == "DEV" or flag == "GUIDE" then return false end
+  return hideWhisper()
+end)
 S.AddChatFilter("CHAT_MSG_WHISPER_INFORM", function() return hideWhisper() end)
 
 -- removing a chat from the inbox keeps its history: it comes back when they

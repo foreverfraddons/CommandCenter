@@ -7,7 +7,7 @@
 local _, own = ...
 local S = own.S
 if not S then return end
-if S.ModuleRev then S:ModuleRev("MessengerPanels", 2) end
+if S.ModuleRev then S:ModuleRev("MessengerPanels", 3) end
 local UI, K, A = own.UI, own.K, own.A
 local P = {}
 own.P = P
@@ -139,7 +139,7 @@ function P.Thread(parent, opts)
   -- message box along the bottom
   local bar = CreateFrame("Frame", nil, box)
   bar:SetPoint("BOTTOMLEFT"); bar:SetPoint("BOTTOMRIGHT"); bar:SetHeight(opts.barH or 38)
-  bar.bg = K.Fill(bar, C.field)
+  bar.bg = K.RFill(bar, C.field, 7, opts.barCorners or "bottom")
   local bl = K.Line(bar, C.line); bl:SetPoint("TOPLEFT"); bl:SetPoint("TOPRIGHT")
   K.Skin(bar, function(self, c) self.bg:SetColorTexture(c.field[1], c.field[2], c.field[3], 1) end)
   T.bar = bar
@@ -160,11 +160,16 @@ function P.Thread(parent, opts)
     T.doneTyping = true; self:ClearFocus()
     if opts.onEscape then opts.onEscape() end
   end)
+  -- Tab in an empty box: the next person who whispered you (Shift-Tab: back), like the game's /r
+  input:SetScript("OnTabPressed", function(self)
+    if opts.onTab and (self:GetText() or "") == "" then opts.onTab(IsShiftKeyDown and IsShiftKeyDown()) end
+  end)
   input:SetScript("OnEditFocusLost", function()
     if T.doneTyping then T.leftAt = nil else T.leftAt = GetTime() end
     T.doneTyping = nil
   end)
   input:SetScript("OnTextChanged", function(self, user)
+    if user and opts.onUserType then opts.onUserType() end
     hint:SetShown(self:GetText() == "")
     if user and T.who and self:GetText() ~= "" then Net.SendTyping(T.who) end
   end)
@@ -177,10 +182,10 @@ function P.Thread(parent, opts)
   T.status = K.Text(sc.child, 10, C.dim)
   T.typing = CreateFrame("Frame", nil, sc.child)
   T.typing:SetSize(44, 22)
-  T.typing.bg = K.Fill(T.typing, C.card); K.Border(T.typing, C.line)
+  T.typing.bg = K.RFill(T.typing, C.card, 9); K.REdge(T.typing, C.line, 9)
   T.typing.dots = {}
   for i = 1, 3 do
-    local d = T.typing:CreateTexture(nil, "ARTWORK"); d:SetSize(6, 6); d:SetTexture(UI.MEDIA .. "UI\\disc"); d:SetVertexColor(0.65, 0.65, 0.65, 1)
+    local d = T.typing:CreateTexture(nil, "ARTWORK"); d:SetSize(6, 6); K.Tex(d, UI.MEDIA .. "UI\\disc"); d:SetVertexColor(0.65, 0.65, 0.65, 1)
     d:SetPoint("LEFT", 8 + (i - 1) * 10, 0); T.typing.dots[i] = d
   end
   T.typing:SetScript("OnUpdate", function(self, e)
@@ -201,7 +206,7 @@ function P.Thread(parent, opts)
     local b = T.bubbles[i]
     if b then return b end
     b = CreateFrame("Frame", nil, sc.child)
-    b.bg = K.Fill(b, C.card); b.edge = K.Border(b, C.line)
+    b.bg = K.RFill(b, C.card, 9); b.edge = K.REdge(b, C.line, 9)
     b.fs = K.Text(b, 12); b.fs:SetPoint("TOPLEFT", 10, -6); b.fs:SetWordWrap(true); b.fs:SetJustifyV("TOP")
     if b.fs.SetSpacing then b.fs:SetSpacing(2) end
     b.av = K.Avatar(sc.child, 22)
@@ -360,9 +365,9 @@ local function rowButton(parent, icon, text, onClick)
   local b = CreateFrame("Button", nil, parent)
   b:SetHeight(26)
   b.line = K.Line(b, K.C().line); b.line:SetPoint("BOTTOMLEFT"); b.line:SetPoint("BOTTOMRIGHT")
-  b.hl = K.Fill(b, { 1, 1, 1, 0 })
+  b.hl = K.RFill(b, { 1, 1, 1, 0 }, 5)
   b.ic = b:CreateTexture(nil, "ARTWORK"); b.ic:SetSize(12, 12); b.ic:SetPoint("LEFT", 2, 0)
-  if icon then b.ic:SetTexture(UI.MEDIA .. "UI\\" .. icon) end
+  if icon then K.Tex(b.ic, UI.MEDIA .. "UI\\" .. icon) end
   b.fs = K.Text(b, 12); b.fs:SetPoint("LEFT", b.ic, "RIGHT", 8, 0); b.fs:SetText(text)
   b.val = K.Text(b, 11); b.val:SetPoint("RIGHT", -2, 0); b.val:SetJustifyH("RIGHT")
   b:SetScript("OnEnter", function(self) local c = K.C().sel; self.hl:SetColorTexture(c[1], c[2], c[3], 0.8) end)
@@ -375,7 +380,7 @@ P.RowButton = rowButton
 local function chip(parent)
   local f = CreateFrame("Frame", nil, parent)
   f:SetHeight(18)
-  f.edge = K.Border(f, K.C().line)
+  f.edge = K.REdge(f, K.C().line, 9)
   f.fs = K.Text(f, 11); f.fs:SetPoint("CENTER", 0, 0)
   function f:Set(t) self.fs:SetText(t); self:SetWidth(math.ceil(self.fs:GetStringWidth() or 30) + 14) end
   return f
@@ -407,7 +412,7 @@ function P.ProfileCard(parent, opts)
   opts = opts or {}
   local f = CreateFrame("Frame", nil, parent)
   local C = K.C()
-  f.bg = K.Fill(f, C.panel)
+  f.bg = K.RFill(f, C.panel, 7, "bottom")
   f.bottom = K.Line(f, C.mineEdge); f.bottom:SetPoint("BOTTOMLEFT"); f.bottom:SetPoint("BOTTOMRIGHT")
   K.Skin(f, function(self, c) self.bg:SetColorTexture(c.panel[1], c.panel[2], c.panel[3], 1) end)
   f.av = K.Avatar(f, 58); f.av:SetPoint("TOP", 0, -14)
@@ -425,7 +430,7 @@ function P.ProfileCard(parent, opts)
   rows[2] = rowButton(f, nil, "Search in chat", function() if opts.onSearch then opts.onSearch() end end)
   rows[3] = rowButton(f, "i_up", "Pin this chat", function() if f.who then local p = person(f.who); setPerson(f.who, "pinned", not (p and p.pinned) or "default"); if S.MsgInvalidate then S.MsgInvalidate() end; f:Refresh() end end)
   rows[4] = rowButton(f, "i_bell", "Mute", function(self) if f.who then P.MuteMenu(f.who, self, function() f:Refresh() end) end end)
-  rows[2].ic:SetTexture(UI.MEDIA .. "UI\\i_sweep")
+  K.Tex(rows[2].ic, UI.MEDIA .. "UI\\i_sweep")
   local prev = f.btnFull
   for i, r in ipairs(rows) do
     r:ClearAllPoints()
@@ -436,7 +441,7 @@ function P.ProfileCard(parent, opts)
   -- your note (click to write / change it)
   local note = CreateFrame("Button", nil, f)
   note:SetPoint("TOPLEFT", rows[4], "BOTTOMLEFT", 0, -8); note:SetPoint("RIGHT", f, "RIGHT", -10, 0); note:SetHeight(44)
-  note.bg = K.Fill(note, C.card); note.edge = K.Border(note, C.line)
+  note.bg = K.RFill(note, C.card, 5); note.edge = K.REdge(note, C.line, 5)
   note.t = K.Text(note, 10, C.accent); note.t:SetPoint("TOPLEFT", 8, -6); note.t:SetText("My note")
   note.fs = K.Text(note, 11); note.fs:SetPoint("TOPLEFT", 8, -20); note.fs:SetPoint("RIGHT", -8, 0); note.fs:SetWordWrap(true); note.fs:SetJustifyV("TOP")
   note:SetScript("OnClick", function() if f.who and S.AskNote then S:AskNote(f.who) end end)
@@ -507,7 +512,7 @@ function P.FullProfile(parent, compact)
     cell.v = K.Text(cell, 12); cell.v:SetPoint("TOPLEFT", 0, -15); cell.v:SetPoint("RIGHT"); cell.v:SetWordWrap(true); cell.v:SetJustifyV("TOP")
     f.facts[i] = cell
   end
-  f:SetScript("OnSizeChanged", function(self, w)
+  f:HookScript("OnSizeChanged", function(self, w)
     local cw = (w - 28 - 12 * (cols - 1)) / cols
     for i, cell in ipairs(self.facts) do
       local r, c = math.floor((i - 1) / cols), (i - 1) % cols
@@ -516,7 +521,7 @@ function P.FullProfile(parent, compact)
   end)
   f.note = CreateFrame("Button", nil, f)
   f.note:SetHeight(44)
-  f.note.bg = K.Fill(f.note, C.card); K.Border(f.note, C.line)
+  f.note.bg = K.RFill(f.note, C.card, 5); K.REdge(f.note, C.line, 5)
   f.note.t = K.Text(f.note, 10, C.accent); f.note.t:SetPoint("TOPLEFT", 8, -6); f.note.t:SetText("My note")
   f.note.fs = K.Text(f.note, 12); f.note.fs:SetPoint("TOPLEFT", 8, -20); f.note.fs:SetPoint("RIGHT", -8, 0)
   f.note:SetScript("OnClick", function() if f.who and S.AskNote then S:AskNote(f.who) end end)
@@ -573,7 +578,7 @@ function P.ProfileTabs(parent, compact, headH, extra)
   local C = K.C()
   local head = CreateFrame("Frame", nil, f)
   head:SetPoint("TOPLEFT"); head:SetPoint("TOPRIGHT"); head:SetHeight(headH or 40)
-  head.bg = K.Fill(head, C.head)
+  head.bg = K.RFill(head, C.head, 7, "top")
   local hl = K.Line(head, C.line); hl:SetPoint("BOTTOMLEFT"); hl:SetPoint("BOTTOMRIGHT")
   f.head = head
   local x = 6
@@ -607,7 +612,7 @@ function P.ChatSettings(parent, opts)
   opts = opts or {}
   local f = CreateFrame("Frame", nil, parent)
   local C = K.C()
-  f.bg = K.Fill(f, C.panel)
+  f.bg = K.RFill(f, C.panel, 7, "bottom")
   f.bottom = K.Line(f, C.mineEdge); f.bottom:SetPoint("BOTTOMLEFT"); f.bottom:SetPoint("BOTTOMRIGHT")
   K.Skin(f, function(self, c) self.bg:SetColorTexture(c.panel[1], c.panel[2], c.panel[3], 1) end)
   f.title = K.Text(f, 13, C.accent); f.title:SetPoint("TOPLEFT", 12, -9)
@@ -648,7 +653,7 @@ function P.ChatSettings(parent, opts)
   for i = #K.CHAT_COLOURS, 1, -1 do
     local col = K.CHAT_COLOURS[i]
     local s = CreateFrame("Button", nil, cc); s:SetSize(14, 14)
-    s.t = K.Fill(s, col.bg, "ARTWORK"); s.e = K.Border(s, col.edge)
+    s.t = K.RFill(s, col.bg, 4, "all", "ARTWORK"); s.e = K.REdge(s, col.edge, 4)
     s:SetPoint("RIGHT", -((#K.CHAT_COLOURS - i) * 18), 0)
     s:SetScript("OnClick", function() if f.who then setPerson(P.Main(f.who), "ccol", i == 1 and "default" or i); f:Refresh() end end)
     s:SetScript("OnEnter", function(self) GameTooltip:SetOwner(self, "ANCHOR_TOP"); GameTooltip:AddLine(col.name); GameTooltip:Show() end)
@@ -702,7 +707,7 @@ function P.ChatSettings(parent, opts)
     if cols > 1 then self.all:SetPoint("RIGHT", act, "RIGHT", 0, 0) else self.all:SetPoint("TOP", act, "BOTTOM", 0, -6); self.all:SetPoint("LEFT", 12, 0); self.all:SetPoint("RIGHT", -12, 0) end
   end
   function f:Needed() return 34 + perCol * 30 + 2 + 30 + (cols > 1 and 8 or 38) end
-  f:SetScript("OnSizeChanged", function(self) self:Layout() end)
+  f:HookScript("OnSizeChanged", function(self) self:Layout() end)
   function f:Refresh()
     if not self.who then return end
     self.title:SetText("Settings for this chat" .. (cols > 1 and (" - " .. short(self.who)) or ""))

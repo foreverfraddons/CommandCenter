@@ -6,7 +6,7 @@
 local _, own = ...
 local S = own.S
 if not S then return end
-if S.ModuleRev then S:ModuleRev("MessengerPopups", 2) end
+if S.ModuleRev then S:ModuleRev("MessengerPopups", 3) end
 local UI, K, A, P = own.UI, own.K, own.A, own.P
 local PU = { wins = {}, order = {}, heads = {} }
 own.PU = PU
@@ -27,7 +27,7 @@ local function build(who)
   local w = { who = who }
   local f = K.Panel(UIParent, nil, true)
   f:SetSize(W, H)
-  f:SetFrameStrata("MEDIUM"); f:SetToplevel(true)
+  f:SetFrameStrata("HIGH"); f:SetToplevel(true)        -- above action bars and other addons
   f:EnableMouse(true)
   f:SetClampedToScreen(true)
   f:Hide()
@@ -36,7 +36,7 @@ local function build(who)
   local head = CreateFrame("Frame", nil, f)
   head:SetPoint("TOPLEFT", 1, -1); head:SetPoint("TOPRIGHT", -1, -1); head:SetHeight(44)
   head:SetFrameLevel(f:GetFrameLevel() + 20)
-  head.bg = K.Fill(head, C.head)
+  head.bg = K.RFill(head, C.head, 7, "top")
   local hl = K.Line(head, C.line); hl:SetPoint("BOTTOMLEFT"); hl:SetPoint("BOTTOMRIGHT")
   w.av = K.Avatar(head, 30); w.av:SetPoint("LEFT", 8, 0)
   local close = K.IconButton(head, "i_close", 24, function() PU.Close(w.who) end, "Close")
@@ -59,7 +59,9 @@ local function build(who)
   local body = K.Clip(f)
   body:SetPoint("TOPLEFT", head, "BOTTOMLEFT"); body:SetPoint("BOTTOMRIGHT", -1, 1)
   w.body = body
-  w.thread = P.Thread(body, { maxW = 220, onEscape = function() PU.Minimize(w.who) end })
+  w.thread = P.Thread(body, { maxW = 220, onEscape = function() PU.Minimize(w.who) end,
+    onTab = function(back) PU.Cycle(w, back) end,
+    onUserType = function() w.cycled = nil end })
   w.card = P.ProfileCard(body, {
     onFull = function() w:Side(true, "profile") end,
     onHistory = function() w:Side(true, "history") end,
@@ -79,7 +81,7 @@ local function build(who)
   -- the side panel (Profile | History), sliding out from behind the window
   local sideClip = K.Clip(UIParent)
   sideClip:SetSize(SIDE_W + 8, H)
-  sideClip:SetFrameStrata("MEDIUM")
+  sideClip:SetFrameStrata("HIGH")
   sideClip:SetFrameLevel(math.max(0, f:GetFrameLevel() - 1))
   sideClip:Hide()
   local side = K.Panel(sideClip, nil, false)
@@ -168,7 +170,7 @@ local function goesLeft()
 end
 local headsBox = CreateFrame("Frame", "CCMsgr_ChatHeads", UIParent)
 headsBox:SetSize(HEAD, HEAD)
-headsBox:SetFrameStrata("MEDIUM")
+headsBox:SetFrameStrata("HIGH")
 function PU.Layout()
   local a = anchor()
   local left = goesLeft()
@@ -322,6 +324,51 @@ function PU.Minimize(who, quiet)
   end)
 end
 function PU.Restore(who) return PU.Open(who, { focus = true }) end
+-- Tab in an empty box: on to the next person who whispered you (newest first). A chat that
+-- Tab itself opened closes again when you tab past it, so cycling leaves no trail of windows.
+local function recent()
+  local out, seen = {}, {}
+  local me = S.MsgName and S.MsgName(S.me)
+  for _, c in ipairs(S.Conversations and S:Conversations() or {}) do
+    local n = main(c.with)
+    local heard = false
+    for i = #(c.msgs or {}), math.max(1, #(c.msgs or {}) - 30), -1 do local m = c.msgs[i]; if m and m.who ~= S.me and (S.MsgName and S.MsgName(m.who or "") or m.who) ~= me then heard = true break end end
+    if n and heard and not seen[n] and not (S.MsgMuted and S.MsgMuted(n)) then
+      seen[n] = true
+      local lastIn = 0
+      for i = #(c.msgs or {}), 1, -1 do local m = c.msgs[i]; if m and (S.MsgName and S.MsgName(m.who or "") or m.who) ~= me then lastIn = m.time or 0 break end end
+      out[#out + 1] = { n, lastIn }
+    end
+  end
+  -- newest whisper to you first (pinned chats don't jump the queue)
+  table.sort(out, function(a, b) return a[2] > b[2] end)
+  local names = {}
+  for i = 1, math.min(12, #out) do names[i] = out[i][1] end
+  return names
+end
+PU.Recent = recent
+function PU.Cycle(w, back)
+  local list = recent()
+  if #list == 0 then return end
+  local idx = 0
+  for i, n in ipairs(list) do if n == w.who then idx = i break end end
+  local nxt
+  if idx == 0 then nxt = back and list[#list] or list[1]
+  else nxt = list[((idx - 1 + (back and -1 or 1)) % #list) + 1] end
+  if not nxt or nxt == w.who then return end
+  local was = PU.wins[nxt]
+  local wasOpen = was and was.shown and not was.mini
+  local wasHead = was and was.shown and was.mini
+  -- leaving a chat Tab opened: back to how it was (closed, or a head if it was one)
+  if w.cycled == "head" then PU.Minimize(w.who) elseif w.cycled then PU.Close(w.who) end
+  local nw = PU.Open(nxt, { focus = true })
+  if nw and not wasOpen then nw.cycled = wasHead and "head" or true end
+end
+-- a new message for a minimised chat: its head bounces
+function PU.Pulse(who)
+  local hd = PU.heads[main(who) or ""]
+  if hd and hd.holder:IsShown() and G().msgHeads ~= false then paintHead(main(who)); A.PopScale(hd.btn, true) end
+end
 function PU.IsViewing(who)
   local w = PU.wins[main(who)]
   return w and w.shown and not w.mini and w.frame:IsVisible() and true or false
@@ -340,7 +387,7 @@ local function buildInbox()
   f:Hide()
   local head = CreateFrame("Frame", nil, f)
   head:SetPoint("TOPLEFT", 1, -1); head:SetPoint("TOPRIGHT", -1, -1); head:SetHeight(32)
-  head.bg = K.Fill(head, C.head)
+  head.bg = K.RFill(head, C.head, 7, "top")
   local hl = K.Line(head, C.line); hl:SetPoint("BOTTOMLEFT"); hl:SetPoint("BOTTOMRIGHT")
   local t = K.Text(head, 13, C.accent); t:SetPoint("LEFT", 10, 0); t:SetText("Messenger")
   local full = K.Button(head, "Full view", 70, 22, function() PU.ToggleInbox(false); if own.FV then own.FV.Open() end end, "ghost")
@@ -371,13 +418,13 @@ local function inboxRow(i)
   if r then return r end
   r = CreateFrame("Button", nil, f.list)
   r:SetHeight(48)
-  r.hl = K.Fill(r, { 1, 1, 1, 0 })
+  r.hl = K.RFill(r, { 1, 1, 1, 0 }, 5)
   r.line = K.Line(r, K.C().line); r.line:SetPoint("BOTTOMLEFT"); r.line:SetPoint("BOTTOMRIGHT")
   r.av = K.Avatar(r, 32); r.av:SetPoint("LEFT", 9, 0)
   r.name = K.Text(r, 12); r.name:SetPoint("TOPLEFT", r.av, "TOPRIGHT", 9, -1); r.name:SetPoint("RIGHT", -40, 0)
   r.last = K.Text(r, 11, K.C().muted); r.last:SetPoint("TOPLEFT", r.name, "BOTTOMLEFT", 0, -3); r.last:SetPoint("RIGHT", -24, 0)
   r.time = K.Text(r, 10, K.C().dim); r.time:SetPoint("TOPRIGHT", -9, -9)
-  r.dot = r:CreateTexture(nil, "OVERLAY"); r.dot:SetSize(9, 9); r.dot:SetPoint("RIGHT", -10, -6); r.dot:SetTexture(UI.MEDIA .. "UI\\disc")
+  r.dot = r:CreateTexture(nil, "OVERLAY"); r.dot:SetSize(10, 10); r.dot:SetPoint("RIGHT", -10, -6); K.Tex(r.dot, UI.MEDIA .. "UI\\disc")
   r:SetScript("OnEnter", function(self) local c = K.C().sel; self.hl:SetColorTexture(c[1], c[2], c[3], 1) end)
   r:SetScript("OnLeave", function(self) self.hl:SetColorTexture(1, 1, 1, 0) end)
   r:SetScript("OnClick", function(self) if self.who then PU.Open(self.who, { focus = true }) end end)

@@ -4,7 +4,7 @@
 local _, own = ...
 local S = own.S          -- Command Center's S when it is installed, the Messenger's own otherwise
 if not S then return end  -- an older Command Center with the Messenger built in is running it (see Host.lua)
-if S.ModuleRev then S:ModuleRev("MessengerPrefs", 6) end
+if S.ModuleRev then S:ModuleRev("MessengerPrefs", 7) end
 local UI = own.UI          -- the Messenger's own UI kit (UI.lua), also inside Command Center
 
 S.MSG_PRESETS = {
@@ -224,13 +224,16 @@ function S:BuildMessengerSettings(parent, width)
     "Off: a round chat head with the count shows instead. You can change it for one person with the gear in their chat.")
   y = y - 26
   chk("Chat heads for minimised chats", 0, y, function() return g.msgHeads ~= false end, function(v) g.msgHeads = v and true or false; if own.PU then own.PU.Layout() end end)
-  chk("Hide whispers from your chat box", 230, y, function() return g.msgWhispersHideChat and true or false end, function(v) g.msgWhispersHideChat = v and true or false end,
+  chk("Hide whispers from your chat box", 230, y, function() return g.msgWhispersHideChat ~= false end, function(v) g.msgWhispersHideChat = v and true or false end,
     "They are all in the Messenger.")
   y = y - 26
   chk("Send \"Seen\" and \"typing...\"", 0, y, function() return g.msgSendSeen ~= false end, function(v) g.msgSendSeen = v and true or false; g.msgSendTyping = g.msgSendSeen end,
     "Players who also have CC Messenger see when you read their message and when you're typing. You see theirs either way.")
   chk("Record player history", 230, y, function() return g.msgHistory ~= false end, function(v) g.msgHistory = v and true or false end,
     "Trades, quests together, dungeons, raids, portals, summons and enchants with each player (History tab in their profile).")
+  y = y - 26
+  chk("/r and /w open the chat here", 0, y, function() return g.msgCatchWhispers ~= false end, function(v) g.msgCatchWhispers = v and true or false end,
+    "Start a whisper in the game's chat box (/r, /w name, Tab through recent names) and that person's chat opens in the Messenger instead. Not in combat.")
   y = y - 30
   f.checks = checks
   -- EllesmereUI installed: the Messenger's windows can take its look (Ellesmere.lua)
@@ -311,7 +314,7 @@ end
 
 function S:ShowMessengerSettings()
   if not prefsWin then
-    prefsWin = UI:Window("CC_MessengerSettings", "Messenger settings", 500, 540)
+    prefsWin = UI:Window("CC_MessengerSettings", "Messenger settings", 500, 566)
     prefsWin.body = S:BuildMessengerSettings(prefsWin, 450)
     prefsWin.body:SetPoint("TOPLEFT", 26, -40)
   end
@@ -334,7 +337,7 @@ local function buildToast()
   toast = CreateFrame("Button", "CC_MessageToast", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
   toast:SetSize(320, 70)
   toast:SetPoint("BOTTOMRIGHT", UIParent, "BOTTOMRIGHT", -24, 160)
-  toast:SetFrameStrata("HIGH")
+  toast:SetFrameStrata("DIALOG")   -- above the chat windows
   toast:SetClampedToScreen(true)
   UI:Backdrop(toast, { 0.05, 0.05, 0.06, 0.94 })
   toast.av = toast:CreateTexture(nil, "ARTWORK"); toast.av:SetSize(40, 40); toast.av:SetPoint("LEFT", 12, 0)

@@ -1,18 +1,116 @@
 -- CC Messenger look: the Questicus EllesmereUI theme for the new chat windows (pop-up chats,
 -- the Messages tab, profiles, history). Near-black panels, black title bars, grey lines,
--- the accent for titles and selections, gold names, square corners. With EllesmereUI
+-- the accent for titles and selections, gold names, slightly rounded corners (like Questicus). With EllesmereUI
 -- installed (and its look on for us, Ellesmere.lua) its accent, panel colour and font are used.
 -- A small widget kit (own.K) the new windows are built from.
 local _, own = ...
 local S = own.S
 if not S then return end
-if S.ModuleRev then S:ModuleRev("MessengerLook", 1) end
+if S.ModuleRev then S:ModuleRev("MessengerLook", 2) end
 local UI = own.UI
 local K = {}
 own.K = K
 
 local WHITE = "Interface\\Buttons\\WHITE8X8"
-local MASK = "Interface\\CharacterFrame\\TempPortraitAlphaMask"
+local MASK = UI.MEDIA .. "UI\\disc"                 -- 128 px circle, smooth when filtered
+
+-- smooth scaling: mipmapped filtering and no pixel snapping (round pictures, dots, icons, switches)
+function K.Smooth(t)
+  if t.SetSnapToPixelGrid then pcall(t.SetSnapToPixelGrid, t, false) end
+  if t.SetTexelSnappingBias then pcall(t.SetTexelSnappingBias, t, 0) end
+  return t
+end
+function K.Tex(t, file)
+  if not pcall(t.SetTexture, t, file, nil, nil, "TRILINEAR") then t:SetTexture(file) end
+  return K.Smooth(t)
+end
+
+-- rounded shapes: a 9-slice of Media\UI\rfill (fill) / redge1 (1 px outline), 24 px corner art in 64 px.
+-- corners: "all" (default), "top", "bottom", "none"; a square corner uses a solid piece instead.
+K.R = 6                                                    -- Questicus' corner size
+local RC = 24 / 64
+local SL = {
+  TL = { 0, RC, 0, RC }, T = { RC, 1 - RC, 0, RC }, TR = { 1 - RC, 1, 0, RC },
+  L = { 0, RC, RC, 1 - RC }, C = { RC, 1 - RC, RC, 1 - RC }, R = { 1 - RC, 1, RC, 1 - RC },
+  BL = { 0, RC, 1 - RC, 1 }, B = { RC, 1 - RC, 1 - RC, 1 }, BR = { 1 - RC, 1, 1 - RC, 1 },
+}
+local ROUNDED = { all = { TL = 1, TR = 1, BL = 1, BR = 1 }, top = { TL = 1, TR = 1 }, bottom = { BL = 1, BR = 1 }, none = {} }
+local function slices(f, file, layer, sub, r, corners, inset, isEdge)
+  local o = { f = f, r = r or K.R, inset = inset or 0, t = {} }
+  local round = ROUNDED[corners or "all"] or ROUNDED.all
+  for k, tc in pairs(SL) do
+    if not (isEdge and k == "C") then
+      local t = f:CreateTexture(nil, layer, nil, sub)
+      if k:len() == 2 and not round[k] then
+        if isEdge then t:SetTexture(nil) else t:SetTexture(WHITE) end   -- square corner
+      else
+        K.Tex(t, file); t:SetTexCoord(tc[1], tc[2], tc[3], tc[4])
+      end
+      o.t[k] = t
+    end
+  end
+  -- square corners of an outline: plain lines along the two sides
+  if isEdge then
+    for k in pairs(ROUNDED.all) do
+      if not round[k] then
+        local a = f:CreateTexture(nil, layer, nil, sub); a:SetTexture(WHITE)
+        local b = f:CreateTexture(nil, layer, nil, sub); b:SetTexture(WHITE)
+        o.sq = o.sq or {}; o.sq[#o.sq + 1] = { k, a, b }
+      end
+    end
+  end
+  function o:Layout()
+    local w, h = self.f:GetWidth() or 0, self.f:GetHeight() or 0
+    local rr = self.r
+    if w > 0 and h > 0 then rr = math.max(1, math.min(rr, math.floor(math.min(w, h) / 2))) end
+    local T, i = self.t, self.inset
+    local function P(t, ...) if t then t:ClearAllPoints(); t:SetPoint(...) end end
+    P(T.TL, "TOPLEFT", self.f, "TOPLEFT", i, -i); T.TL:SetSize(rr, rr)
+    P(T.TR, "TOPRIGHT", self.f, "TOPRIGHT", -i, -i); T.TR:SetSize(rr, rr)
+    P(T.BL, "BOTTOMLEFT", self.f, "BOTTOMLEFT", i, i); T.BL:SetSize(rr, rr)
+    P(T.BR, "BOTTOMRIGHT", self.f, "BOTTOMRIGHT", -i, i); T.BR:SetSize(rr, rr)
+    for _, k in ipairs({ "T", "B", "L", "R", "C" }) do if T[k] then T[k]:ClearAllPoints() end end
+    T.T:SetPoint("TOPLEFT", T.TL, "TOPRIGHT"); T.T:SetPoint("BOTTOMRIGHT", T.TR, "BOTTOMLEFT")
+    T.B:SetPoint("TOPLEFT", T.BL, "TOPRIGHT"); T.B:SetPoint("BOTTOMRIGHT", T.BR, "BOTTOMLEFT")
+    T.L:SetPoint("TOPLEFT", T.TL, "BOTTOMLEFT"); T.L:SetPoint("BOTTOMRIGHT", T.BL, "TOPRIGHT")
+    T.R:SetPoint("TOPLEFT", T.TR, "BOTTOMLEFT"); T.R:SetPoint("BOTTOMRIGHT", T.BR, "TOPRIGHT")
+    if T.C then T.C:SetPoint("TOPLEFT", T.TL, "BOTTOMRIGHT"); T.C:SetPoint("BOTTOMRIGHT", T.BR, "TOPLEFT") end
+    for _, q in ipairs(self.sq or {}) do
+      local k, a, b = q[1], q[2], q[3]
+      local c = T[k]
+      local top, left = k:sub(1, 1) == "T", k:sub(2, 2) == "L"
+      a:ClearAllPoints(); b:ClearAllPoints()
+      a:SetPoint(top and "TOP" or "BOTTOM", c, top and "TOP" or "BOTTOM"); a:SetPoint(left and "LEFT" or "RIGHT", c, left and "LEFT" or "RIGHT"); a:SetSize(rr, 1)
+      b:SetPoint(top and "TOP" or "BOTTOM", c, top and "TOP" or "BOTTOM"); b:SetPoint(left and "LEFT" or "RIGHT", c, left and "LEFT" or "RIGHT"); b:SetSize(1, rr)
+    end
+  end
+  -- the same calls a plain texture takes, so skins don't care which it is
+  function o:SetColorTexture(r1, g1, b1, a1)
+    for _, t in pairs(self.t) do t:SetVertexColor(r1, g1, b1, a1 or 1) end
+    for _, q in ipairs(self.sq or {}) do q[2]:SetVertexColor(r1, g1, b1, a1 or 1); q[3]:SetVertexColor(r1, g1, b1, a1 or 1) end
+  end
+  o.SetVertexColor = o.SetColorTexture
+  function o:Color(c) self:SetColorTexture(c[1], c[2], c[3], c[4] or 1) end
+  function o:SetShown(v) for _, t in pairs(self.t) do t:SetShown(v) end; for _, q in ipairs(self.sq or {}) do q[2]:SetShown(v); q[3]:SetShown(v) end end
+  function o:Show() self:SetShown(true) end
+  function o:Hide() self:SetShown(false) end
+  function o:SetRadius(r2) self.r = r2; self:Layout() end
+  o:Layout()
+  if f.HookScript then f:HookScript("OnSizeChanged", function() o:Layout() end) end
+  return o
+end
+-- rounded fill (answers SetColorTexture like a texture)
+function K.RFill(f, col, r, corners, layer, sub, inset)
+  local o = slices(f, UI.MEDIA .. "UI\\rfill", layer or "BACKGROUND", sub or 0, r, corners, inset)
+  o:SetColorTexture(col[1], col[2], col[3], col[4] or 1)
+  return o
+end
+-- rounded 1 px outline (answers :Color(c) like K.Border)
+function K.REdge(f, col, r, corners, inset)
+  local o = slices(f, UI.MEDIA .. "UI\\redge1", "BORDER", 0, r, corners, inset, true)
+  o:Color(col)
+  return o
+end
 
 -- colours -----------------------------------------------------------------
 local function c3(r, g, b, a) return { r, g, b, a or 1 } end
@@ -111,13 +209,12 @@ end
 -- a panel: fill + black edge (+ a soft shadow when `shadow`)
 function K.Panel(parent, name, shadow)
   local f = CreateFrame("Frame", name, parent)
-  f.bg = K.Fill(f, K.C().panel)
-  f.edge = K.Border(f, K.C().edge)
+  f.bg = K.RFill(f, K.C().panel, 8)
+  f.edge = K.REdge(f, K.C().edge, 8)
   if shadow then
-    local s = f:CreateTexture(nil, "BACKGROUND", nil, -8)
-    s:SetPoint("TOPLEFT", -6, 6); s:SetPoint("BOTTOMRIGHT", 6, -8)
-    s:SetColorTexture(0, 0, 0, 0.45)
-    f.shadow = s
+    -- a soft rounded shadow just outside the panel
+    f.shadow = slices(f, UI.MEDIA .. "UI\\rfill", "BACKGROUND", -8, 14, "all", -6)
+    f.shadow:SetColorTexture(0, 0, 0, 0.4)
   end
   K.Skin(f, function(self, C) self.bg:SetColorTexture(C.panel[1], C.panel[2], C.panel[3], C.panel[4]) end)
   return f
@@ -140,8 +237,8 @@ function K.Button(parent, text, w, h, onClick, style)
   local b = CreateFrame("Button", nil, parent)
   b:SetSize(w or 80, h or 22)
   b.style = style or "normal"
-  b.bg = K.Fill(b, K.C().btnBg)
-  b.edge = K.Border(b, K.C().line)
+  b.bg = K.RFill(b, K.C().btnBg, 5)
+  b.edge = K.REdge(b, K.C().line, 5)
   b.fs = K.Text(b, 12)
   b.fs:SetPoint("CENTER", 0, 0); b.fs:SetJustifyH("CENTER")
   b.fs:SetText(text or "")
@@ -177,10 +274,10 @@ end
 function K.IconButton(parent, icon, size, onClick, tip)
   local b = CreateFrame("Button", nil, parent)
   b:SetSize(size or 22, size or 22)
-  b.hl = K.Fill(b, { 1, 1, 1, 0 })
+  b.hl = K.RFill(b, { 1, 1, 1, 0 }, 5)
   b.icon = b:CreateTexture(nil, "ARTWORK")
   b.icon:SetPoint("CENTER"); b.icon:SetSize((size or 22) - 8, (size or 22) - 8)
-  if icon then b.icon:SetTexture(UI.MEDIA .. "UI\\" .. icon) end
+  if icon then K.Tex(b.icon, UI.MEDIA .. "UI\\" .. icon) end
   b.tip = tip
   local function paint(self)
     local C = K.C()
@@ -205,7 +302,7 @@ function K.GlyphButton(parent, glyph, size, onClick, tip)
     local t = b:CreateTexture(nil, "ARTWORK"); t:SetSize(9, 2); t:SetPoint("CENTER", 0, -1); t:SetColorTexture(1, 1, 1, 1)
     b.icon = t
   elseif glyph == "back" then
-    b.icon:SetTexture(UI.MEDIA .. "UI\\i_down"); b.icon:SetRotation(math.pi / 2)
+    K.Tex(b.icon, UI.MEDIA .. "UI\\i_down"); b.icon:SetRotation(math.pi / 2)
   end
   b:Paint()
   return b
@@ -217,20 +314,25 @@ function K.Avatar(parent, size)
   a:SetSize(size, size)
   a.tex = a:CreateTexture(nil, "ARTWORK")
   a.tex:SetAllPoints()
+  K.Smooth(a.tex)
   if a.CreateMaskTexture then
     local m = a:CreateMaskTexture()
-    m:SetTexture(MASK, "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
+    if not pcall(m.SetTexture, m, MASK, "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE", "TRILINEAR") then
+      m:SetTexture(MASK, "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
+    end
     m:SetAllPoints(a.tex)
     a.tex:AddMaskTexture(m)
     a.mask = m
   end
+  -- online dot: even sizes keep the circle centred on whole pixels
   local d = math.max(8, math.floor(size * 0.3))
-  a.dotBg = a:CreateTexture(nil, "OVERLAY", nil, 6); a.dotBg:SetSize(d + 3, d + 3); a.dotBg:SetPoint("BOTTOMRIGHT", 1, -1)
-  a.dotBg:SetTexture(UI.MEDIA .. "UI\\disc"); a.dotBg:SetVertexColor(0.07, 0.07, 0.06, 1)
+  if d % 2 == 1 then d = d + 1 end
+  a.dotBg = a:CreateTexture(nil, "OVERLAY", nil, 6); a.dotBg:SetSize(d + 4, d + 4); a.dotBg:SetPoint("BOTTOMRIGHT", 1, -1)
+  K.Tex(a.dotBg, UI.MEDIA .. "UI\\disc"); a.dotBg:SetVertexColor(0.07, 0.07, 0.06, 1)
   a.dot = a:CreateTexture(nil, "OVERLAY", nil, 7); a.dot:SetSize(d, d); a.dot:SetPoint("CENTER", a.dotBg, "CENTER")
-  a.dot:SetTexture(UI.MEDIA .. "UI\\disc")
+  K.Tex(a.dot, UI.MEDIA .. "UI\\disc")
   a.badge = CreateFrame("Frame", nil, a); a.badge:SetSize(16, 16); a.badge:SetPoint("TOPRIGHT", 4, 4); a.badge:SetFrameLevel(a:GetFrameLevel() + 3)
-  a.badge.bg = a.badge:CreateTexture(nil, "ARTWORK"); a.badge.bg:SetAllPoints(); a.badge.bg:SetTexture(UI.MEDIA .. "UI\\disc")
+  a.badge.bg = a.badge:CreateTexture(nil, "ARTWORK"); a.badge.bg:SetAllPoints(); K.Tex(a.badge.bg, UI.MEDIA .. "UI\\disc")
   a.badge.fs = K.Text(a.badge, 10); a.badge.fs:SetPoint("CENTER", 0, 0); a.badge.fs:SetJustifyH("CENTER")
   a.badge:Hide()
   function a:SetPerson(name, showDot)
@@ -260,9 +362,9 @@ end
 -- a little on/off switch
 function K.Switch(parent, get, set)
   local b = CreateFrame("Button", nil, parent)
-  b:SetSize(30, 16)
-  b.track = b:CreateTexture(nil, "ARTWORK"); b.track:SetAllPoints(); b.track:SetTexture(UI.MEDIA .. "UI\\pill")
-  b.knob = b:CreateTexture(nil, "OVERLAY"); b.knob:SetSize(12, 12); b.knob:SetTexture(UI.MEDIA .. "UI\\disc")
+  b:SetSize(32, 18)
+  b.track = K.RFill(b, { 0.2, 0.2, 0.2, 1 }, 9, "all", "ARTWORK")      -- a smooth pill: rounded ends of half its height
+  b.knob = b:CreateTexture(nil, "OVERLAY"); b.knob:SetSize(14, 14); K.Tex(b.knob, UI.MEDIA .. "UI\\disc")
   function b:Refresh()
     local C = K.C()
     local on = get() and true or false
@@ -280,8 +382,8 @@ end
 function K.Edit(parent, w, h, hint)
   local box = CreateFrame("Frame", nil, parent)
   box:SetSize(w or 120, h or 24)
-  box.bg = K.Fill(box, K.C().field)
-  box.edge = K.Border(box, K.C().line)
+  box.bg = K.RFill(box, K.C().field, 5)
+  box.edge = K.REdge(box, K.C().line, 5)
   local e = CreateFrame("EditBox", nil, box)
   e:SetPoint("TOPLEFT", 8, 0); e:SetPoint("BOTTOMRIGHT", -8, 0)
   e:SetFontObject(K.FontObj(12)); e:SetAutoFocus(false); e:SetTextColor(1, 1, 1, 1)

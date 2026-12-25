@@ -7,7 +7,7 @@
 local _, own = ...
 local S = own.S
 if not S then return end
-if S.ModuleRev then S:ModuleRev("MessengerFullView", 1) end
+if S.ModuleRev then S:ModuleRev("MessengerFullView", 2) end
 local UI, K, A, P = own.UI, own.K, own.A, own.P
 local FV = {}
 own.FV = FV
@@ -21,7 +21,7 @@ local f    -- the view
 local function build()
   local C = K.C()
   f = K.Panel(UIParent, "CCMsgr_FullView", false)
-  f:SetFrameStrata("MEDIUM")
+  f:SetFrameStrata("HIGH")
   f:EnableMouse(true)
   f:Hide()
   -- left: chats -------------------------------------------------------------
@@ -58,7 +58,7 @@ local function build()
   local head = CreateFrame("Frame", nil, right)
   head:SetPoint("TOPLEFT"); head:SetPoint("TOPRIGHT"); head:SetHeight(46)
   head:SetFrameLevel(right:GetFrameLevel() + 30)
-  head.bg = K.Fill(head, C.head)
+  head.bg = K.RFill(head, C.head, 7, "top")
   local hl = K.Line(head, C.line); hl:SetPoint("BOTTOMLEFT"); hl:SetPoint("BOTTOMRIGHT")
   K.Skin(head, function(self, c) self.bg:SetColorTexture(c.head[1], c.head[2], c.head[3], 1) end)
   f.back = K.GlyphButton(head, "back", 26, function() FV.ShowList() end, "Your chats")
@@ -103,7 +103,7 @@ local function build()
   local full = CreateFrame("Frame", nil, right)
   full:SetFrameLevel(right:GetFrameLevel() + 40)
   full:SetPoint("TOPLEFT"); full:SetPoint("BOTTOMRIGHT")
-  full.bg = K.Fill(full, C.panel)
+  full.bg = K.RFill(full, C.panel, 7)
   K.Skin(full, function(self, c) self.bg:SetColorTexture(c.panel[1], c.panel[2], c.panel[3], 1) end)
   full:EnableMouse(true)
   full:Hide()
@@ -146,14 +146,14 @@ local function row(i)
   r = CreateFrame("Button", nil, f.rowsBox.child)
   r:SetHeight(52)
   r:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-  r.bg = K.Fill(r, { 1, 1, 1, 0 })
+  r.bg = K.RFill(r, { 1, 1, 1, 0 }, 5)
   r.sel = r:CreateTexture(nil, "ARTWORK"); r.sel:SetWidth(2); r.sel:SetPoint("TOPLEFT"); r.sel:SetPoint("BOTTOMLEFT")
   r.av = K.Avatar(r, 34); r.av:SetPoint("LEFT", 10, 0)
   r.name = K.Text(r, 12); r.name:SetPoint("TOPLEFT", r.av, "TOPRIGHT", 9, -1); r.name:SetPoint("RIGHT", -44, 0)
   r.time = K.Text(r, 10, C.dim); r.time:SetPoint("TOPRIGHT", -10, -10)
   r.last = K.Text(r, 11, C.muted); r.last:SetPoint("TOPLEFT", r.name, "BOTTOMLEFT", 0, -4); r.last:SetPoint("RIGHT", -24, 0)
-  r.dot = r:CreateTexture(nil, "OVERLAY"); r.dot:SetSize(9, 9); r.dot:SetPoint("RIGHT", -10, -7); r.dot:SetTexture(UI.MEDIA .. "UI\\disc")
-  r.pin = r:CreateTexture(nil, "OVERLAY"); r.pin:SetSize(10, 10); r.pin:SetPoint("RIGHT", r.time, "LEFT", -4, 0); r.pin:SetTexture(UI.MEDIA .. "UI\\i_up")
+  r.dot = r:CreateTexture(nil, "OVERLAY"); r.dot:SetSize(10, 10); r.dot:SetPoint("RIGHT", -10, -7); K.Tex(r.dot, UI.MEDIA .. "UI\\disc")
+  r.pin = r:CreateTexture(nil, "OVERLAY"); r.pin:SetSize(10, 10); r.pin:SetPoint("RIGHT", r.time, "LEFT", -4, 0); K.Tex(r.pin, UI.MEDIA .. "UI\\i_up")
   r:SetScript("OnEnter", function(self) if self.who ~= f.who then local c = K.C().sel; self.bg:SetColorTexture(c[1], c[2], c[3], 0.6) end end)
   r:SetScript("OnLeave", function(self) if self.who ~= f.who then self.bg:SetColorTexture(1, 1, 1, 0) end end)
   r:SetScript("OnClick", function(self, btn)
