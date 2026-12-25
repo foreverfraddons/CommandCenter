@@ -9,7 +9,7 @@
 local _, own = ...
 local S = own.S
 if not S then return end
-if S.ModuleRev then S:ModuleRev("MessengerFind", 2) end
+if S.ModuleRev then S:ModuleRev("MessengerFind", 3) end
 local UI, K, A, P = own.UI, own.K, own.A, own.P
 local F = {}
 own.F = F
@@ -191,7 +191,7 @@ local function build()
     b:SetPoint("TOPLEFT", f.svcL, "BOTTOMLEFT", col * (sz + 3), -6 - row * (sz + 3))
     b.bg = K.RFill(b, C.card, 5)
     b.ic = b:CreateTexture(nil, "ARTWORK"); b.ic:SetPoint("TOPLEFT", 3, -3); b.ic:SetPoint("BOTTOMRIGHT", -3, 3)
-    K.Tex(b.ic, "Interface\\Icons\\" .. sv.icon); b.ic:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+    b.ic:SetTexture("Interface\\Icons\\" .. sv.icon); b.ic:SetTexCoord(0.08, 0.92, 0.08, 0.92)
     b.edge = K.REdge(b, C.line, 5)
     b.id, b.name = sv.id, sv.name
     b:SetScript("OnClick", function(self) f.svc = (f.svc ~= self.id) and self.id or nil; F.Render() end)
@@ -243,7 +243,8 @@ function F.Render()
     local on = win.svc == b.id
     b.edge:Color(on and C.accent or C.line)
     b.bg:SetColorTexture((on and C.sel or C.card)[1], (on and C.sel or C.card)[2], (on and C.sel or C.card)[3], 1)
-    b.ic:SetDesaturated(win.svc ~= nil and not on)
+    local dim = win.svc ~= nil and not on          -- (dimmed by colour, not desaturated)
+    b.ic:SetVertexColor(dim and 0.4 or 1, dim and 0.4 or 1, dim and 0.4 or 1, 1)
   end
   local q = S.Trim and S.Trim(win.search.edit:GetText() or "") or (win.search.edit:GetText() or "")
   local list = F.Search(q, win.svc)
@@ -286,12 +287,17 @@ function F.Toggle(want)
     if own.PU and own.PU.ToggleInbox and own.PU.inbox and own.PU.inbox:IsShown() then own.PU.ToggleInbox(false) end
     local b = own.PU and own.PU.findBubble
     win:ClearAllPoints()
-    if b and b:IsVisible() then
-      local cx, cy = b:GetCenter()
-      local right = (cx or 0) > (UIParent:GetWidth() or 1920) / 2
-      local up = (cy or 0) <= (UIParent:GetHeight() or 1080) / 2       -- top half: open downward
-      local h = right and "RIGHT" or "LEFT"
-      if up then win:SetPoint("BOTTOM" .. h, b, "TOP" .. h, 0, 8) else win:SetPoint("TOP" .. h, b, "BOTTOM" .. h, 0, -8) end
+    local l, bt, bw, bh
+    if b and b:IsVisible() then l, bt, bw, bh = b:GetRect() end
+    if l and bw then
+      -- placed by screen position beside the bubble (not anchored to it)
+      local sc = (b:GetEffectiveScale() or 1) / (UIParent:GetEffectiveScale() or 1)
+      l, bt, bw, bh = l * sc, bt * sc, bw * sc, bh * sc
+      local right = l + bw / 2 > (UIParent:GetWidth() or 1920) / 2
+      local up = bt + bh / 2 <= (UIParent:GetHeight() or 1080) / 2       -- top half: open downward
+      local x = right and (l + bw) or l
+      local y = up and (bt + bh + 8) or (bt - 8)
+      win:SetPoint((up and "BOTTOM" or "TOP") .. (right and "RIGHT" or "LEFT"), UIParent, "BOTTOMLEFT", x, y)
     else win:SetPoint("CENTER", UIParent, "CENTER", 0, 0) end
     A.Rebase(win)
     win:Show(); F.Render(); win:Hide()

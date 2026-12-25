@@ -6,7 +6,7 @@
 local _, own = ...
 local S = own.S
 if not S then return end
-if S.ModuleRev then S:ModuleRev("MessengerLook", 4) end
+if S.ModuleRev then S:ModuleRev("MessengerLook", 5) end
 local UI = own.UI
 local K = {}
 own.K = K
@@ -24,9 +24,13 @@ function K.Smooth(t)
   if t.SetTexelSnappingBias then pcall(t.SetTexelSnappingBias, t, 0) end
   return t
 end
+-- (the smooth filter only on the Messenger's own images: game textures (icons, Interface\Common)
+-- are set plainly - a client crash came from the Find panel's filtered + desaturated game icons)
 function K.Tex(t, file)
-  if not pcall(t.SetTexture, t, file, nil, nil, "TRILINEAR") then t:SetTexture(file) end
-  return K.Smooth(t)
+  local own = type(file) == "string" and file:sub(1, #UI.MEDIA) == UI.MEDIA
+  if not own or not pcall(t.SetTexture, t, file, nil, nil, "TRILINEAR") then t:SetTexture(file) end
+  if own then K.Smooth(t) end
+  return t
 end
 
 -- rounded shapes: a 9-slice of Media\UI\rfill (fill) / redge1 (1 px outline), 24 px corner art in 64 px.
