@@ -6,7 +6,7 @@
 local _, own = ...
 local S = own.S
 if not S then return end
-if S.ModuleRev then S:ModuleRev("MessengerPopups", 3) end
+if S.ModuleRev then S:ModuleRev("MessengerPopups", 4) end
 local UI, K, A, P = own.UI, own.K, own.A, own.P
 local PU = { wins = {}, order = {}, heads = {} }
 own.PU = PU
@@ -52,7 +52,9 @@ local function build(who)
   nameBtn:SetScript("OnClick", function() w:Toggle("card") end)
   nameBtn:SetScript("OnEnter", function() local c = K.C().gold; w.name:SetTextColor(c[1], c[2], c[3]) end)
   nameBtn:SetScript("OnLeave", function() local c = K.C().accent; w.name:SetTextColor(c[1], c[2], c[3]) end)
-  head:EnableMouse(true); head:RegisterForDrag("LeftButton")
+  head:EnableMouse(true)
+  PU.DragOn(head); PU.DragOn(nameBtn)
+  nameBtn:SetScript("OnClick", function() if PU.draggedAt and GetTime() - PU.draggedAt < 0.25 then return end; w:Toggle("card") end)
   w.head = head
   K.Skin(head, function(self, c) self.bg:SetColorTexture(c.head[1], c.head[2], c.head[3], 1) end)
   -- body: the chat, and the drop-downs inside a clip box so they slide in from the title bar
@@ -168,12 +170,152 @@ local function goesLeft()
   local cx = select(1, a:GetCenter())
   return cx and cx > (UIParent:GetWidth() or 1920) / 2
 end
+-- chat heads: their size can be changed (Ctrl + mouse wheel on a head or the search bubble, or settings)
+local function headSize() local n = tonumber(G().msgHeadSize) or HEAD; return math.max(28, math.min(72, n)) end
+PU.HeadSize = headSize
+local function uiCenter(fr)
+  local x, y = fr:GetCenter()
+  if not x then return nil end
+  local s = (fr:GetEffectiveScale() or 1) / (UIParent:GetEffectiveScale() or 1)
+  return x * s, y * s
+end
 local headsBox = CreateFrame("Frame", "CCMsgr_ChatHeads", UIParent)
 headsBox:SetSize(HEAD, HEAD)
 headsBox:SetFrameStrata("HIGH")
+headsBox:SetMovable(true); headsBox:SetClampedToScreen(true)
+if headsBox.SetDontSavePosition then pcall(headsBox.SetDontSavePosition, headsBox, true) end
+PU.headsBox = headsBox
+
+-- the whole dock (windows + heads + the search bubble) can be dragged anywhere: by a head, the
+-- bubble or a window's title bar. Saved as the heads column's bottom-left (g.msgDockPos);
+-- right-click the bubble -> "Put back beside the chat box".
+local function dockPos() local p = G().msgDockPos; if type(p) == "table" and tonumber(p[1]) and tonumber(p[2]) then return p end end
+PU.DockPos = dockPos
+local function uiBottomLeft(fr)
+  local l, b = fr:GetLeft(), fr:GetBottom()
+  if not l then return nil end
+  local s = (fr:GetEffectiveScale() or 1) / (UIParent:GetEffectiveScale() or 1)
+  return l * s, b * s
+end
+local dragging
+function PU.StartDrag()
+  if dragging or (InCombatLockdown and InCombatLockdown() and false) then return end
+  if not dockPos() then
+    local x, y = uiBottomLeft(headsBox)
+    if not x then return end
+    -- keep the windows on the side they're on now (beside the chat box they sit before the heads)
+    G().msgDockPos = { math.floor(x + 0.5), math.floor(y + 0.5), not goesLeft() }
+    PU.Layout()
+  end
+  dragging = true
+  headsBox:StartMoving()
+  -- let go anywhere (or the handle hid): stop
+  headsBox:SetScript("OnUpdate", function() if not (IsMouseButtonDown and IsMouseButtonDown("LeftButton")) then PU.StopDrag() end end)
+end
+function PU.StopDrag()
+  if not dragging then return end
+  dragging = false
+  headsBox:SetScript("OnUpdate", nil)
+  headsBox:StopMovingOrSizing()
+  if headsBox.SetUserPlaced then pcall(headsBox.SetUserPlaced, headsBox, false) end
+  local x, y = uiBottomLeft(headsBox)
+  if x then
+    local old = dockPos()
+    local side = old and old[3]
+    if side == nil then side = x + headSize() / 2 > (UIParent:GetWidth() or 1920) / 2 end
+    -- no room for the windows on that side: the other side
+    if side and x < W + 20 then side = false
+    elseif not side and x + headSize() + W + 20 > (UIParent:GetWidth() or 1920) then side = true end
+    G().msgDockPos = { math.floor(x + 0.5), math.floor(y + 0.5), side }
+  end
+  PU.draggedAt = GetTime()
+  PU.Layout()
+end
+function PU.ResetDock() G().msgDockPos = nil; PU.Layout() end
+local function justDragged() return PU.draggedAt and GetTime() - PU.draggedAt < 0.25 end
+local function dragOn(fr)
+  if fr.RegisterForDrag then fr:RegisterForDrag("LeftButton") end
+  fr:SetScript("OnDragStart", function() PU.StartDrag() end)
+  fr:SetScript("OnDragStop", function() PU.StopDrag() end)
+  if fr.HookScript then fr:HookScript("OnHide", function() PU.StopDrag() end) end
+end
+PU.DragOn = dragOn
+local function wheelOn(fr)
+  fr:EnableMouseWheel(true)
+  fr:SetScript("OnMouseWheel", function(_, d)
+    if not (IsControlKeyDown and IsControlKeyDown()) then return end
+    G().msgHeadSize = math.max(28, math.min(72, headSize() + (d > 0 and 4 or -4)))
+    PU.Layout()
+  end)
+end
+
+-- the search bubble: always there (setting msgFindBubble), a magnifying glass to message someone
+-- new or find who offers a service (Find.lua)
+local find = CreateFrame("Button", "CCMsgr_FindBubble", headsBox)
+find:SetSize(HEAD, HEAD)
+find:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+find.bg = find:CreateTexture(nil, "BACKGROUND"); find.bg:SetAllPoints(); K.Tex(find.bg, UI.MEDIA .. "UI\\disc")
+find.ring = find:CreateTexture(nil, "BORDER"); find.ring:SetAllPoints(); K.Tex(find.ring, UI.MEDIA .. "UI\\ring")
+find.icon = find:CreateTexture(nil, "ARTWORK"); find.icon:SetPoint("CENTER"); K.Tex(find.icon, "Interface\\Common\\UI-Searchbox-Icon")
+local function paintFind()
+  local C = K.C()
+  local over = find:IsMouseOver() or find.active
+  find.bg:SetVertexColor(over and C.sel[1] or C.head[1], over and C.sel[2] or C.head[2], over and C.sel[3] or C.head[3], 0.96)
+  find.ring:SetVertexColor((over and C.accent or C.line)[1], (over and C.accent or C.line)[2], (over and C.accent or C.line)[3], 1)
+  find.icon:SetVertexColor(C.btn[1], C.btn[2], C.btn[3], 1)
+end
+PU.findBubble = find
+function PU.SetFindActive(on) find.active = on and true or false; paintFind() end
+find:SetScript("OnEnter", function(self)
+  paintFind()
+  GameTooltip:SetOwner(self, "ANCHOR_TOP")
+  GameTooltip:AddLine("Find someone", 1, 0.82, 0)
+  GameTooltip:AddLine("Message someone new, or find who offers a service (portals, summons, enchanting...).", 1, 1, 1, true)
+  GameTooltip:AddLine("Drag to move the chats. Ctrl + mouse wheel: bigger / smaller.", 0.65, 0.65, 0.65, true)
+  GameTooltip:Show()
+end)
+find:SetScript("OnLeave", function() paintFind(); GameTooltip:Hide() end)
+find:SetScript("OnClick", function(self, btn)
+  if justDragged() then return end
+  if btn == "RightButton" then
+    UI:Menu(nil, {
+      { text = "Messenger", title = true },
+      { text = "Find someone", func = function() if own.F then own.F.Toggle(true) end end },
+      { text = "Your chats", func = function() PU.ToggleInbox(true, find) end },
+      { text = "Put back beside the chat box", disabled = not dockPos(), func = function() PU.ResetDock() end },
+      { text = "Bigger", func = function() G().msgHeadSize = math.min(72, headSize() + 6); PU.Layout() end },
+      { text = "Smaller", func = function() G().msgHeadSize = math.max(28, headSize() - 6); PU.Layout() end },
+    })
+  elseif own.F then own.F.Toggle() end
+end)
+dragOn(find); wheelOn(find)
+K.Skin(find, function() paintFind() end)
+
+local function sizeHead(hd, hs)
+  if hd.size == hs then return end
+  hd.size = hs
+  hd.holder:SetSize(hs, hs); hd.btn:SetSize(hs, hs); hd.btn.av:Resize(hs)
+end
 function PU.Layout()
   local a = anchor()
-  local left = goesLeft()
+  local hs = headSize()
+  local dp = dockPos()
+  local left
+  if dp then
+    if dp[3] ~= nil then left = dp[3] and true or false else left = dp[1] + hs / 2 > (UIParent:GetWidth() or 1920) / 2 end
+  else left = goesLeft() end
+  -- heads column first (its size), so windows can sit beside it when it was moved
+  local heads = {}
+  for _, who in ipairs(PU.order) do
+    local hd, w = PU.heads[who], PU.wins[who]
+    if hd and w and w.mini and w.shown and G().msgHeads ~= false then heads[#heads + 1] = hd
+    elseif hd then hd.holder:Hide() end
+  end
+  local showFind = G().msgFindBubble ~= false
+  local slots = #heads + (showFind and 1 or 0)
+  headsBox:SetSize(hs, math.max(hs, slots * (hs + 8) - 8))
+  if dp and not dragging then headsBox:ClearAllPoints(); headsBox:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", dp[1], dp[2]) end
+  local ref = dp and headsBox or a
   local x = 8
   for _, who in ipairs(PU.order) do
     local w = PU.wins[who]
@@ -181,12 +323,12 @@ function PU.Layout()
       local f = w.frame
       local offset = x
       if w.sideOpen and ((w.sideDir == "left") == (not left)) then
-        -- the side panel opens toward the chat box: push this window out past it
+        -- the side panel opens toward the chat box / the heads: push this window out past it
         offset = x + SIDE_W + 8
       end
       f:ClearAllPoints()
-      if a then
-        if left then f:SetPoint("BOTTOMRIGHT", a, "BOTTOMLEFT", -offset, 0) else f:SetPoint("BOTTOMLEFT", a, "BOTTOMRIGHT", offset, 0) end
+      if ref then
+        if left then f:SetPoint("BOTTOMRIGHT", ref, "BOTTOMLEFT", -offset, 0) else f:SetPoint("BOTTOMLEFT", ref, "BOTTOMRIGHT", offset, 0) end
       else
         f:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", 380 + offset, 40)
       end
@@ -194,34 +336,43 @@ function PU.Layout()
       x = offset + W + 8 + ((w.sideOpen and w.sideDir == (left and "left" or "right")) and (SIDE_W + 8) or 0)
     end
   end
-  headsBox:ClearAllPoints()
-  if a then
-    if left then headsBox:SetPoint("BOTTOMRIGHT", a, "BOTTOMLEFT", -x, 0) else headsBox:SetPoint("BOTTOMLEFT", a, "BOTTOMRIGHT", x, 0) end
-  else headsBox:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", 380 + x, 40) end
+  if not dp then
+    headsBox:ClearAllPoints()
+    if a then
+      if left then headsBox:SetPoint("BOTTOMRIGHT", a, "BOTTOMLEFT", -x, 0) else headsBox:SetPoint("BOTTOMLEFT", a, "BOTTOMRIGHT", x, 0) end
+    else headsBox:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", 380 + x, 40) end
+  end
+  -- the search bubble at the bottom, heads stacked above it
   local n = 0
-  for _, who in ipairs(PU.order) do
-    local hd = PU.heads[who]
-    local w = PU.wins[who]
-    if hd and w and w.mini and G().msgHeads ~= false then
-      hd.holder:ClearAllPoints(); hd.holder:SetPoint("BOTTOM", headsBox, "BOTTOM", 0, n * (HEAD + 8)); hd.holder:Show()
-      n = n + 1
-    elseif hd then hd.holder:Hide() end
+  if find.size ~= hs then
+    find.size = hs
+    find:SetSize(hs, hs); find.icon:SetSize(math.floor(hs * 0.42), math.floor(hs * 0.42))
+  end
+  find:SetShown(showFind)
+  if showFind then find:ClearAllPoints(); find:SetPoint("BOTTOM", headsBox, "BOTTOM", 0, 0); n = 1 end
+  for _, hd in ipairs(heads) do
+    sizeHead(hd, hs)
+    hd.holder:ClearAllPoints(); hd.holder:SetPoint("BOTTOM", headsBox, "BOTTOM", 0, n * (hs + 8)); hd.holder:Show()
+    n = n + 1
   end
 end
 
 local function head(who)
   local hd = PU.heads[who]
   if hd then return hd end
+  local hs = headSize()
   local holder = CreateFrame("Frame", nil, headsBox)
-  holder:SetSize(HEAD, HEAD)
+  holder:SetSize(hs, hs)
   local b = CreateFrame("Button", nil, holder)
-  b:SetSize(HEAD, HEAD); b:SetPoint("CENTER")
-  b.av = K.Avatar(b, HEAD); b.av:SetAllPoints()
+  b:SetSize(hs, hs); b:SetPoint("CENTER")
+  b.av = K.Avatar(b, hs); b.av:SetAllPoints()
   b:Hide()
   b:RegisterForClicks("LeftButtonUp", "RightButtonUp")
   b:SetScript("OnClick", function(_, btn)
+    if justDragged() then return end
     if btn == "RightButton" then
-      UI:Menu(nil, { { text = short(who), title = true }, { text = "Open", func = function() PU.Restore(who) end }, { text = "Close", func = function() PU.Close(who) end } })
+      UI:Menu(nil, { { text = short(who), title = true }, { text = "Open", func = function() PU.Restore(who) end }, { text = "Close", func = function() PU.Close(who) end },
+        { text = "Put back beside the chat box", disabled = not dockPos(), func = function() PU.ResetDock() end } })
     else PU.Restore(who) end
   end)
   b:SetScript("OnEnter", function(self)
@@ -230,11 +381,13 @@ local function head(who)
     local c = S.Conversation and S:Conversation(who)
     local last = c and c.last
     if last then GameTooltip:AddLine((S.MailBody and S:MailBody(last)) or last.plain or "", 1, 1, 1, true) end
+    GameTooltip:AddLine("Drag to move the chats. Ctrl + mouse wheel: bigger / smaller.", 0.65, 0.65, 0.65, true)
     GameTooltip:Show()
   end)
   b:SetScript("OnLeave", function() GameTooltip:Hide() end)
+  dragOn(b); wheelOn(b)
   holder.btn = b
-  hd = { holder = holder, btn = b }
+  hd = { holder = holder, btn = b, size = hs }
   PU.heads[who] = hd
   return hd
 end
@@ -280,13 +433,19 @@ function PU.Open(who, opts)
     return w
   end
   local wasMini = w.mini
+  -- coming back from its head: the window grows out of it
+  local hdx, hdy
+  local hd0 = PU.heads[who]
+  if wasMini and hd0 and hd0.holder:IsShown() and hd0.btn:IsShown() then hdx, hdy = uiCenter(hd0.holder) end
   w.mini = false
   if PU.heads[who] then PU.heads[who].holder:Hide() end
   w.thread:SetPerson(who)
   w:Paint()
   trim()
   PU.Layout()
-  if not wasShown then A.Pop(w.frame, true, -16) end
+  if not wasShown then
+    if hdx then A.Zoom(w.frame, true, hdx, hdy, headSize() / W, function() PU.Layout() end) else A.Pop(w.frame, true, -16) end
+  end
   w.frame:Raise()
   w.thread:Render(true)
   if opts.focus then w.thread:Focus() end
@@ -316,11 +475,13 @@ function PU.Minimize(who, quiet)
   local hd = head(who)
   paintHead(who)
   PU.Layout()
-  local hx, hy = hd.holder:GetCenter()
+  -- the window shrinks into its round head
+  local hx, hy = uiCenter(hd.holder)
   hd.btn:Hide()
-  A.ShrinkTo(w.frame, hx, hy, function()
+  local useHead = G().msgHeads ~= false
+  A.Zoom(w.frame, false, useHead and hx or nil, useHead and hy or nil, headSize() / W, function()
     PU.Layout()
-    if G().msgHeads ~= false then A.PopScale(hd.btn, true) end
+    if useHead and w.mini then A.PopScale(hd.btn, true) end
   end)
 end
 function PU.Restore(who) return PU.Open(who, { focus = true }) end
@@ -406,9 +567,15 @@ local function buildInbox()
   end)
   search.onChange = function() if f:IsShown() then PU.RenderInbox() end end
   f.search = search
+  -- your contacts, round pictures (online first); + adds one
+  f.ctL = K.Text(f, 11, C.muted); f.ctL:SetPoint("TOPLEFT", search, "BOTTOMLEFT", 0, -8); f.ctL:SetText("Contacts")
+  f.find = K.Button(f, "Find someone", 96, 20, function() PU.ToggleInbox(false); if own.F then own.F.Toggle(true) end end, "ghost")
+  f.find:SetPoint("RIGHT", f, "RIGHT", -8, 0); f.find:SetPoint("TOP", search, "BOTTOM", 0, -5)
+  f.strip = own.F and own.F.ContactStrip(f, 32, function(who) PU.Open(who, { focus = true }) end)
+  if f.strip then f.strip:SetPoint("TOPLEFT", f.ctL, "BOTTOMLEFT", 0, -5); f.strip:SetPoint("RIGHT", f, "RIGHT", -10, 0) end
   f.rows = {}
   f.list = CreateFrame("Frame", nil, f)
-  f.list:SetPoint("TOPLEFT", search, "BOTTOMLEFT", -9, -8); f.list:SetPoint("BOTTOMRIGHT", -1, 1)
+  f.list:SetPoint("TOPLEFT", f.strip or search, "BOTTOMLEFT", f.strip and -9 or -9, -6); f.list:SetPoint("BOTTOMRIGHT", -1, 1)
   f.empty = K.Text(f.list, 12, C.muted); f.empty:SetPoint("TOP", 0, -30); f.empty:SetText("No chats yet. Search a name to start one.")
   return f
 end
@@ -435,6 +602,7 @@ function PU.RenderInbox()
   local f = PU.inbox
   if not f then return end
   for _, r in ipairs(f.rows) do r:Hide() end
+  if f.strip then f.strip:Render() end
   local q = (f.search.edit:GetText() or ""):lower()
   local list = S.Conversations and S:Conversations() or {}
   local n, C = 0, K.C()
@@ -442,7 +610,7 @@ function PU.RenderInbox()
     local nm = short(c.with) or ""
     if q == "" or nm:lower():find(q, 1, true) then
       n = n + 1
-      if n > 6 then break end
+      if n > 7 then break end
       local r = inboxRow(n)
       r.who = c.with
       r:ClearAllPoints(); r:SetPoint("TOPLEFT", 0, -(n - 1) * 48); r:SetPoint("RIGHT", f.list, "RIGHT", 0, 0)
@@ -461,7 +629,7 @@ function PU.RenderInbox()
     end
   end
   f.empty:SetShown(n == 0)
-  f:SetHeight(32 + 8 + 24 + 8 + math.max(1, n) * 48 + (n == 0 and 60 or 0) + 2)
+  f:SetHeight(32 + 8 + 24 + (f.strip and (8 + 13 + 5 + 48 + 6) or 8) + math.max(1, n) * 48 + (n == 0 and 60 or 0) + 2)
 end
 function PU.ToggleInbox(want, anchorTo)
   if not PU.inbox then PU.inbox = buildInbox() end
@@ -471,7 +639,12 @@ function PU.ToggleInbox(want, anchorTo)
     f.closing = nil
     local a = anchorTo or (own.D and own.D.tab) or anchor()
     f:ClearAllPoints()
-    if a then f:SetPoint("BOTTOMRIGHT", a, "TOPRIGHT", 0, 4) else f:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", 40, 260) end
+    if a then
+      -- up from it, or down when it sits in the top half of the screen
+      local ay = select(2, a:GetCenter())
+      if ay and ay > (UIParent:GetHeight() or 1080) / 2 then f:SetPoint("TOPRIGHT", a, "BOTTOMRIGHT", 0, -4)
+      else f:SetPoint("BOTTOMRIGHT", a, "TOPRIGHT", 0, 4) end
+    else f:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", 40, 260) end
     A.Rebase(f)
     PU.RenderInbox()
     A.Pop(f, true, -12)

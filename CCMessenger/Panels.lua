@@ -7,7 +7,7 @@
 local _, own = ...
 local S = own.S
 if not S then return end
-if S.ModuleRev then S:ModuleRev("MessengerPanels", 3) end
+if S.ModuleRev then S:ModuleRev("MessengerPanels", 4) end
 local UI, K, A = own.UI, own.K, own.A
 local P = {}
 own.P = P
@@ -416,6 +416,10 @@ function P.ProfileCard(parent, opts)
   f.bottom = K.Line(f, C.mineEdge); f.bottom:SetPoint("BOTTOMLEFT"); f.bottom:SetPoint("BOTTOMRIGHT")
   K.Skin(f, function(self, c) self.bg:SetColorTexture(c.panel[1], c.panel[2], c.panel[3], 1) end)
   f.av = K.Avatar(f, 58); f.av:SetPoint("TOP", 0, -14)
+  -- contacts and services, in the top corners
+  f.ct = K.Button(f, "+ Contact", 92, 22, function() if f.who and S.ToggleContact then S.ToggleContact(f.who); f:Refresh() end end)
+  f.sv = K.Button(f, "Services", 72, 22, function() if f.who and S.ShowServices then S:ShowServices(f.who) end end)
+  f.sv.tip = "What they offer: professions, portals, summons... (portals, summons and enchants you get from someone are added by themselves)"
   f.name = K.Text(f, 14, C.gold); f.name:SetPoint("TOP", f.av, "BOTTOM", 0, -6); f.name:SetJustifyH("CENTER")
   f.l1 = K.Text(f, 11, C.muted); f.l1:SetPoint("TOP", f.name, "BOTTOM", 0, -3); f.l1:SetJustifyH("CENTER")
   f.l2 = K.Text(f, 11, C.muted); f.l2:SetPoint("TOP", f.l1, "BOTTOM", 0, -2); f.l2:SetJustifyH("CENTER")
@@ -425,6 +429,8 @@ function P.ProfileCard(parent, opts)
   f.btnHist = K.Button(f, "History", 72, 24, function() if opts.onHistory then opts.onHistory() end end, "primary")
   f.btnFull:SetPoint("TOPRIGHT", f.chips, "BOTTOM", -3, -8)
   f.btnHist:SetPoint("TOPLEFT", f.chips, "BOTTOM", 3, -8)
+  f.ct:SetPoint("TOPRIGHT", f.btnFull, "BOTTOMRIGHT", 0, -4)
+  f.sv:SetPoint("TOPLEFT", f.btnHist, "BOTTOMLEFT", 0, -4)
   local rows = {}
   rows[1] = rowButton(f, "i_roster", "Nickname", function() if f.who and S.AskNickname then S:AskNickname(f.who) end end)
   rows[2] = rowButton(f, nil, "Search in chat", function() if opts.onSearch then opts.onSearch() end end)
@@ -435,7 +441,7 @@ function P.ProfileCard(parent, opts)
   for i, r in ipairs(rows) do
     r:ClearAllPoints()
     r:SetPoint("LEFT", f, "LEFT", 10, 0); r:SetPoint("RIGHT", f, "RIGHT", -10, 0)
-    if i == 1 then r:SetPoint("TOP", f.btnFull, "BOTTOM", 0, -10) else r:SetPoint("TOP", rows[i - 1], "BOTTOM", 0, 0) end
+    if i == 1 then r:SetPoint("TOP", f.ct, "BOTTOM", 0, -10); r:SetPoint("LEFT", f, "LEFT", 10, 0) else r:SetPoint("TOP", rows[i - 1], "BOTTOM", 0, 0) end
   end
   f.rows = rows
   -- your note (click to write / change it)
@@ -446,14 +452,17 @@ function P.ProfileCard(parent, opts)
   note.fs = K.Text(note, 11); note.fs:SetPoint("TOPLEFT", 8, -20); note.fs:SetPoint("RIGHT", -8, 0); note.fs:SetWordWrap(true); note.fs:SetJustifyV("TOP")
   note:SetScript("OnClick", function() if f.who and S.AskNote then S:AskNote(f.who) end end)
   f.note = note
-  f.hide = K.Button(f, "Hide", 60, 20, function() if opts.onHide then opts.onHide() end end, "ghost")
-  f.hide:SetPoint("TOP", note, "BOTTOM", 0, -4)
+  -- (click the name again to hide the card)
   function f:Refresh()
     local who = self.who
     if not who then return end
     local C2 = K.C()
     self.av:SetPerson(who)
     self.name:SetText(short(who))
+    local isC = S.IsContact and S.IsContact(who)
+    self.ct:SetText(isC and "Contact *" or "+ Contact")
+    self.ct.tip = isC and "In your contacts - click to remove" or "Add to your contacts"
+    self.ct.textColor = isC and C2.accent or nil; self.ct:Paint()
     local pi = S.PlayerInfo and S.PlayerInfo(who) or {}
     local a = {}
     if pi.level and pi.level ~= 0 then a[#a + 1] = pi.level .. (pi.class and (" " .. pi.class) or "") end
@@ -481,7 +490,7 @@ function P.ProfileCard(parent, opts)
     self:SetHeight(self:Needed())
   end
   function f:Needed()
-    local h = 14 + 58 + 6 + 14 + 3 + 12 + 2 + 12 + 6 + (self.chips:GetHeight() or 1) + 8 + 24 + 10 + 26 * 4 + 8 + 44 + 4 + 20 + 8
+    local h = 14 + 58 + 6 + 14 + 3 + 12 + 2 + 12 + 6 + (self.chips:GetHeight() or 1) + 8 + 24 + 4 + 22 + 10 + 26 * 4 + 8 + 44 + 10
     return h
   end
   function f:SetPerson(who) self.who = who; self:Refresh() end
@@ -532,13 +541,15 @@ function P.FullProfile(parent, compact)
   btn("Invite", function() if f.who then if S.PartyInvite then S:PartyInvite(f.who) elseif InviteUnit then InviteUnit(f.who) end end end)
   btn("Add friend", function() if f.who and S.AddFriend then S:AddFriend(f.who) end end)
   btn("Picture", function() if f.who and S.PickAvatar then S:PickAvatar(f.who) end end)
+  f.ctBtn = btn("Add contact", function() if f.who and S.ToggleContact then S.ToggleContact(f.who); f:SetPerson(f.who) end end)
+  btn("Services", function() if f.who and S.ShowServices then S:ShowServices(f.who) end end).tip = "What they offer (portals, summons and enchants you get are added by themselves)"
   btn("Copy name", function() if f.who then UI:CopyBox("Copy name", S.Short and S.Short(f.who) or f.who) end end)
   btn("More", function() if f.who and S.ShowPlayer then S:ShowPlayer(f.who) end end).tip = "The old profile window: alts, services, armory link and more"
   local bx, by = 14, 14
   for _, b in ipairs(f.btns) do
     b:ClearAllPoints(); b:SetPoint("BOTTOMLEFT", bx, by)
     bx = bx + b:GetWidth() + 6
-    if compact and bx > 380 then bx, by = 14, by + 30 end
+    if bx > (compact and 380 or 560) then bx, by = 14, by + 30 end
   end
   function f:SetPerson(who)
     self.who = who
@@ -567,6 +578,7 @@ function P.FullProfile(parent, compact)
     self.facts[4].v:SetText((pi.note and pi.note ~= "") and pi.note or "-")
     local n = S.NoteOf and S.NoteOf(who)
     self.note.fs:SetText(n and n ~= "" and n or "|cff8a8a8aClick to add a note only you see|r")
+    if self.ctBtn then self.ctBtn:SetText((S.IsContact and S.IsContact(who)) and "Remove contact" or "Add contact") end
   end
   return f
 end

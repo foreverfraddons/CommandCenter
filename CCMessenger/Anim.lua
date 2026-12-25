@@ -5,7 +5,7 @@
 local _, own = ...
 local S = own.S
 if not S then return end
-if S.ModuleRev then S:ModuleRev("MessengerAnim", 1) end
+if S.ModuleRev then S:ModuleRev("MessengerAnim", 2) end
 local A = {}
 own.A = A
 
@@ -49,7 +49,7 @@ driver:SetScript("OnUpdate", function(_, elapsed)
   if not next(running) then driver:Hide() end
 end)
 -- run step(0..1) over dur seconds; done() at the end. key: frame + name, replaces a running one
-function A.Tween(frame, name, dur, step, done, ease)
+function A.Tween(frame, name, dur, step, done, ease, cancel)
   local key = tostring(frame) .. ":" .. name
   local old = running[key]
   running[key] = nil
@@ -59,10 +59,17 @@ function A.Tween(frame, name, dur, step, done, ease)
     if done then pcall(done) end
     return
   end
-  running[key] = { t = 0, dur = dur, step = step, done = done, ease = ease }
+  running[key] = { t = 0, dur = dur, step = step, done = done, ease = ease, cancel = cancel }
   driver:Show()
 end
 function A.Stop(frame, name) running[tostring(frame) .. ":" .. name] = nil end
+-- stop a running tween and let it put things back (its cancel)
+function A.Cancel(frame, name)
+  local key = tostring(frame) .. ":" .. name
+  local old = running[key]
+  running[key] = nil
+  if old and old.cancel then pcall(old.cancel) end
+end
 
 -- remember a frame's first anchor so offsets can be added to it
 local function base(f)
@@ -88,6 +95,8 @@ A.Place = place
 function A.Pop(f, show, dy, done)
   dy = dy or -14
   local full = A.Mode() == "full"
+  A.Cancel(f, "pop")
+  if f.GetScale and f:GetScale() ~= 1 then f:SetScale(1) end
   if show then
     f:SetAlpha(0); f:Show()
     A.Tween(f, "pop", A.Dur(0.22), function(p) f:SetAlpha(p); if full then place(f, 0, dy * (1 - p)) end end, function() place(f, 0, 0); if done then done() end end)
@@ -146,6 +155,48 @@ function A.ShrinkTo(f, tx, ty, done)
   end
   A.Tween(f, "pop", A.Dur(0.2), function(p) f:SetAlpha(1 - p); if full then place(f, dx * p, dy * p) end end,
     function() f:Hide(); f:SetAlpha(1); place(f, 0, 0); if done then done() end end, easeIn)
+end
+
+-- a window growing out of / shrinking into a point (its chat head): scale and move together.
+-- tx, ty: the point in UIParent units; small: the window's scale at the point (head size / width).
+function A.Zoom(f, show, tx, ty, small, done)
+  local function plain()
+    if show then return A.Pop(f, true, -14, done) end
+    if not f:IsShown() then if done then done() end return end
+    A.Tween(f, "pop", A.Dur(0.14), function(p) f:SetAlpha(1 - p) end, function() f:Hide(); f:SetAlpha(1); if done then done() end end, easeIn)
+  end
+  A.Cancel(f, "pop")                            -- a half-done zoom puts the window back first
+  if f.GetScale and f:GetScale() ~= 1 then f:SetScale(1) end
+  if A.Mode() ~= "full" or not tx or not ty then return plain() end
+  local wasShown = f:IsShown()
+  if show and not wasShown then f:SetAlpha(0); f:Show() end
+  local cx, cy = f:GetCenter()
+  if not cx then if show and not wasShown then f:Hide() end return plain() end
+  local s0 = (f:GetEffectiveScale() or 1) / (UIParent:GetEffectiveScale() or 1)
+  cx, cy = cx * s0, cy * s0
+  local pts = {}
+  for i = 1, f:GetNumPoints() do pts[i] = { f:GetPoint(i) } end
+  local w, h = f:GetSize()
+  small = math.max(0.05, math.min(1, small or 0.15))
+  local function at(p)                         -- 0 = where it belongs, 1 = at the point
+    local sc = 1 + (small - 1) * p
+    f:SetScale(sc)
+    f:ClearAllPoints(); f:SetPoint("CENTER", UIParent, "BOTTOMLEFT", (cx + (tx - cx) * p) / sc, (cy + (ty - cy) * p) / sc)
+    if w and w > 0 then f:SetSize(w, h) end
+  end
+  local function restore()
+    f:SetScale(1); f:ClearAllPoints()
+    for _, pt in ipairs(pts) do f:SetPoint(unpack(pt)) end
+    if #pts < 2 and w and w > 0 then f:SetSize(w, h) end
+  end
+  if show then
+    at(1)
+    A.Tween(f, "pop", A.Dur(0.26), function(p) f:SetAlpha(math.min(1, 0.25 + p * 1.5)); at(1 - p) end,
+      function() restore(); f:SetAlpha(1); if done then done() end end, nil, function() restore(); f:SetAlpha(1) end)
+  else
+    A.Tween(f, "pop", A.Dur(0.22), function(p) f:SetAlpha(1 - p * p * 0.9); at(p) end,
+      function() f:Hide(); restore(); f:SetAlpha(1); if done then done() end end, easeIn, function() restore(); f:SetAlpha(1) end)
+  end
 end
 
 -- a round head popping in / out (scale around its centre)

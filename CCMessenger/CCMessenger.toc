@@ -22,3 +22,4 @@ Panels.lua
 Dock.lua
 Popups.lua
 FullView.lua
+Find.lua

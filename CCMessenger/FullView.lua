@@ -7,7 +7,7 @@
 local _, own = ...
 local S = own.S
 if not S then return end
-if S.ModuleRev then S:ModuleRev("MessengerFullView", 2) end
+if S.ModuleRev then S:ModuleRev("MessengerFullView", 3) end
 local UI, K, A, P = own.UI, own.K, own.A, own.P
 local FV = {}
 own.FV = FV
@@ -213,7 +213,14 @@ function FV.RenderList()
     seen[name] = true
     if S.PersonOnline and S.PersonOnline(name) == true then on[#on + 1] = name end
   end
-  for _, nm in ipairs(S.Contacts and S.Contacts() or {}) do consider(nm) end
+  -- your contacts first (online ones first), then anyone you chat with who's on
+  local cts = {}
+  for _, nm in ipairs(S.Contacts and S.Contacts() or {}) do
+    local m = P.Main(nm)
+    if m and not seen[m] then seen[m] = true; cts[#cts + 1] = m end
+  end
+  table.sort(cts, function(a2, b2) local oa, ob = S.PersonOnline and S.PersonOnline(a2) == true, S.PersonOnline and S.PersonOnline(b2) == true; if oa ~= ob then return oa end; return short(a2) < short(b2) end)
+  for _, m in ipairs(cts) do on[#on + 1] = m end
   for _, c in ipairs(list) do consider(c.with) end
   local maxN = math.floor(((f.online:GetWidth() or 220) + 8) / 40)
   for i, name in ipairs(on) do
@@ -222,7 +229,15 @@ function FV.RenderList()
     if not b then
       b = CreateFrame("Button", nil, f.online); b:SetSize(32, 32)
       b.av = K.Avatar(b, 32); b.av:SetAllPoints()
-      b:SetScript("OnClick", function(self) FV.Pick(self.who) end)
+      b:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+      b:SetScript("OnClick", function(self, btn)
+        if btn == "RightButton" then
+          local who = self.who
+          UI:Menu(nil, { { text = short(who), title = true }, { text = "Message", func = function() FV.Pick(who) end },
+            { text = (S.IsContact and S.IsContact(who)) and "Remove from contacts" or "Add to contacts", func = function() if S.ToggleContact then S.ToggleContact(who) end; FV.RenderList() end },
+            { text = "Services...", func = function() if S.ShowServices then S:ShowServices(who) end end } })
+        else FV.Pick(self.who) end
+      end)
       b:SetScript("OnEnter", function(self) GameTooltip:SetOwner(self, "ANCHOR_TOP"); GameTooltip:AddLine(short(self.who), 1, 0.82, 0); GameTooltip:Show() end)
       b:SetScript("OnLeave", function() GameTooltip:Hide() end)
       f.onlineBtns[i] = b
@@ -232,7 +247,7 @@ function FV.RenderList()
     b.av:SetPerson(name)
     b:Show()
   end
-  if #on == 0 then f.onlineL:SetText("Online now - nobody you chat with") else f.onlineL:SetText("Online now") end
+  if #on == 0 then f.onlineL:SetText("Contacts - none yet (right-click someone to add)") else f.onlineL:SetText("Contacts and online now") end
 end
 
 -- the chat ----------------------------------------------------------------

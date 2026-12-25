@@ -9,7 +9,7 @@
 local _, own = ...
 local S = own.S
 if not S then return end
-if S.ModuleRev then S:ModuleRev("MessengerHistory", 2) end
+if S.ModuleRev then S:ModuleRev("MessengerHistory", 3) end
 local K = own.K
 local H = {}
 own.H = H
@@ -48,7 +48,10 @@ local function add(name, kind, entry)
   local _, p = bucket(name, kind)
   if p then p.last = now() end
   while #list > (CAP[kind] or 200) do table.remove(list, 1) end
-  if S.Fire then S:Fire("MSGR_HISTORY", nameOf(name)) end
+  if S.Fire then
+    S:Fire("MSGR_HISTORY", nameOf(name))
+    S:Fire("MSGR_HISTORY_ADD", nameOf(name), kind, entry)     -- (Find.lua: services you used mark the person)
+  end
 end
 H.Add = add   -- (tests)
 

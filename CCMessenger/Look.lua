@@ -6,7 +6,7 @@
 local _, own = ...
 local S = own.S
 if not S then return end
-if S.ModuleRev then S:ModuleRev("MessengerLook", 2) end
+if S.ModuleRev then S:ModuleRev("MessengerLook", 3) end
 local UI = own.UI
 local K = {}
 own.K = K
@@ -347,6 +347,13 @@ function K.Avatar(parent, size)
     local C = K.C()
     self.dot:SetVertexColor(C.online[1], C.online[2], C.online[3], 1)
     self.dot:SetShown(on == true); self.dotBg:SetShown(on == true)
+  end
+  -- a new size (chat heads can be resized): the online dot and count follow
+  function a:Resize(sz)
+    self:SetSize(sz, sz)
+    local d2 = math.max(8, math.floor(sz * 0.3)); if d2 % 2 == 1 then d2 = d2 + 1 end
+    self.dotBg:SetSize(d2 + 4, d2 + 4); self.dot:SetSize(d2, d2)
+    local bs = math.max(14, math.floor(sz * 0.34)); self.badge:SetSize(bs, bs)
   end
   function a:SetCount(n)
     if n and n > 0 then

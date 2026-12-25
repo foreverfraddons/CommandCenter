@@ -4,7 +4,7 @@
 local _, own = ...
 local S = own.S          -- Command Center's S when it is installed, the Messenger's own otherwise
 if not S then return end  -- an older Command Center with the Messenger built in is running it (see Host.lua)
-if S.ModuleRev then S:ModuleRev("MessengerPrefs", 7) end
+if S.ModuleRev then S:ModuleRev("MessengerPrefs", 8) end
 local UI = own.UI          -- the Messenger's own UI kit (UI.lua), also inside Command Center
 
 S.MSG_PRESETS = {
@@ -232,8 +232,17 @@ function S:BuildMessengerSettings(parent, width)
   chk("Record player history", 230, y, function() return g.msgHistory ~= false end, function(v) g.msgHistory = v and true or false end,
     "Trades, quests together, dungeons, raids, portals, summons and enchants with each player (History tab in their profile).")
   y = y - 26
+  chk("Search bubble (magnifying glass)", 230, y, function() return g.msgFindBubble ~= false end, function(v) g.msgFindBubble = v and true or false; if own.PU then own.PU.Layout() end end,
+    "A round bubble with a magnifying glass, always beside your chats: message someone new or find who offers a service.")
   chk("/r and /w open the chat here", 0, y, function() return g.msgCatchWhispers ~= false end, function(v) g.msgCatchWhispers = v and true or false end,
     "Start a whisper in the game's chat box (/r, /w name, Tab through recent names) and that person's chat opens in the Messenger instead. Not in combat.")
+  y = y - 26
+  chk("Add services I use by themselves", 0, y, function() return g.msgAutoServices ~= false end, function(v) g.msgAutoServices = v and true or false end,
+    "A portal you take, a summon you accept, an enchant put on your item or conjured food you're traded marks that person with the service.")
+  lbl("Chat bubble size", 230, y)
+  f.hsize = UI:Dropdown(f, 90, { { text = "Small", value = 34 }, { text = "Normal", value = 46 }, { text = "Big", value = 58 }, { text = "Huge", value = 70 } },
+    tonumber(g.msgHeadSize) or 46, function(v) g.msgHeadSize = v; if own.PU then own.PU.Layout() end end)
+  f.hsize:SetPoint("TOPLEFT", 340, y + 2)
   y = y - 30
   f.checks = checks
   -- EllesmereUI installed: the Messenger's windows can take its look (Ellesmere.lua)
@@ -288,6 +297,7 @@ function S:BuildMessengerSettings(parent, width)
     local g2 = S.db.global
     self.view:SetValue(g2.msgView or "popup"); self.maxw:SetValue(tonumber(g2.msgMaxWin) or 3)
     self.anim:SetValue(g2.msgAnim or "full"); self.speed:SetValue(tonumber(g2.msgAnimSpeed) or 1)
+    if self.hsize then self.hsize:SetValue(tonumber(g2.msgHeadSize) or 46) end
     for _, ck in ipairs(self.checks) do ck:SetChecked(ck.get() and true or false) end
     if self.ellesmere and own.EM then
       self.ellesmere:SetChecked(own.EM.On())
@@ -314,7 +324,7 @@ end
 
 function S:ShowMessengerSettings()
   if not prefsWin then
-    prefsWin = UI:Window("CC_MessengerSettings", "Messenger settings", 500, 566)
+    prefsWin = UI:Window("CC_MessengerSettings", "Messenger settings", 500, 596)
     prefsWin.body = S:BuildMessengerSettings(prefsWin, 450)
     prefsWin.body:SetPoint("TOPLEFT", 26, -40)
   end
