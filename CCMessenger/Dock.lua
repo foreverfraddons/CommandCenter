@@ -10,7 +10,7 @@
 local _, own = ...
 local S = own.S
 if not S then return end
-if S.ModuleRev then S:ModuleRev("MessengerDock", 2) end
+if S.ModuleRev then S:ModuleRev("MessengerDock", 3) end
 local UI, K, A, P = own.UI, own.K, own.A, own.P
 local D = {}
 own.D = D
@@ -41,6 +41,7 @@ local last = {}
 local function follow()
   local t, kind = chatPanel()
   if not t then return end
+  D.panel, D.kind = t, kind
   local l, b, w, h = t:GetRect()
   if not l or not w or w <= 0 then return end
   local s = (t:GetEffectiveScale() or 1) / (UIParent:GetEffectiveScale() or 1)
@@ -78,7 +79,7 @@ function D.Anchor() return proxy end
 ---------------------------------------------------------------------------
 -- the Messages tab and the Messenger button, above the chat box's right end
 ---------------------------------------------------------------------------
-local bar = CreateFrame("Frame", "CCMsgr_ChatBar", UIParent)
+local bar = CreateFrame("Frame", "CCMsgr_ChatBar", own.ROOT)
 bar:SetSize(150, 22)
 bar:SetFrameStrata("HIGH")
 D.bar = bar
@@ -160,6 +161,7 @@ end
 S.MsgClassicShow = S.ShowMessenger          -- the old big window (kept for the guided tour)
 local function wantFull() return G().msgView == "full" and G().msgTab ~= false end
 function S:ShowMessenger(who, about)
+  D.Wake()
   if S.demoConvos and S.MsgClassicShow then return S.MsgClassicShow(S, who, about) end
   if who and S.MsgName then
     if S.MsgResolve and not (S.HasWhisperThread and S:HasWhisperThread(who)) then who = S.MsgResolve(who) end
@@ -262,9 +264,84 @@ D.HookBoxes = hookBoxes
 if hooksecurefunc and _G.FCF_OpenTemporaryWindow then hooksecurefunc("FCF_OpenTemporaryWindow", function() C_Timer.After(0, hookBoxes) end) end
 
 ---------------------------------------------------------------------------
+-- fade and hide with EllesmereUI's chat (setting msgMatchChat): the Messenger reads what the
+-- chat box is doing - its idle fade (how faint, how fast) and its show/hide rules (hidden in
+-- combat, only in groups...) - and does the same. It stays fully there while you use it:
+-- the mouse over a Messenger window, typing in one, or a whisper in the last few seconds
+-- (EllesmereUI's own fade delay). Without EllesmereUI's chat nothing changes.
+---------------------------------------------------------------------------
+local ROOT = own.ROOT
+local lastActive = GetTime and GetTime() or 0
+function D.Wake() lastActive = GetTime() end
+local function euiCfg()
+  local db = rawget(_G, "_ECHAT_DB")
+  return type(db) == "table" and type(db.profile) == "table" and type(db.profile.chat) == "table" and db.profile.chat or nil
+end
+D.EuiCfg = euiCfg
+local function ours(fr)
+  local n = 0
+  while fr and n < 30 do if fr == ROOT then return true end; fr = fr.GetParent and fr:GetParent(); n = n + 1 end
+  return false
+end
+local function overOurs()
+  if bar:IsVisible() and bar:IsMouseOver() then return true end
+  local PUm = PU()
+  if PUm then
+    if PUm.headsBox and PUm.headsBox:IsVisible() and PUm.headsBox:IsMouseOver() then return true end
+    for _, w in pairs(PUm.wins) do
+      if w.frame:IsVisible() and w.frame:IsMouseOver() then return true end
+      if w.sideOpen and w.sideClip:IsVisible() and w.sideClip:IsMouseOver() then return true end
+    end
+    if PUm.inbox and PUm.inbox:IsVisible() and PUm.inbox:IsMouseOver() then return true end
+  end
+  for _, n in ipairs({ "CCMsgr_FullView", "CCMsgr_Find" }) do
+    local fr = _G[n]
+    if fr and fr:IsVisible() and fr:IsMouseOver() then return true end
+  end
+  return false
+end
+-- what the Messenger should be right now: alpha 0..1, and how fast to get there
+function D.MatchTarget()
+  if D.kind ~= "ellesmere" or G().msgMatchChat == false or not D.panel then return 1 end
+  local t = D.panel
+  local cfg = euiCfg()
+  local vis = true
+  local E = rawget(_G, "EllesmereUI")
+  if cfg and E and type(E.EvalVisibility) == "function" then
+    local ok, v = pcall(E.EvalVisibility, cfg)
+    if ok then vis = v end
+  end
+  if vis == false then return 0, 1.0 end                     -- the chat's rules hide it (combat, groups...)
+  local focus = GetCurrentKeyBoardFocus and GetCurrentKeyBoardFocus()
+  if (focus and ours(focus)) or overOurs() then lastActive = GetTime(); return 1, 0.35 end
+  local delay = tonumber(cfg and cfg.idleFadeDelay) or 15
+  if GetTime() - lastActive < delay then return 1, 0.35 end
+  local a = t:IsShown() and (t:GetAlpha() or 1) or 0           -- the chat box's own fade, as it is now
+  if issecretvalue and issecretvalue(a) then a = 1 end
+  -- (a fade all the way out keeps a faint trace, so a hover over the heads or a window brings them back)
+  return math.max(0.12, a), 2.0
+end
+local cur, acc2 = 1, 0
+local syncF = CreateFrame("Frame")
+syncF:SetScript("OnUpdate", function(_, e)
+  acc2 = acc2 + e
+  if acc2 < 0.1 then return end
+  local dt = acc2; acc2 = 0
+  local target, dur = D.MatchTarget()
+  if cur ~= target then
+    local step = dt / ((target > cur) and 0.35 or (dur or 1))
+    if target > cur then cur = math.min(target, cur + step) else cur = math.max(target, cur - step) end
+    ROOT:SetAlpha(cur)
+  end
+  local show = cur > 0.01 or target > 0
+  if ROOT:IsShown() ~= show then ROOT:SetShown(show) end
+end)
+D.MatchAlpha = function() return cur end
+
+---------------------------------------------------------------------------
 -- keep things current
 ---------------------------------------------------------------------------
-S:Listen("MSGR_DATA", function() paintTab() end)
+S:Listen("MSGR_DATA", function() paintTab(); D.Wake() end)
 S:Listen("MSGR_STYLE", function() D.Apply() end)
 local ev = CreateFrame("Frame")
 ev:RegisterEvent("PLAYER_LOGIN")

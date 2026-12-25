@@ -4,7 +4,7 @@
 local _, own = ...
 local S = own.S          -- Command Center's S when it is installed, the Messenger's own otherwise
 if not S then return end  -- an older Command Center with the Messenger built in is running it (see Host.lua)
-if S.ModuleRev then S:ModuleRev("MessengerPrefs", 8) end
+if S.ModuleRev then S:ModuleRev("MessengerPrefs", 9) end
 local UI = own.UI          -- the Messenger's own UI kit (UI.lua), also inside Command Center
 
 S.MSG_PRESETS = {
@@ -237,6 +237,8 @@ function S:BuildMessengerSettings(parent, width)
   chk("/r and /w open the chat here", 0, y, function() return g.msgCatchWhispers ~= false end, function(v) g.msgCatchWhispers = v and true or false end,
     "Start a whisper in the game's chat box (/r, /w name, Tab through recent names) and that person's chat opens in the Messenger instead. Not in combat.")
   y = y - 26
+  chk("Fade and hide with EllesmereUI's chat", 230, y + 26, function() return g.msgMatchChat ~= false end, function(v) g.msgMatchChat = v and true or false end,
+    "With EllesmereUI's chat: the Messenger fades when your chat fades (same delay and strength) and hides when its rules hide it (in combat, out of groups...). It stays while you use it.")
   chk("Add services I use by themselves", 0, y, function() return g.msgAutoServices ~= false end, function(v) g.msgAutoServices = v and true or false end,
     "A portal you take, a summon you accept, an enchant put on your item or conjured food you're traded marks that person with the service.")
   lbl("Chat bubble size", 230, y)

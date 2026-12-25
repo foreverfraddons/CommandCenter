@@ -9,7 +9,7 @@
 local _, own = ...
 local S = own.S
 if not S then return end
-if S.ModuleRev then S:ModuleRev("MessengerFind", 1) end
+if S.ModuleRev then S:ModuleRev("MessengerFind", 2) end
 local UI, K, A, P = own.UI, own.K, own.A, own.P
 local F = {}
 own.F = F
@@ -155,7 +155,7 @@ local win
 local ROW = 36
 local function build()
   local C = K.C()
-  local f = K.Panel(UIParent, "CCMsgr_Find", true)
+  local f = K.Panel(own.ROOT, "CCMsgr_Find", true)
   f:SetSize(300, 420)
   f:SetFrameStrata("DIALOG"); f:SetToplevel(true)
   f:EnableMouse(true); f:SetClampedToScreen(true)

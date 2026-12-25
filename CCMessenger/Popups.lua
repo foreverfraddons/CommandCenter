@@ -6,7 +6,7 @@
 local _, own = ...
 local S = own.S
 if not S then return end
-if S.ModuleRev then S:ModuleRev("MessengerPopups", 4) end
+if S.ModuleRev then S:ModuleRev("MessengerPopups", 5) end
 local UI, K, A, P = own.UI, own.K, own.A, own.P
 local PU = { wins = {}, order = {}, heads = {} }
 own.PU = PU
@@ -25,7 +25,7 @@ local function main(who) return P.Main(S.MsgName and S.MsgName(who) or who) end
 local function build(who)
   local C = K.C()
   local w = { who = who }
-  local f = K.Panel(UIParent, nil, true)
+  local f = K.Panel(own.ROOT, nil, true)
   f:SetSize(W, H)
   f:SetFrameStrata("HIGH"); f:SetToplevel(true)        -- above action bars and other addons
   f:EnableMouse(true)
@@ -81,7 +81,7 @@ local function build(who)
   w.sett:SetPoint("TOPLEFT", body, "TOPLEFT", 0, 0); w.sett:SetPoint("BOTTOMRIGHT", body, "BOTTOMRIGHT", 0, 0)
   w.sett:Hide()
   -- the side panel (Profile | History), sliding out from behind the window
-  local sideClip = K.Clip(UIParent)
+  local sideClip = K.Clip(own.ROOT)
   sideClip:SetSize(SIDE_W + 8, H)
   sideClip:SetFrameStrata("HIGH")
   sideClip:SetFrameLevel(math.max(0, f:GetFrameLevel() - 1))
@@ -179,7 +179,7 @@ local function uiCenter(fr)
   local s = (fr:GetEffectiveScale() or 1) / (UIParent:GetEffectiveScale() or 1)
   return x * s, y * s
 end
-local headsBox = CreateFrame("Frame", "CCMsgr_ChatHeads", UIParent)
+local headsBox = CreateFrame("Frame", "CCMsgr_ChatHeads", own.ROOT)
 headsBox:SetSize(HEAD, HEAD)
 headsBox:SetFrameStrata("HIGH")
 headsBox:SetMovable(true); headsBox:SetClampedToScreen(true)
@@ -532,6 +532,8 @@ function PU.Pulse(who)
 end
 function PU.IsViewing(who)
   local w = PU.wins[main(who)]
+  -- (faded away with the chat box: not "seen" - the whisper still alerts)
+  if own.D and own.D.MatchAlpha and own.D.MatchAlpha() < 0.5 then return false end
   return w and w.shown and not w.mini and w.frame:IsVisible() and true or false
 end
 function PU.CloseAll() for who in pairs(PU.wins) do PU.Close(who) end end
@@ -541,7 +543,7 @@ function PU.CloseAll() for who in pairs(PU.wins) do PU.Close(who) end end
 ---------------------------------------------------------------------------
 local function buildInbox()
   local C = K.C()
-  local f = K.Panel(UIParent, "CCMsgr_Inbox", true)
+  local f = K.Panel(own.ROOT, "CCMsgr_Inbox", true)
   f:SetSize(300, 360)
   f:SetFrameStrata("DIALOG"); f:SetToplevel(true)
   f:EnableMouse(true)

@@ -6,10 +6,14 @@
 local _, own = ...
 local S = own.S
 if not S then return end
-if S.ModuleRev then S:ModuleRev("MessengerLook", 3) end
+if S.ModuleRev then S:ModuleRev("MessengerLook", 4) end
 local UI = own.UI
 local K = {}
 own.K = K
+-- every Messenger window hangs off one root, so it can fade / hide as one with the chat box (Dock.lua)
+local ROOT = CreateFrame("Frame", "CCMsgr_Root", UIParent)
+ROOT:SetAllPoints(UIParent)
+own.ROOT = ROOT
 
 local WHITE = "Interface\\Buttons\\WHITE8X8"
 local MASK = UI.MEDIA .. "UI\\disc"                 -- 128 px circle, smooth when filtered

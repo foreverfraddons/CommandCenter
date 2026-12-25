@@ -7,7 +7,7 @@
 local _, own = ...
 local S = own.S
 if not S then return end
-if S.ModuleRev then S:ModuleRev("MessengerFullView", 3) end
+if S.ModuleRev then S:ModuleRev("MessengerFullView", 4) end
 local UI, K, A, P = own.UI, own.K, own.A, own.P
 local FV = {}
 own.FV = FV
@@ -20,7 +20,7 @@ local function ME() return S.MsgName and S.MsgName(S.me) or "?" end
 local f    -- the view
 local function build()
   local C = K.C()
-  f = K.Panel(UIParent, "CCMsgr_FullView", false)
+  f = K.Panel(own.ROOT, "CCMsgr_FullView", false)
   f:SetFrameStrata("HIGH")
   f:EnableMouse(true)
   f:Hide()
@@ -341,7 +341,7 @@ end
 
 -- open / close ------------------------------------------------------------
 function FV.IsOpen() return f and f:IsShown() and not f.closing and true or false end
-function FV.IsViewing(who) return FV.IsOpen() and f.who ~= nil and f.who == P.Main(S.MsgName and S.MsgName(who) or who) and f.right:IsVisible() end
+function FV.IsViewing(who) return not (own.D and own.D.MatchAlpha and own.D.MatchAlpha() < 0.5) and FV.IsOpen() and f.who ~= nil and f.who == P.Main(S.MsgName and S.MsgName(who) or who) and f.right:IsVisible() end
 function FV.Open(who, opts)
   if not f then build() end
   local a = own.D and own.D.Anchor and own.D.Anchor()
