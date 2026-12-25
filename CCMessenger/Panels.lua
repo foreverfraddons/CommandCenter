@@ -7,7 +7,7 @@
 local _, own = ...
 local S = own.S
 if not S then return end
-if S.ModuleRev then S:ModuleRev("MessengerPanels", 1) end
+if S.ModuleRev then S:ModuleRev("MessengerPanels", 2) end
 local UI, K, A = own.UI, own.K, own.A
 local P = {}
 own.P = P
@@ -155,7 +155,11 @@ function P.Thread(parent, opts)
   -- Enter sends and leaves the box, so your keys go back to the game
   -- (left with Enter / Esc: done typing, so a shift-click after that is not for this box)
   input:SetScript("OnEnterPressed", function(self) T:Send(); T.doneTyping = true; self:ClearFocus() end)
-  input:SetScript("OnEscapePressed", function(self) T.doneTyping = true; self:ClearFocus() end)
+  -- Esc: leave the box; a pop-up chat also shrinks to its chat head (only the X closes it)
+  input:SetScript("OnEscapePressed", function(self)
+    T.doneTyping = true; self:ClearFocus()
+    if opts.onEscape then opts.onEscape() end
+  end)
   input:SetScript("OnEditFocusLost", function()
     if T.doneTyping then T.leftAt = nil else T.leftAt = GetTime() end
     T.doneTyping = nil
