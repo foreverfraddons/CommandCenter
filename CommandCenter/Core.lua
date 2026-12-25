@@ -418,8 +418,8 @@ end
 local IMPORT_KEYS = { "anim", "barHidden", "barOrder", "bib", "blzBags", "blzButtons", "borderMode", "box", "customTheme",
   "dockMode", "dockTools", "font", "fontSize", "hideBlzBags", "hideBlzMicro", "hideBlzXP", "hideGameMeter", "iconSpacing",
   "iconStyle", "meter", "meterOn", "minimap", "msgWhispersHideChat", "msgr", "msgrPos", "msgrScale", "notifPopups",
-  "plugins", "pluginsEnabled", "qb", "qbBorder", "qbCollapsed", "qbDock", "qbXPBars", "reminders", "rotAuraNames",
-  "rotChar", "rotClass", "rotation", "scale", "smartChat", "snap", "startMode", "streamer", "theme", "toast",
+  "plugins", "pluginsEnabled", "qb", "qbBorder", "qbCollapsed", "qbDock", "qbXPBars", "reminders",
+  "scale", "smartChat", "snap", "startMode", "streamer", "theme", "toast",
   "toolShortcuts", "toolsAdded", "toolsHidden", "toolsOrder", "tourLook", "tutorialDone", "wlog" }
 local RENAME = { ["Messages"] = "Messenger", ["tool:Messages"] = "tool:Messenger" }
 local function renamed(v)

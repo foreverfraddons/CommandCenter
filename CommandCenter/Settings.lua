@@ -120,16 +120,6 @@ local function build(p)
       if S.PerfOverlay then S:PerfOverlay(v) end
       if ctl.perfOv then ctl.perfOv:SetChecked(g.perfOverlay and true or false) end
     end)
-  if not S.ROTATIONAL_REMOVED then   -- (Rotational removed for now)
-  ctl.rotOn = check("Use Rotational (experimental: glows the button to press next)", "rotationalOn",
-    "Off: Rotational stops completely - no glows, no next-spell icon, no work while you play - and its tile leaves the home window. Your Rotational settings are kept for when you turn it back on.",
-    function(v)
-      g.rotationalOff = not v or nil
-      if S.HideRotational and not v then pcall(S.HideRotational, S) end
-      -- (the home tiles are rebuilt when you go back to the home view)
-    end)
-  ctl.rotOn:SetChecked(not g.rotationalOff)
-  end
   check("Show minimap button", "minimapShown", nil, function(v) g.minimap.hide = not v; S:UpdateMinimap() end):SetChecked(not g.minimap.hide)
   ctl.mmLook = UI:Button(c, "Minimap...", 120, 22, function() S:ShowMinimapSettings() end,
     "Command Center's look on the minimap: shape (square to round), size, zone bar, clock, coordinates, mouse-wheel zoom, moving it.")

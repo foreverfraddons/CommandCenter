@@ -42,13 +42,6 @@ local TOOLS = {
     available = function() return S.ShowSummoner ~= nil end,
     isOn = function() return shown("CC_Summoner") end,
     set = function(on) if on then S:ShowSummoner() else S:HideSummoner() end end },
-  { label = "Rotational", name = "Rotational |cffff9933EXPERIMENTAL|r", tileTag = "|cffff9933Experimental|r", desc = "The right button glows when it's time to press it", icon = UI.ICON.rotation, tint = true,
-    tip = "This is in development and has only been tested and working on Enhancement Shaman.",
-    available = function() return S.ShowRotational ~= nil end,
-    removed = function() return S.ROTATIONAL_REMOVED end,   -- (removed for now, see Rotational.lua)
-    switchedOff = function() return S.RotationalOn ~= nil and not S.RotationalOn() end,
-    isOn = function() return shown("CC_Rotational") end,
-    set = function(on) if on then S:ShowRotational() else S:HideRotational() end end },
   { label = "ItemMenu", desc = "Right-click items for open all, links, sources, auto delete", icon = UI.ICON.itemmenu, tint = true,
     available = function() return S.ShowItemMenu ~= nil end,
     isOn = function() return shown("CC_ItemMenu") end,

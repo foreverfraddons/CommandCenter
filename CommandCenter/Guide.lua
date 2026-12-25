@@ -310,7 +310,7 @@ S.GUIDE_ANIM_SIZE = { AW, AH }
 local CH = {
   { part = "Start here" },
   { title = "What Command Center is", tag = "need", anim = "tiles",
-    text = "Command Center is a utility hub and an upgrade for your interface: a dock, border bar or quick bar for everything you click, and a set of tools - BiB (your bags), a damage meter, a messenger for whispers, a Button Box, screenshots, reminders, a summoner for warlocks and a rotation helper.\n\n" ..
+    text = "Command Center is a utility hub and an upgrade for your interface: a dock, border bar or quick bar for everything you click, and a set of tools - BiB (your bags), a damage meter, a messenger for whispers, a Button Box, screenshots, reminders and a summoner for warlocks.\n\n" ..
       "You choose how big it is: tuck it into a slim bar, or make it your main bar with your game buttons, bags, XP and other addons in one place.",
     show = function() S:ShowMain() end },
   { title = "Opening, folding, closing", tag = "need", anim = "fold",

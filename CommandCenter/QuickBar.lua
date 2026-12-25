@@ -941,7 +941,7 @@ end
 -- the toolbox asks: is the cursor over the dock / border bar?
 -- which window a dock icon opens (so it can come out of the icon)
 local TOOL_WINDOWS = { Messenger = "CC_Messenger", Reminders = "CC_Reminders", Guide = "CC_Guide", Screenshot = "CC_Snap",
-  Summoner = "CC_Summoner", ["Button Box"] = "CC_ButtonBox", ["Damage Meter"] = "CC_Meter", Rotational = "CC_Rotational", BuffWatcher = "CC_BuffWatcher", Radialz = "CC_Radialz", HealAssist = "CC_HealAssist", ["Unit Frames"] = "CC_UnitFrames", CCPlates = "CC_Plates", ItemMenu = "CC_ItemMenu", BiB = "CC_BiB", Minimap = "CC_MinimapSettings",
+  Summoner = "CC_Summoner", ["Button Box"] = "CC_ButtonBox", ["Damage Meter"] = "CC_Meter", BuffWatcher = "CC_BuffWatcher", Radialz = "CC_Radialz", HealAssist = "CC_HealAssist", ["Unit Frames"] = "CC_UnitFrames", CCPlates = "CC_Plates", ItemMenu = "CC_ItemMenu", BiB = "CC_BiB", Minimap = "CC_MinimapSettings",
   ["Guided tour"] = "CC_Tutorial" }
 function S:DockWindowFor(it)
   if not it then return nil end

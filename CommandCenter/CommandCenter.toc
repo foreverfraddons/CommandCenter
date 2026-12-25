@@ -1,6 +1,6 @@
 ## Interface: 16001, 120007
 ## Title: |cff4fd1c5Command|r |cffe0b04aCenter|r
-## Notes: Utility hub and interface upgrade: dock, border bar and quick bar, BiB (built-in bag), damage meter, Button Box, screenshots, reminders, messenger, summoner, rotation helper, unit frames - all in one place and styled your way.
+## Notes: Utility hub and interface upgrade: dock, border bar and quick bar, BiB (built-in bag), damage meter, Button Box, screenshots, reminders, messenger, summoner, unit frames - all in one place and styled your way.
 ## Author: Fatedfr
 ## Version: 3.0.8
 ## SavedVariables: CommandCenterDB, CommandCenterCollect
@@ -36,7 +36,7 @@ Collector.lua
 ItemDB.lua
 ItemMenu.lua
 Meter.lua
-Rotational.lua
+SpellKit.lua
 BuffWatcher.lua
 HealAssist.lua
 UnitFrames.lua
