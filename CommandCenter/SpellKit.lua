@@ -1,15 +1,14 @@
 -- SpellKit: small spell helpers that other Command Center tools share.
--- (Left over from Rotational, which was scrapped on 2026-12-25 - only the parts other tools use are kept.)
+-- (Left over from Rotational and BuffWatcher, both scrapped on 2026-12-25 - only the parts other tools use are kept.)
 --   S.RotKit       spell names / icons / known, your buffs, weapon enchants, which action buttons hold a spell,
 --                  a spell box (type a name or ID, or drag a spell in), list up / down / remove buttons
 --   S:RotSpecs()   your talent specializations (Forever: one trait tree split into its three columns)
 --   S.CurrentSpec() the one you play                    /ccenter specs prints what the game reports
 --   S.RotAnimAlpha glow brightness over time (pulse / breathe / flash / heartbeat / steady)
---   your casts are passed to BuffWatcher (S.BuffWatchCast)
--- The S.Rot* names stay so BuffWatcher and HealAssist keep working unchanged.
+-- The S.Rot* names stay so HealAssist keeps working unchanged.
 local _, S = ...
 local UI = S.UI
-if S.ModuleRev then S:ModuleRev("SpellKit", 1) end
+if S.ModuleRev then S:ModuleRev("SpellKit", 2) end
 
 local function G() return S.db.global end
 local function combat() return (InCombatLockdown and InCombatLockdown()) or (UnitAffectingCombat and UnitAffectingCombat("player")) end
@@ -387,23 +386,6 @@ local function animAlpha(anim, t, speed)
 end
 S.RotAnimAlpha = animAlpha
 
--- your casts: the spell ID, or - when the game hides it - the one inside the cast
--- code ("Cast-3-...-<spellID>-..."); other ranks of a spell count by name
-local function castSpellID(guid, id)
-  if id ~= nil and not secret(id) then return id end
-  if guid ~= nil and not secret(guid) and type(guid) == "string" then
-    local sid = guid:match("^Cast%-%d+%-%d+%-%d+%-%d+%-(%d+)%-")
-    if sid then return tonumber(sid) end
-  end
-end
--- your casts go to BuffWatcher (it tracks the buffs you put up yourself)
-S:On("UNIT_SPELLCAST_SUCCEEDED", function(_, unit, guid, id)
-  if unit ~= "player" then return end
-  S.__lastPlayerCast = now()
-  local sid = castSpellID(guid, id)
-  if sid and S.BuffWatchCast then pcall(S.BuffWatchCast, sid, spellName(sid)) end
-end)
-
 -- Switching specs fires ACTIONBAR_SLOT_CHANGED for every slot (~120 times at once): each one used to
 -- start its own full scan of every frame in the game half a second later = a 7 s freeze. Now all of
 -- them share one scan.
@@ -482,17 +464,17 @@ local function listControls(parent, tbl, list, y, onChange)
   return up, down, rm
 end
 
--- shared with BuffWatcher
+-- spell helpers other tools use (HealAssist: spellBox)
 S.RotKit = {
   spellInfo = spellInfo, spellName = spellName, spellIcon = spellIcon, known = known, myAura = myAura,
   hasEnchant = hasEnchant, buttonsFor = buttonsFor, scanButtons = function() scanButtons() end, combat = combat,
   secret = secret, spellBox = spellBox, spellCell = spellCell, listControls = listControls, slotSpell = slotSpell,
 }
 
--- Rotational was scrapped (user, 2026-12-25): its saved setups and its places on the bars go.
--- (A copy of the setups was kept outside the game.) Runs at every login; does nothing once clean.
-local ROT_KEYS = { "rotClass", "rotChar", "rotation", "rotDiag", "rotSpy", "rotationalOff", "rotationalOn" }
-local ROT_NAMES = { Rotational = true, ["tool:Rotational"] = true }
+-- Rotational and BuffWatcher were scrapped (user, 2026-12-25): their saved setups and their places on
+-- the bars go. (A copy of the setups was kept outside the game.) Runs at every login; does nothing once clean.
+local ROT_KEYS = { "rotClass", "rotChar", "rotation", "rotDiag", "rotSpy", "rotationalOff", "rotationalOn", "buffWatch", "bwChar" }
+local ROT_NAMES = { Rotational = true, ["tool:Rotational"] = true, BuffWatcher = true, ["tool:BuffWatcher"] = true }
 local function isRot(v) return ROT_NAMES[v] or (type(v) == "table" and ROT_NAMES[v.label]) end   -- (shortcuts are { label = })
 local function dropNames(t)
   if type(t) ~= "table" then return end
@@ -508,7 +490,7 @@ local function scrubRotational()
     for nm, id in pairs(g.rotAuraNames) do if g.auraNames[nm] == nil then g.auraNames[nm] = id end end
   end
   g.rotAuraNames = nil
-  if type(g.moduleRevs) == "table" then g.moduleRevs.Rotational = nil end
+  if type(g.moduleRevs) == "table" then g.moduleRevs.Rotational = nil; g.moduleRevs.BuffWatcher = nil end
   for _, k in ipairs({ "homeSlots", "homeOrder", "barOrder", "barHidden", "dockTools", "toolsOrder", "toolsAdded", "toolsHidden", "toolShortcuts" }) do
     dropNames(g[k])
   end

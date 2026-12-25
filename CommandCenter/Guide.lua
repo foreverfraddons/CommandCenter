@@ -330,7 +330,7 @@ local CH = {
 
   { part = "The tools" },
   { title = "Tools and shortcuts", tag = "opt", anim = "tools",
-    text = "The " .. GOLD .. "toolbox|r turns every tool on and off: BiB, Damage Meter, Messenger, Button Box, Screenshot, Reminders, Summoner, BuffWatcher, Radialz, HealAssist, ItemMenu, Minimap, Unit Frames, CCPlates and this Guide. Click a row to open or close it (green edge = open). Drag rows to reorder, drag one out to remove it, the + brings it back. Right-click a tool for a round shortcut you can put anywhere - or drag it onto your dock / border bar.",
+    text = "The " .. GOLD .. "toolbox|r turns every tool on and off: BiB, Damage Meter, Messenger, Button Box, Screenshot, Reminders, Summoner, Radialz, HealAssist, ItemMenu, Minimap, Unit Frames, CCPlates and this Guide. Click a row to open or close it (green edge = open). Drag rows to reorder, drag one out to remove it, the + brings it back. Right-click a tool for a round shortcut you can put anywhere - or drag it onto your dock / border bar.",
     show = function() if S.ShowTools then S:ShowTools() end end },
   { title = "BiB - Built-in Bag", tag = "opt",
     text = "Tools > " .. GOLD .. "BiB|r (" .. cmd("/ccenter bib") .. "): all your bags in one window. Turn it on in " .. GOLD .. "Settings > Bags (BiB)|r and it opens instead of the game's bags - B, Shift-B, the bag buttons, vendors, mail, the bank, the auction house.\n\n" ..
@@ -371,9 +371,6 @@ local CH = {
       "Zoom with the mouse wheel; it zooms back out by itself after a while. Other addons' minimap buttons get your theme's ring, and can stay hidden until you hover the minimap. " ..
       GOLD .. "Unlock to move|r drags it anywhere (right-click to lock). Questicus pins and buttons, LibDBIcon buttons and the border bar all follow the shape.",
     show = function() if S.ShowMinimapSettings then S:ShowMinimapSettings() end end },
-  { title = "BuffWatcher", tag = "opt",
-    text = "Tools > " .. GOLD .. "BuffWatcher|r (" .. cmd("/ccenter buffs") .. "): the buffs and weapon enchants you want to keep up. A missing one shows in a small tracker (shift-drag to move) and glows on your bars out of combat.",
-    show = function() if S.ShowBuffWatcher then S:ShowBuffWatcher() end end },
   { title = "Radialz", tag = "opt",
     text = "Tools > " .. GOLD .. "Radialz|r (" .. cmd("/ccenter radialz") .. "): an extra action bar shaped like a wheel. Press " .. GOLD .. "mouse button 5|r and it opens at the mouse; left-click a slot to use it. " ..
       "Press the key again, Escape, right-click the centre or click outside to close it; left-click the centre to go back a page. Drag spells, items and macros onto its slots (in the window or on the open wheel), " ..

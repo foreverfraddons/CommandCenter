@@ -37,7 +37,6 @@ ItemDB.lua
 ItemMenu.lua
 Meter.lua
 SpellKit.lua
-BuffWatcher.lua
 HealAssist.lua
 UnitFrames.lua
 CCPlates.lua
