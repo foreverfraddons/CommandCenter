@@ -10,7 +10,7 @@
 local _, own = ...
 local S = own.S
 if not S then return end
-if S.ModuleRev then S:ModuleRev("MessengerDock", 3) end
+if S.ModuleRev then S:ModuleRev("MessengerDock", 4) end
 local UI, K, A, P = own.UI, own.K, own.A, own.P
 local D = {}
 own.D = D
@@ -65,6 +65,7 @@ local function follow()
   D.kind = kind
   if PU() then PU().Layout() end
   D.PlaceTab()
+  if D.RememberRects and own.ROOT and not own.ROOT:IsShown() then D.RememberRects() end   -- moved while faded out
 end
 D.Follow = follow
 local acc = 0
@@ -300,6 +301,39 @@ local function overOurs()
   end
   return false
 end
+-- faded all the way out (hidden): remember where our things were, and a mouse over that spot
+-- brings them back - like hovering EllesmereUI's faded chat
+local rects = {}
+local function rememberRects()
+  wipe(rects)
+  local function add(fr)
+    if fr and fr:IsShown() then          -- (its own shown flag: works while ROOT is hidden too)
+      local l, b, w, h = fr:GetRect()
+      if l and w then
+        local sc = (fr:GetEffectiveScale() or 1) / (UIParent:GetEffectiveScale() or 1)
+        rects[#rects + 1] = { l * sc, b * sc, w * sc, h * sc }
+      end
+    end
+  end
+  if not D.tab:IsShown() and not D.inboxBtn:IsShown() then else add(bar) end
+  local PUm = PU()
+  if PUm then
+    add(PUm.headsBox)
+    for _, w in pairs(PUm.wins) do if w.shown and not w.mini then add(w.frame); if w.sideOpen then add(w.sideClip) end end end
+  end
+  if FV() and FV().IsOpen() then add(_G.CCMsgr_FullView) end
+end
+D.RememberRects = rememberRects
+function D.OverHidden()
+  if ROOT:IsShown() or #rects == 0 or not GetCursorPosition then return false end
+  local x, y = GetCursorPosition()
+  local s = UIParent:GetEffectiveScale() or 1
+  x, y = x / s, y / s
+  for _, r in ipairs(rects) do
+    if x >= r[1] and x <= r[1] + r[3] and y >= r[2] and y <= r[2] + r[4] then return true end
+  end
+  return false
+end
 -- what the Messenger should be right now: alpha 0..1, and how fast to get there
 function D.MatchTarget()
   if D.kind ~= "ellesmere" or G().msgMatchChat == false or not D.panel then return 1 end
@@ -313,13 +347,12 @@ function D.MatchTarget()
   end
   if vis == false then return 0, 1.0 end                     -- the chat's rules hide it (combat, groups...)
   local focus = GetCurrentKeyBoardFocus and GetCurrentKeyBoardFocus()
-  if (focus and ours(focus)) or overOurs() then lastActive = GetTime(); return 1, 0.35 end
+  if (focus and ours(focus)) or overOurs() or D.OverHidden() then lastActive = GetTime(); return 1, 0.35 end
   local delay = tonumber(cfg and cfg.idleFadeDelay) or 15
   if GetTime() - lastActive < delay then return 1, 0.35 end
   local a = t:IsShown() and (t:GetAlpha() or 1) or 0           -- the chat box's own fade, as it is now
   if issecretvalue and issecretvalue(a) then a = 1 end
-  -- (a fade all the way out keeps a faint trace, so a hover over the heads or a window brings them back)
-  return math.max(0.12, a), 2.0
+  return a, 2.0
 end
 local cur, acc2 = 1, 0
 local syncF = CreateFrame("Frame")
@@ -334,6 +367,8 @@ syncF:SetScript("OnUpdate", function(_, e)
     ROOT:SetAlpha(cur)
   end
   local show = cur > 0.01 or target > 0
+  if show and cur > 0.05 and cur < 0.999 then rememberRects() end   -- (only while fading: cheap)
+  if not show and ROOT:IsShown() and cur <= 0.01 then rememberRects() end
   if ROOT:IsShown() ~= show then ROOT:SetShown(show) end
 end)
 D.MatchAlpha = function() return cur end
