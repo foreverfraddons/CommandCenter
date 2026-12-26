@@ -16,4 +16,5 @@ ignore:
   - sync
   - tools
   - README.md
+  - LICENSE
   - .github

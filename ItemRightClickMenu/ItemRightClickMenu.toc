@@ -3,6 +3,7 @@
 ## Notes: Alt + right-click any item in your bags or in chat for a menu: open all, preview, link, copy name, Wowhead, where it comes from, mark as unwanted, delete several, disenchant (enchanters), pick lock (rogues). Runs on its own or inside Command Center.
 ## Author: Fatedfr
 ## Version: 1.1.0
+## X-License: All Rights Reserved
 ## SavedVariables: ItemRightClickMenuDB
 ## OptionalDeps: CommandCenter
 ## IconTexture: Interface\AddOns\ItemRightClickMenu\icon.tga

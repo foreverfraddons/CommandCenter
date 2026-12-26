@@ -1,5 +1,7 @@
 # Command Center
 
+> **All rights reserved.** You may install Command Center and use it for your own play. Copying, changing or reusing its code, designs, artwork or texts, or uploading it anywhere else, is not allowed without written permission. See [LICENSE](LICENSE). Parts made by others stay under their own licences, listed there.
+
 Utility hub and interface upgrade for World of Warcraft: Forever.
 
 ```

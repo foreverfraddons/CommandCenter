@@ -3,6 +3,7 @@
 ## Notes: Your whispers as chats, Messenger style: pop-up chat windows or a full view in your chat box (EllesmereUI's too), profiles, player history, per-person settings. Runs on its own or inside Command Center.
 ## Author: Fatedfr
 ## Version: 2.0.0
+## X-License: All Rights Reserved
 ## SavedVariables: CCMessengerDB
 ## OptionalDeps: CommandCenter, EllesmereUI
 ## IconTexture: Interface\AddOns\CCMessenger\icon.tga
